@@ -726,7 +726,7 @@ $('qrDlg').addEventListener('keydown', e => { if (e.key === 'Escape') $('qrDlg')
 /* ---------- Bild speichern: sichtbare Kacheln auf ein Canvas, darunter Karte, Jahr, Lage (LV95), Quelle und Abrufdatum ---------- */
 function mapPng(){
   const box = map.getContainer().getBoundingClientRect(), w = Math.round(box.width), h = Math.round(box.height);
-  const k = Math.min(2, window.devicePixelRatio || 1), band = 74;
+  const k = Math.min(2, window.devicePixelRatio || 1), extra = (meas.on && meas.pts.length === 2) || pinLL ? 19 : 0, band = 74 + extra;
   const cv = document.createElement('canvas'); cv.width = Math.round(w * k); cv.height = Math.round((h + band) * k);
   const g = cv.getContext('2d'); g.scale(k, k);
   g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h + band);
@@ -749,6 +749,21 @@ function mapPng(){
   }
   g.globalAlpha = 1;
   if (cmp) { g.fillStyle = '#ffffff'; g.fillRect(cut - 2, 0, 4, h); }
+  /* fertige Messung (Linie, Punkte, Distanz) und markierter Punkt, wie in der Karte */
+  const dot = (pt, col) => { g.beginPath(); g.arc(pt.x, pt.y, 7, 0, 2 * Math.PI); g.fillStyle = col; g.fill(); g.lineWidth = 2; g.strokeStyle = '#ffffff'; g.stroke(); };
+  let measTxt = '';
+  if (meas.on && meas.pts.length === 2) {
+    const [p1, p2] = meas.pts.map(x => map.latLngToContainerPoint(x));
+    g.beginPath(); g.moveTo(p1.x, p1.y); g.lineTo(p2.x, p2.y); g.lineWidth = 3; g.strokeStyle = '#c8803f'; g.stroke();
+    dot(p1, '#c8803f'); dot(p2, '#c8803f');
+    measTxt = `Messung: ${fmtM(map.distance(meas.pts[0], meas.pts[1]))} waagrecht`;
+    const lbl = measTxt.replace('Messung: ', ''); g.font = '800 14px Archivo, system-ui, sans-serif';
+    const tw = g.measureText(lbl).width, mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+    g.fillStyle = 'rgba(255,255,255,.92)'; g.fillRect(mx - tw / 2 - 6, my - 24, tw + 12, 20);
+    g.fillStyle = '#151515'; g.textAlign = 'center'; g.fillText(lbl, mx, my - 9); g.textAlign = 'left';
+  }
+  let pinTxt = '';
+  if (pinLL) { dot(map.latLngToContainerPoint(pinLL), '#2b6cb0'); const [pe, pn] = toLV95(pinLL.lng, pinLL.lat).map(Math.round); pinTxt = `Punkt (blau): E ${pe}, N ${pn}`; }
   /* Randlegende wie auf dem Kartenblatt: was, wo, woher, wann abgerufen (nur Text) */
   const c = map.getCenter(), [E, N] = toLV95(c.lng, c.lat).map(Math.round);
   const wide = Math.round(map.distance(map.containerPointToLatLng([0, h / 2]), map.containerPointToLatLng([w, h / 2])));
@@ -761,8 +776,9 @@ function mapPng(){
   g.fillText(what, 12, h + 24, w - 24);
   g.fillStyle = '#151515'; g.font = '600 13px Archivo, system-ui, sans-serif';
   g.fillText((nm ? nm + ' · ' : '') + `Mitte LV95: E ${E}, N ${N} · Ausschnitt rund ${fmtM(wide)} breit`, 12, h + 44, w - 24);
+  if (extra) g.fillText([measTxt, pinTxt].filter(Boolean).join(' · '), 12, h + 63, w - 24);
   g.fillStyle = '#5b5b5b'; g.font = '400 12px Archivo, system-ui, sans-serif';
-  g.fillText(`Karten und Luftbilder: © swisstopo (wmts.geo.admin.ch) · abgerufen am ${day} · Zeitreise Schweiz, 2D-Karte`, 12, h + 63, w - 24);
+  g.fillText(`Karten und Luftbilder: © swisstopo (wmts.geo.admin.ch) · abgerufen am ${day} · Zeitreise Schweiz, 2D-Karte`, 12, h + 63 + extra, w - 24);
   return cv;
 }
 $('pngBtn').addEventListener('click', () => {

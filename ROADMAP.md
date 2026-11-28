@@ -325,6 +325,6 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Schulen und Forschung: 2D-Karte – Knopf «Bild speichern» (PNG der Ansicht mit Karte, Jahr, Ort, Quelle und Abrufdatum) fürs Arbeitsblatt oder den Bericht.
 
 ## 51. Kartenbild im Unterricht und in der Forschung
-- [ ] Schulen und Forschung: «Bild speichern» der 2D-Karte zeichnet eine fertige Messung (Linie, Punkte, Distanz) und den markierten Punkt mit ins Bild.
+- [x] Schulen und Forschung: «Bild speichern» der 2D-Karte zeichnet eine fertige Messung (Linie, Punkte, Distanz) und den markierten Punkt mit ins Bild.
 - [ ] Schulen: Unterrichtsseite und Produktseite nennen «Bild speichern» der 2D-Karte (Kartenbild mit Quelle fürs Arbeitsblatt).
 - [ ] Forschung: Methodik erklärt «Bild speichern» der 2D-Karte (Randlegende, Ausschnittbreite) mit Zitiervorschlag.
