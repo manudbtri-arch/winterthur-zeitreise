@@ -1507,13 +1507,22 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 
     out.toBlob(blob => {
       if (!blob) return;
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
       const slug = (st.spotId && !st.spotId.startsWith('s:') ? st.spotId : st.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      a.download = `zeitraffer-${slug || 'schweiz'}.png`;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-      $('status').textContent = 'Epochen-Streifen als PNG gespeichert.';
+      const name = `zeitraffer-${slug || 'schweiz'}.png`;
+      const save = () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        $('status').textContent = 'Epochen-Streifen als PNG gespeichert.';
+      };
+      /* Handy: über das System-Teilen, wenn der Browser Dateien teilen kann; sonst speichern */
+      let f = null;
+      try { if (matchMedia('(pointer:coarse)').matches && navigator.share && navigator.canShare && window.File) { f = new File([blob], name, {type: 'image/png'}); if (!navigator.canShare({files: [f]})) f = null; } } catch (e) { f = null; }
+      if (!f) { save(); return; }
+      navigator.share({files: [f], title: 'Zeitraffer von oben – ' + st.title})
+        .then(() => { $('status').textContent = 'Epochen-Streifen geteilt.'; })
+        .catch(e => { if (!(e && e.name === 'AbortError')) save(); });
     }, 'image/png');
   });
 
