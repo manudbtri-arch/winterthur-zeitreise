@@ -2686,10 +2686,8 @@ $('qrBtn').addEventListener('click', () => {
 $('qrSave').addEventListener('click', () => {
   $('qrCv').toBlob(b => {
     if (!b) { toast('Bild konnte nicht erstellt werden'); return; }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = qr.file || 'qr-zeitreise.png';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    toast('QR-Code gespeichert');
+    sharePng(qr.file || 'qr-zeitreise.png', b, 'Zeitreise Schweiz – QR-Code')
+      .then(r => { if (r !== 'abort') toast(r === 'shared' ? 'QR-Code geteilt' : 'QR-Code gespeichert'); });
   }, 'image/png');
 });
 $('qrClose').addEventListener('click', () => { $('qrDlg').hidden = true; });

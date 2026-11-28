@@ -714,10 +714,20 @@ $('qrBtn').addEventListener('click', async () => {
 $('qrSave').addEventListener('click', () => {
   $('qrCv').toBlob(b => {
     if (!b) return;
-    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = qrFile || 'qr-karte.png';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    $('linkMsg').textContent = 'QR-Code gespeichert.';
+    const name = qrFile || 'qr-karte.png';
+    const save = () => {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      $('linkMsg').textContent = 'QR-Code gespeichert.';
+    };
+    /* Handy: über das System-Teilen, wenn der Browser Dateien teilen kann; sonst speichern */
+    let f = null;
+    try { if (SHARE && navigator.canShare && window.File) { f = new File([b], name, {type: 'image/png'}); if (!navigator.canShare({files: [f]})) f = null; } } catch (e) { f = null; }
+    if (!f) { save(); return; }
+    navigator.share({files: [f], title: 'Zeitreise Schweiz – QR-Code'})
+      .then(() => { $('linkMsg').textContent = 'QR-Code geteilt.'; })
+      .catch(e => { if (!(e && e.name === 'AbortError')) save(); });
   }, 'image/png');
 });
 $('qrClose').addEventListener('click', () => { $('qrDlg').hidden = true; $('qrBtn').focus(); });

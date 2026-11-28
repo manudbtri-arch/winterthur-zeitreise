@@ -348,3 +348,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Produktseite: Funktion «Export und Zitieren» nennt, dass Bilder auf dem Handy direkt geteilt werden (3D-Flug, 2D-Karte, Zeitraffer).
 - [x] Schulen: Unterrichtsseite nennt beim Vorher-Nachher-Auftrag, dass Tablets das Bild direkt an die Lehrperson schicken können.
 - [x] README nachführen: Bilder teilen auf dem Handy (3D-Flug, 2D-Karte, Zeitraffer).
+
+## 56. Teilen auf dem Handy vollständig
+- [x] Handy: QR-Code-Bild (3D-Flug, 2D-Karte, Zeitraffer) über das System-Teilen, sonst wie bisher speichern.
+- [ ] Gemeinden: Story-Werkstatt – Datei (JSON) und Tabelle (CSV) auf dem Handy über das System-Teilen (z. B. per Mail an die Verwaltung), sonst wie bisher speichern.
+- [ ] Bedienung: Übersicht «Tasten und Gesten» im 3D-Flug nennt das Teilen der Bilder auf dem Handy.

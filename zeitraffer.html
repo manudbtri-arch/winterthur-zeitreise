@@ -1688,9 +1688,18 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   $('qrSave').addEventListener('click', () => {
     $('qrCv').toBlob(b => {
       if (!b) return;
-      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = qrFile || 'qr-zeitraffer.png';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      const name = qrFile || 'qr-zeitraffer.png';
+      const save = () => {
+        const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      };
+      /* Handy: über das System-Teilen, wenn der Browser Dateien teilen kann; sonst speichern */
+      let f = null;
+      try { if (CAN_SHARE && navigator.canShare && window.File) { f = new File([b], name, {type: 'image/png'}); if (!navigator.canShare({files: [f]})) f = null; } } catch (e) { f = null; }
+      if (!f) { save(); return; }
+      navigator.share({files: [f], title: 'Zeitraffer von oben – QR-Code'})
+        .catch(e => { if (!(e && e.name === 'AbortError')) save(); });
     }, 'image/png');
   });
   /* QR-Fenster: Fokus bleibt beim Tabben im Fenster und kehrt beim Schliessen (Knopf, Esc, Klick daneben) zum Knopf zurück */
