@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-28
+- Produktseite (Handy): Die Navigation bleibt auf schmalen Bildschirmen sichtbar, als waagrecht wischbare Zeile mit grossen Tasten statt ausgeblendet.
 - Produktseite: Druckansicht als Infoblatt (Knopf «Als Infoblatt drucken» in der Fusszeile) – ohne Navigation und Spielknöpfe, mit der Adresse der Seite oben und ausgeschriebenen Links, zum Beilegen bei Gemeinderat oder Kommission.
 - Unterrichtsseite: Die Gruppenarbeit erklärt die blassen Marker der 2D-Karte (Geschichten ausserhalb des gezeigten Jahres) und lädt ein, mit dem Zeitregler zu beobachten.
 - Produktseite: Die Funktion «Zeitraffer von oben» nennt Zeitraum, Link zur Quelle und Sprung in den 3D-Flug bei Geschichten.

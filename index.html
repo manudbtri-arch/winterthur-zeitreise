@@ -92,7 +92,7 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);font-size:15px;color
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer a{color:var(--mute)}
 .printbtn{font:inherit;color:var(--mute);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
-@media(max-width:600px){nav .links{display:none}.stage{aspect-ratio:4/5}body{font-size:16px}.lead{font-size:17px}}
+@media(max-width:600px){html{scroll-padding-top:110px}nav .wrap{gap:0 20px;padding-right:0;padding-top:6px}nav .links{flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:0 16px 8px 0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}nav .links::-webkit-scrollbar{display:none}nav .links a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:20px;background:var(--card);white-space:nowrap}.stage{aspect-ratio:4/5}body{font-size:16px}.lead{font-size:17px}}
 @media print{
   :root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#000;--mute:#333;--line:#bbb;--blue:#000;--brick:#000;--tint:#fff}
   body{font-size:11pt;line-height:1.45;background:#fff}
