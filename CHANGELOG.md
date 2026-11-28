@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-28
+- Methodik: «Bild speichern (PNG)» der 2D-Karte erklärt (Randlegende, Ausschnittbreite, Auflösung) mit eigenem Zitiervorschlag.
 - Unterrichtsseite und Produktseite: «Bild speichern (PNG)» der 2D-Karte aufgeführt (Vergleich oder Messung als Kartenbild mit Quelle fürs Arbeitsblatt).
 - 2D-Karte: «Bild speichern» zeichnet eine fertige Messung (Linie, Punkte, Distanz) und den markierten Punkt mit ins Bild und nennt beide in der Randlegende.
 - 2D-Karte: Knopf «Bild speichern (PNG)» speichert den Kartenausschnitt (auch den Vergleich mit Trennlinie) mit Randlegende: Karte und Jahr bzw. Blatt, Ort, Mitte in LV95, Ausschnittbreite, Quelle swisstopo und Abrufdatum.
