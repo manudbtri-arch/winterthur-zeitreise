@@ -91,7 +91,28 @@ h3{font-size:20px;margin:0 0 6px}
 footer{padding:36px 0 48px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer a{color:var(--mute)}
+.printbtn{font:inherit;color:var(--mute);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 @media(max-width:600px){nav .links{display:none}.stage{aspect-ratio:4/5}body{font-size:16px}.lead{font-size:17px}}
+@media print{
+  :root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#000;--mute:#333;--line:#bbb;--blue:#000;--brick:#000;--tint:#fff}
+  body{font-size:11pt;line-height:1.45;background:#fff}
+  nav,.cta,.play,.stagenote,.quick,#contactBtn,#contactNote,.printbtn{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .band,.hero{padding:14pt 0}
+  h1{font-size:24pt;max-width:none}h2{font-size:16pt;break-after:avoid}h3{font-size:12pt;break-after:avoid}
+  .lead{font-size:12pt}
+  .stage{aspect-ratio:16/9;box-shadow:none;border-radius:0;max-height:9cm;break-inside:avoid}
+  .poster::after{display:none}
+  .card,.facts,.feat li,.legend div{break-inside:avoid}
+  .card,.facts{border-radius:0}
+  .pilot{background:#fff;color:#000;border:1px solid #999;border-radius:0}
+  .pilot h2,.pilot p,.pilot ol{color:#000}
+  a{color:#000}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;word-break:break-all}
+  .sw,.ico{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .facts b{font-size:16pt}
+  .printurl{display:block!important;font-size:10pt;margin:0 0 10pt}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play{transition:none}}
 </style>
 </head>
@@ -111,6 +132,7 @@ footer a{color:var(--mute)}
 
 <header class="hero" id="top">
   <div class="wrap">
+    <p class="printurl" id="printUrl" hidden></p>
     <p class="kicker">Die Schweiz zwischen 1880 und 1940, in 3D begehbar</p>
     <h1>Erleben Sie Ihre Gemeinde, wie sie vor 140 Jahren war.</h1>
     <p class="lead">Zeitreise Schweiz macht aus historischen Landeskarten einen Ort, durch den man laufen kann. Häuser, die heute noch stehen, erscheinen als genaue 3D-Modelle, abgerissene werden aus der Karte nachgebaut. Ein Regler führt durch die Jahrzehnte.</p>
@@ -269,7 +291,7 @@ footer a{color:var(--mute)}
 <footer>
   <div class="wrap">
     <span>Zeitreise Schweiz · Daten © swisstopo, BFS Gebäuderegister</span>
-    <span><a href="flug-3d.html">3D-Flug</a> · <a href="karte-2d.html">2D-Karte</a> · <a href="zeitraffer.html">Zeitraffer</a> · <a href="methodik.html">Methodik</a> · <a href="unterricht.html">Unterricht</a> · Impressum folgt</span>
+    <span><a href="flug-3d.html">3D-Flug</a> · <a href="karte-2d.html">2D-Karte</a> · <a href="zeitraffer.html">Zeitraffer</a> · <a href="methodik.html">Methodik</a> · <a href="unterricht.html">Unterricht</a> · Impressum folgt · <button class="printbtn" id="printBtn" type="button">Als Infoblatt drucken</button></span>
   </div>
 </footer>
 
@@ -280,6 +302,11 @@ footer a{color:var(--mute)}
   const btn = document.getElementById('contactBtn');
   if (CONTACT) btn.href = 'mailto:' + CONTACT + '?subject=' + encodeURIComponent('Pilotprojekt Zeitreise Schweiz');
   else btn.addEventListener('click', e => { e.preventDefault(); document.getElementById('contactNote').hidden = false; });
+
+  /* Infoblatt: Druckansicht nennt oben die Adresse der Seite (als Text) */
+  const pu = document.getElementById('printUrl');
+  pu.textContent = 'Online ausprobieren: ' + location.origin + location.pathname.replace(/index\.html$/, '');
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
 
   /* Spiel erst auf Klick laden: die Seite bleibt schnell */
   const poster = document.getElementById('poster');

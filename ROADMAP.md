@@ -318,3 +318,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Methodik: Abschnitt «Geschichten an Orten» erklärt den Zeitraum (von/bis) und wie er wirkt (3D-Flug blendet aus, 2D-Karte zeigt blass, Zeitraffer nennt ihn).
 - [x] Produktseite: Funktion «Zeitraffer von oben» nennt Zeitraum, Quelle und Direktsprung bei Geschichten.
 - [x] Schulen: Unterrichtsseite – Hinweis, dass blasse Marker in der 2D-Karte Geschichten ausserhalb des gezeigten Jahres sind (Zeitregler verschieben und beobachten).
+
+## 50. Produktseite weitergeben, Handy, Kartenbild
+- [x] Gemeinden: Produktseite druckbar als Infoblatt (Druckansicht ohne Navigation und Spielfläche, Links mit Adresse ausgeschrieben), zum Beilegen bei Gemeinderat oder Kommission.
+- [ ] Handy: Produktseite – Navigation auf schmalen Bildschirmen als waagrecht wischbare Zeile statt ausgeblendet.
+- [ ] Schulen und Forschung: 2D-Karte – Knopf «Bild speichern» (PNG der Ansicht mit Karte, Jahr, Ort, Quelle und Abrufdatum) fürs Arbeitsblatt oder den Bericht.
