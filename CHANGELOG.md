@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-28
+- Produktseite: Der Abschnitt «Auf der Gemeinde-Website» nennt das druckbare Infoblatt für Gemeinderat oder Kommission.
 - Story-Werkstatt: Die Testlinks nennen zusätzlich den Zeitraffer von oben mit der eigenen Story-Datei.
 - Barrierefreiheit: Methodik, Unterricht und Zeitraffer haben wie die Produktseite einen Sprunglink «Zum Inhalt».
 - Story-Werkstatt: Liegen zwei Geschichten weniger als 10 m auseinander, nennt die Liste die Nachbar-Geschichte und empfiehlt, die Lage etwas zu verschieben (Marker würden sich verdecken); in der Partner-Anleitung erwähnt.
