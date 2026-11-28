@@ -91,12 +91,15 @@ h3{font-size:20px;margin:0 0 6px}
 footer{padding:36px 0 48px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer a{color:var(--mute)}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--blue);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
 .printbtn{font:inherit;color:var(--mute);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 @media(max-width:600px){html{scroll-padding-top:110px}nav .wrap{gap:0 20px;padding-right:0;padding-top:6px}nav .links{flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:0 16px 8px 0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}nav .links::-webkit-scrollbar{display:none}nav .links a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:20px;background:var(--card);white-space:nowrap}.stage{aspect-ratio:4/5}body{font-size:16px}.lead{font-size:17px}}
 @media print{
   :root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#000;--mute:#333;--line:#bbb;--blue:#000;--brick:#000;--tint:#fff}
   body{font-size:11pt;line-height:1.45;background:#fff}
-  nav,.cta,.play,.stagenote,.quick,#contactBtn,#contactNote,.printbtn{display:none!important}
+  nav,.skip,.cta,.play,.stagenote,.quick,#contactBtn,#contactNote,.printbtn{display:none!important}
   .wrap{max-width:none;padding:0}
   .band,.hero{padding:14pt 0}
   h1{font-size:24pt;max-width:none}h2{font-size:16pt;break-after:avoid}h3{font-size:12pt;break-after:avoid}
@@ -117,6 +120,7 @@ footer a{color:var(--mute)}
 </style>
 </head>
 <body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
 
 <nav aria-label="Hauptnavigation">
   <div class="wrap">
@@ -130,6 +134,7 @@ footer a{color:var(--mute)}
   </div>
 </nav>
 
+<main id="inhalt" tabindex="-1">
 <header class="hero" id="top">
   <div class="wrap">
     <p class="printurl" id="printUrl" hidden></p>
@@ -287,6 +292,8 @@ footer a{color:var(--mute)}
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">

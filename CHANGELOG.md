@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-28
+- Barrierefreiheit: Die Produktseite hat einen Sprunglink «Zum Inhalt» (erscheint mit der Tab-Taste) und einen ausgezeichneten Hauptbereich für Bildschirmleser.
 - Zeitraffer von oben (Handy): Die Navigation bleibt auf schmalen Bildschirmen sichtbar, als wischbare Zeile wie auf der Produktseite.
 - Methodik: «Bild speichern (PNG)» der 2D-Karte erklärt (Randlegende, Ausschnittbreite, Auflösung) mit eigenem Zitiervorschlag.
 - Unterrichtsseite und Produktseite: «Bild speichern (PNG)» der 2D-Karte aufgeführt (Vergleich oder Messung als Kartenbild mit Quelle fürs Arbeitsblatt).
