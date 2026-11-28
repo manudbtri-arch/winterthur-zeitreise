@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-28
+- Story-Werkstatt (Handy): Datei (JSON) und Tabelle (CSV) öffnen auf Touch-Geräten das System-Teilen, z. B. für eine Mail an die Verwaltung, wenn der Browser diese Dateiart teilen kann; sonst werden sie wie bisher gespeichert.
 - 3D-Flug, 2D-Karte und Zeitraffer (Handy): «Als Bild speichern» im QR-Fenster öffnet auf Touch-Geräten das System-Teilen mit dem QR-Code, wenn der Browser Dateien teilen kann; sonst wird er wie bisher gespeichert.
 - README: Bilder teilen auf dem Handy (3D-Flug, 2D-Karte, Zeitraffer) aufgeführt.
 - Unterrichtsseite: Auftrag 6 nennt, dass Tablets das Vorher-Nachher-Bild über das System-Teilen direkt an die Lehrperson schicken.

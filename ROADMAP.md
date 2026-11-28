@@ -351,5 +351,5 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 
 ## 56. Teilen auf dem Handy vollständig
 - [x] Handy: QR-Code-Bild (3D-Flug, 2D-Karte, Zeitraffer) über das System-Teilen, sonst wie bisher speichern.
-- [ ] Gemeinden: Story-Werkstatt – Datei (JSON) und Tabelle (CSV) auf dem Handy über das System-Teilen (z. B. per Mail an die Verwaltung), sonst wie bisher speichern.
+- [x] Gemeinden: Story-Werkstatt – Datei (JSON) und Tabelle (CSV) auf dem Handy über das System-Teilen (z. B. per Mail an die Verwaltung), sonst wie bisher speichern.
 - [ ] Bedienung: Übersicht «Tasten und Gesten» im 3D-Flug nennt das Teilen der Bilder auf dem Handy.

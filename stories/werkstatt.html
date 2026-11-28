@@ -421,12 +421,23 @@ function importCsv(raw){
   const pts = doc.geschichten.filter(s => Number.isFinite(s.lon)).map(s => [s.lat, s.lon]);
   if (map && pts.length) map.fitBounds(pts, {padding: [30, 30], maxZoom: 16});
 }
-$('dlBtn').addEventListener('click', () => {
-  const name = (/^[a-z0-9-]{1,40}$/.test($('fname').value.trim()) ? $('fname').value.trim() : slug(doc.ort) || 'geschichten') + '.json';
+/* Handy: Datei über das System-Teilen (z. B. per Mail an die Verwaltung), wenn der Browser diese Dateiart teilen kann; sonst speichern */
+async function shareOrSave(name, blob, title){
+  if (matchMedia('(pointer:coarse)').matches && navigator.share && navigator.canShare && window.File) {
+    try {
+      const f = new File([blob], name, {type: blob.type});
+      if (navigator.canShare({files: [f]})) { await navigator.share({files: [f], title}); return 'shared'; }
+    } catch (e) { if (e && e.name === 'AbortError') return 'abort'; }
+  }
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(output(), null, 2) + '\n'], {type: 'application/json'}));
+  a.href = URL.createObjectURL(blob);
   a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  return 'saved';
+}
+$('dlBtn').addEventListener('click', () => {
+  const name = (/^[a-z0-9-]{1,40}$/.test($('fname').value.trim()) ? $('fname').value.trim() : slug(doc.ort) || 'geschichten') + '.json';
+  shareOrSave(name, new Blob([JSON.stringify(output(), null, 2) + '\n'], {type: 'application/json'}), 'Story-Datei ' + name);
 });
 /* Tabelle (CSV, Semikolon, UTF-8 mit BOM für Excel) mit den Spalten der Anleitung und zusätzlich e_lv95/n_lv95; lässt sich wieder öffnen */
 $('csvBtn').addEventListener('click', () => {
@@ -437,11 +448,9 @@ $('csvBtn').addEventListener('click', () => {
     return cols.map(k => esc(k === 'e_lv95' ? lv[0] : k === 'n_lv95' ? lv[1] : o[k])).join(';');
   });
   const name = (/^[a-z0-9-]{1,40}$/.test($('fname').value.trim()) ? $('fname').value.trim() : slug(doc.ort) || 'geschichten') + '.csv';
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob(['\ufeff' + [cols.join(';'), ...rows].join('\r\n') + '\r\n'], {type: 'text/csv;charset=utf-8'}));
-  a.download = name; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  $('testHint').textContent = `Tabelle ${name} gespeichert. Zum erneuten Einlesen nach dem Bearbeiten zuerst «Alles leeren», sonst werden die Zeilen angehängt.`;
+  shareOrSave(name, new Blob(['\ufeff' + [cols.join(';'), ...rows].join('\r\n') + '\r\n'], {type: 'text/csv'}), 'Story-Tabelle ' + name).then(r => {
+    if (r !== 'abort') $('testHint').textContent = `Tabelle ${name} ${r === 'shared' ? 'geteilt' : 'gespeichert'}. Zum erneuten Einlesen nach dem Bearbeiten zuerst «Alles leeren», sonst werden die Zeilen angehängt.`;
+  });
 });
 $('copyBtn').addEventListener('click', async () => {
   const t = JSON.stringify(output(), null, 2);
