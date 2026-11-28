@@ -332,4 +332,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 52. Zugänglich auf allen Seiten
 - [x] Handy: Zeitraffer von oben – Navigation auf schmalen Bildschirmen als wischbare Zeile statt ausgeblendet (wie die Produktseite).
 - [x] Barrierefreiheit: Produktseite mit Sprunglink «Zum Inhalt» und Hauptbereich (`main`), damit Tastatur und Bildschirmleser die Navigation überspringen.
-- [ ] Gemeinden: Story-Werkstatt weist darauf hin, wenn zwei Geschichten fast am selben Punkt liegen (unter 10 m) – ihre Marker würden sich in Karte und 3D-Flug verdecken.
+- [x] Gemeinden: Story-Werkstatt weist darauf hin, wenn zwei Geschichten fast am selben Punkt liegen (unter 10 m) – ihre Marker würden sich in Karte und 3D-Flug verdecken.

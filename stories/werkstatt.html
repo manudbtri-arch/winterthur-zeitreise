@@ -269,11 +269,22 @@ function render(){
   const list = $('list'); list.textContent = '';
   for (const m of markers) map && map.removeLayer(m); markers.length = 0;
   let nBad = 0;
+  /* Hinweis (kein Fehler): zwei Geschichten fast am selben Punkt (unter 10 m) – ihre Marker verdecken sich in Karte und 3D-Flug */
+  const lvs = doc.geschichten.map(st => Number.isFinite(st.lon) && Number.isFinite(st.lat) ? toLV95(st.lon, st.lat) : null);
+  const nearNote = i => {
+    if (!lvs[i]) return '';
+    for (let j = 0; j < lvs.length; j++) {
+      if (j === i || !lvs[j]) continue;
+      const d = Math.hypot(lvs[i][0] - lvs[j][0], lvs[i][1] - lvs[j][1]);
+      if (d < 10) return `liegt ${Math.round(d)} m neben «${doc.geschichten[j].titel || 'ohne Titel'}» – Marker verdecken sich, Lage etwas verschieben`;
+    }
+    return '';
+  };
   doc.geschichten.forEach((st, i) => {
     const li = document.createElement('li'), d = document.createElement('div'), b = document.createElement('b'), sm = document.createElement('small');
     const pr = problems(st); if (pr.length) { li.classList.add('bad'); nBad++; }
     b.textContent = st.titel || '(ohne Titel)';
-    sm.textContent = pr.length ? 'Fehlt: ' + pr.join(', ') : [st.von != null ? `ab ${st.von}` : '', st.adresse || (Number.isFinite(st.lon) ? 'Punkt in der Karte' : ''), st.quelle, timeNote(st)].filter(Boolean).join(' · ');
+    sm.textContent = pr.length ? 'Fehlt: ' + pr.join(', ') : [st.von != null ? `ab ${st.von}` : '', st.adresse || (Number.isFinite(st.lon) ? 'Punkt in der Karte' : ''), st.quelle, timeNote(st), nearNote(i)].filter(Boolean).join(' · ');
     d.append(b, sm);
     const eb = document.createElement('button'); eb.className = 'btn'; eb.type = 'button'; eb.textContent = 'Bearbeiten';
     eb.addEventListener('click', () => { edit = i; fillForm(st); $('titel').focus(); });
