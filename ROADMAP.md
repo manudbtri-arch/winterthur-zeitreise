@@ -335,6 +335,6 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Gemeinden: Story-Werkstatt weist darauf hin, wenn zwei Geschichten fast am selben Punkt liegen (unter 10 m) – ihre Marker würden sich in Karte und 3D-Flug verdecken.
 
 ## 53. Einheitlich zugänglich, Testlinks
-- [ ] Barrierefreiheit: Sprunglink «Zum Inhalt» auch auf Methodik, Unterricht und Zeitraffer.
+- [x] Barrierefreiheit: Sprunglink «Zum Inhalt» auch auf Methodik, Unterricht und Zeitraffer.
 - [ ] Gemeinden: Story-Werkstatt nennt bei den Testlinks auch den Zeitraffer von oben (`zeitraffer.html?stories=<name>`).
 - [ ] Gemeinden: Produktseite nennt im Abschnitt «Auf der Gemeinde-Website» das druckbare Infoblatt für Gemeinderat oder Kommission.

@@ -46,6 +46,10 @@ li{margin:5px 0}
 .cite{font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
 footer{margin-top:56px;padding:28px 0 44px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
 footer a{color:var(--mute)}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--blue);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+@media print{.skip{display:none}}
 /* Druckansicht: schwarz auf weiss, ohne Navigation, Links mit Adresse – zum Beilegen als PDF */
 @media print{
   :root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#000;--mute:#333;--line:#bbb;--blue:#000;--brick:#000}
@@ -66,6 +70,7 @@ footer a{color:var(--mute)}
 </style>
 </head>
 <body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
 <nav aria-label="Navigation">
   <div class="wrap">
     <b>Zeitreise Schweiz</b>
@@ -73,7 +78,7 @@ footer a{color:var(--mute)}
   </div>
 </nav>
 
-<main class="wrap">
+<main class="wrap" id="inhalt" tabindex="-1">
 <header>
   <p class="kicker">Methodik</p>
   <h1>Wie Zeitreise Schweiz entsteht – und wo es Grenzen hat</h1>

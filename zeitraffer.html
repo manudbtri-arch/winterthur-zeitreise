@@ -140,6 +140,10 @@ select{width:100%;font:14px Archivo,sans-serif;padding:8px 10px;border:1px solid
 footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{color:var(--mute)}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--blue);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+@media print{.skip{display:none}}
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 [hidden]{display:none!important}
 @media(max-width:600px){nav .wrap{gap:0 18px;padding-right:0;padding-top:6px}nav .links{flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:0 16px 8px 0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}nav .links::-webkit-scrollbar{display:none}nav .links a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:20px;background:var(--card);white-space:nowrap}.stage-card{padding:10px}.ztools{top:56px;right:8px}.ztools button{width:32px;height:32px;font-size:16px}}
@@ -147,6 +151,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 </style>
 </head>
 <body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
 
 <nav aria-label="Hauptnavigation">
   <div class="wrap">
@@ -165,7 +170,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   </div>
 </nav>
 
-<main class="wrap">
+<main class="wrap" id="inhalt" tabindex="-1">
   <header class="head">
     <div>
       <p class="kicker">Entwicklung von oben · Epochen im Vergleich</p>

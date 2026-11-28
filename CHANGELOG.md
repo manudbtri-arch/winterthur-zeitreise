@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-28
+- Barrierefreiheit: Methodik, Unterricht und Zeitraffer haben wie die Produktseite einen Sprunglink «Zum Inhalt».
 - Story-Werkstatt: Liegen zwei Geschichten weniger als 10 m auseinander, nennt die Liste die Nachbar-Geschichte und empfiehlt, die Lage etwas zu verschieben (Marker würden sich verdecken); in der Partner-Anleitung erwähnt.
 - Barrierefreiheit: Die Produktseite hat einen Sprunglink «Zum Inhalt» (erscheint mit der Tab-Taste) und einen ausgezeichneten Hauptbereich für Bildschirmleser.
 - Zeitraffer von oben (Handy): Die Navigation bleibt auf schmalen Bildschirmen sichtbar, als wischbare Zeile wie auf der Produktseite.

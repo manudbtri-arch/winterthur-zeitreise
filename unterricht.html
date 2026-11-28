@@ -46,6 +46,10 @@ li{margin:5px 0}
 .cite{font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
 footer{margin-top:56px;padding:28px 0 44px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
 footer a{color:var(--mute)}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--blue);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+@media print{.skip{display:none}}
 .task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 22px 16px;margin:16px 0}
 .task h3{font-size:20px;margin:16px 0 2px}
 .meta{font-size:14px;color:var(--brick);font-weight:600;margin:0 0 8px}
@@ -68,6 +72,7 @@ footer a{color:var(--mute)}
 </style>
 </head>
 <body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
 <nav aria-label="Navigation">
   <div class="wrap">
     <b>Zeitreise Schweiz</b>
@@ -75,7 +80,7 @@ footer a{color:var(--mute)}
   </div>
 </nav>
 
-<main class="wrap">
+<main class="wrap" id="inhalt" tabindex="-1">
 <header>
   <p class="kicker">Für Schulen</p>
   <h1>Den eigenen Ort von 1880 bis 1940 erkunden</h1>
