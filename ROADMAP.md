@@ -347,4 +347,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 55. Bilder teilen bekannt machen
 - [x] Produktseite: Funktion «Export und Zitieren» nennt, dass Bilder auf dem Handy direkt geteilt werden (3D-Flug, 2D-Karte, Zeitraffer).
 - [x] Schulen: Unterrichtsseite nennt beim Vorher-Nachher-Auftrag, dass Tablets das Bild direkt an die Lehrperson schicken können.
-- [ ] README nachführen: Bilder teilen auf dem Handy (3D-Flug, 2D-Karte, Zeitraffer).
+- [x] README nachführen: Bilder teilen auf dem Handy (3D-Flug, 2D-Karte, Zeitraffer).

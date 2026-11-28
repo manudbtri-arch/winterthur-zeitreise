@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-28
+- README: Bilder teilen auf dem Handy (3D-Flug, 2D-Karte, Zeitraffer) aufgeführt.
 - Unterrichtsseite: Auftrag 6 nennt, dass Tablets das Vorher-Nachher-Bild über das System-Teilen direkt an die Lehrperson schicken.
 - Produktseite: Die Funktion «Export und Zitieren» nennt, dass Bilder auf dem Handy direkt geteilt werden können (3D-Flug, 2D-Karte, Zeitraffer).
 - Barrierefreiheit: Die Story-Werkstatt hat wie die übrigen Seiten einen Sprunglink «Zum Inhalt» zum Hauptbereich.
