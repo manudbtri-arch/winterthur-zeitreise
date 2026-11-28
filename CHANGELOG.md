@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-28
+- 3D-Flug und 2D-Karte (Handy): «Bild speichern», das Vorher-Nachher-Bild und «Bild speichern (PNG)» öffnen auf Touch-Geräten das System-Teilen mit dem Bild (Nachricht, Mail, Fotos), wenn der Browser Dateien teilen kann; sonst wird das Bild wie bisher gespeichert.
 - Produktseite: Der Abschnitt «Auf der Gemeinde-Website» nennt das druckbare Infoblatt für Gemeinderat oder Kommission.
 - Story-Werkstatt: Die Testlinks nennen zusätzlich den Zeitraffer von oben mit der eigenen Story-Datei.
 - Barrierefreiheit: Methodik, Unterricht und Zeitraffer haben wie die Produktseite einen Sprunglink «Zum Inhalt».

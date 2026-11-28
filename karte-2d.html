@@ -789,10 +789,19 @@ $('pngBtn').addEventListener('click', () => {
   try {
     cv.toBlob(b => {
       if (!b) { $('linkMsg').textContent = 'Bild konnte nicht erstellt werden.'; return; }
-      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = file;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-      $('linkMsg').textContent = 'Bild gespeichert (mit Quelle und Abrufdatum).';
+      const save = () => {
+        const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = file;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        $('linkMsg').textContent = 'Bild gespeichert (mit Quelle und Abrufdatum).';
+      };
+      /* Handy: über das System-Teilen, wenn der Browser Dateien teilen kann; sonst speichern */
+      let f = null;
+      try { if (SHARE && navigator.canShare && window.File) { f = new File([b], file, {type: 'image/png'}); if (!navigator.canShare({files: [f]})) f = null; } } catch (e) { f = null; }
+      if (!f) { save(); return; }
+      navigator.share({files: [f], title: 'Zeitreise Schweiz – Kartenbild'})
+        .then(() => { $('linkMsg').textContent = 'Bild geteilt (mit Quelle und Abrufdatum).'; })
+        .catch(e => { if (!(e && e.name === 'AbortError')) save(); });
     }, 'image/png');
   } catch (e) { $('linkMsg').textContent = 'Bild konnte nicht erstellt werden – der Kartendienst hat das Zeichnen nicht erlaubt.'; }
 });

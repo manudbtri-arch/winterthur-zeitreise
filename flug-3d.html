@@ -2511,11 +2511,8 @@ function saveShot(){
     g.fillText(`Daten: © swisstopo (Karten, swissBUILDINGS3D, Gelände), BFS Gebäuderegister${note} · Zeitreise Schweiz`, pad + yw, H + Math.round(60 * u), W - yw - 2 * pad);
     cv.toBlob(b => {
       if (!b) { toast('Bild konnte nicht erstellt werden'); return; }
-      const a = document.createElement('a'), slug = placeName.toLowerCase().replace(/[^a-z0-9äöü]+/g, '-').replace(/^-|-$/g, '');
-      a.href = URL.createObjectURL(b); a.download = `zeitreise-${slug || 'ort'}-${String(yearTxt).toLowerCase()}.png`;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-      toast('Bild gespeichert');
+      sharePng(`zeitreise-${fileSlug()}-${String(yearTxt).toLowerCase()}.png`, b, `Zeitreise Schweiz – ${placeName} ${yearTxt}`)
+        .then(r => { if (r !== 'abort') toast(r === 'shared' ? 'Bild geteilt' : 'Bild gespeichert'); });
     }, 'image/png');
   };
   img.src = src;
@@ -2569,10 +2566,10 @@ async function saveCompare(){
     const note = recNote ? ' · Links: abgerissene Häuser aus der Karte rekonstruiert, Höhe geschätzt' : '';
     g.fillText(`${placeName} · LV95 ${fmt(E)} / ${fmt(N)} · Daten: © swisstopo (Siegfriedkarte, SWISSIMAGE, swissBUILDINGS3D, Gelände), BFS Gebäuderegister${note} · Zeitreise Schweiz`,
       pad, H + Math.round(76 * u), cv.width - 2 * pad);
-    await new Promise(res => cv.toBlob(bl => {
+    await new Promise(res => cv.toBlob(async bl => {
       if (!bl) { toast('Bild konnte nicht erstellt werden'); res(); return; }
-      download(`zeitreise-${fileSlug()}-${String(yearTxt).toLowerCase()}-heute.png`, bl, 'image/png');
-      toast('Vorher-Nachher-Bild gespeichert'); res();
+      const r = await sharePng(`zeitreise-${fileSlug()}-${String(yearTxt).toLowerCase()}-heute.png`, bl, `Zeitreise Schweiz – ${placeName} ${yearTxt} und heute`);
+      if (r !== 'abort') toast(r === 'shared' ? 'Vorher-Nachher-Bild geteilt' : 'Vorher-Nachher-Bild gespeichert'); res();
     }, 'image/png'));
   } catch (e) {
     console.error(e); if (present) setPresent(false);
@@ -2604,6 +2601,16 @@ function download(name, text, type){
   a.href = URL.createObjectURL(new Blob([text], {type}));
   a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+/* Handy: PNG über das System-Teilen (Nachricht, Mail, Fotos), wenn der Browser Dateien teilen kann; sonst wie bisher speichern */
+async function sharePng(name, blob, title){
+  if (matchMedia('(pointer:coarse)').matches && navigator.share && navigator.canShare && window.File) {
+    try {
+      const f = new File([blob], name, {type: 'image/png'});
+      if (navigator.canShare({files: [f]})) { await navigator.share({files: [f], title}); return 'shared'; }
+    } catch (e) { if (e && e.name === 'AbortError') return 'abort'; }
+  }
+  download(name, blob, 'image/png'); return 'saved';
 }
 const fileSlug = () => placeName.toLowerCase().replace(/[^a-z0-9äöü]+/g, '-').replace(/^-|-$/g, '') || 'ort';
 $('csvBtn').addEventListener('click', () => {

@@ -340,6 +340,6 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Gemeinden: Produktseite nennt im Abschnitt «Auf der Gemeinde-Website» das druckbare Infoblatt für Gemeinderat oder Kommission.
 
 ## 54. Bilder teilen, Werkstatt zugänglich
-- [ ] Handy: «Bild speichern» der 2D-Karte und das Vorher-Nachher-Bild des 3D-Flugs öffnen auf Touch-Geräten das System-Teilen mit dem PNG (wenn der Browser Dateien teilen kann), sonst wie bisher speichern.
+- [x] Handy: «Bild speichern» der 2D-Karte und das Vorher-Nachher-Bild des 3D-Flugs öffnen auf Touch-Geräten das System-Teilen mit dem PNG (wenn der Browser Dateien teilen kann), sonst wie bisher speichern.
 - [ ] Handy: Bildstreifen (PNG) des Zeitraffers ebenso über das System-Teilen.
 - [ ] Barrierefreiheit: Story-Werkstatt mit Sprunglink «Zum Inhalt» und Hauptbereich wie die übrigen Seiten.
