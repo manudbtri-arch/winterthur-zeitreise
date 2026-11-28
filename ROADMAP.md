@@ -336,5 +336,5 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 
 ## 53. Einheitlich zugänglich, Testlinks
 - [x] Barrierefreiheit: Sprunglink «Zum Inhalt» auch auf Methodik, Unterricht und Zeitraffer.
-- [ ] Gemeinden: Story-Werkstatt nennt bei den Testlinks auch den Zeitraffer von oben (`zeitraffer.html?stories=<name>`).
+- [x] Gemeinden: Story-Werkstatt nennt bei den Testlinks auch den Zeitraffer von oben (`zeitraffer.html?stories=<name>`).
 - [ ] Gemeinden: Produktseite nennt im Abschnitt «Auf der Gemeinde-Website» das druckbare Infoblatt für Gemeinderat oder Kommission.
