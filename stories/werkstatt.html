@@ -55,6 +55,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-word}
 .coord{font:13px ui-monospace,Menlo,Consolas,monospace;color:var(--mute)}
 [hidden]{display:none!important}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--blue);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+@media print{.skip{display:none}}
 #qrSheet{max-width:1000px;margin:0 auto;padding:16px}
 .qrgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:12px}
 .qrgrid figure{margin:0;border:1px solid #ccc;border-radius:8px;padding:12px;text-align:center;break-inside:avoid;background:#fff;color:#151515}
@@ -66,12 +70,13 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:
 </style>
 </head>
 <body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
 <header>
   <p class="sub"><a href="../">← Übersicht</a> · <a href="https://github.com/manudbtri-arch/winterthur-zeitreise/blob/main/stories/README.md">Anleitung und Quellenregeln</a></p>
   <h1>Story-Werkstatt</h1>
   <p class="sub">Geschichten zu Ihrem Ort erfassen, Lage in der Karte setzen und die fertige Datei im richtigen Format herunterladen. Alles bleibt in Ihrem Browser, bis Sie die Datei selbst weitergeben.</p>
 </header>
-<main>
+<main id="inhalt" tabindex="-1">
   <div>
     <section class="card" aria-labelledby="hFile">
       <h2 id="hFile">Datei</h2>

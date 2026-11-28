@@ -342,4 +342,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 54. Bilder teilen, Werkstatt zugänglich
 - [x] Handy: «Bild speichern» der 2D-Karte und das Vorher-Nachher-Bild des 3D-Flugs öffnen auf Touch-Geräten das System-Teilen mit dem PNG (wenn der Browser Dateien teilen kann), sonst wie bisher speichern.
 - [x] Handy: Bildstreifen (PNG) des Zeitraffers ebenso über das System-Teilen.
-- [ ] Barrierefreiheit: Story-Werkstatt mit Sprunglink «Zum Inhalt» und Hauptbereich wie die übrigen Seiten.
+- [x] Barrierefreiheit: Story-Werkstatt mit Sprunglink «Zum Inhalt» und Hauptbereich wie die übrigen Seiten.
