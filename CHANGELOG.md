@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-28
+- Unterrichtsseite: Auftrag 6 nennt, dass Tablets das Vorher-Nachher-Bild über das System-Teilen direkt an die Lehrperson schicken.
 - Produktseite: Die Funktion «Export und Zitieren» nennt, dass Bilder auf dem Handy direkt geteilt werden können (3D-Flug, 2D-Karte, Zeitraffer).
 - Barrierefreiheit: Die Story-Werkstatt hat wie die übrigen Seiten einen Sprunglink «Zum Inhalt» zum Hauptbereich.
 - Zeitraffer von oben (Handy): Der Bildstreifen (PNG) öffnet auf Touch-Geräten das System-Teilen mit dem Bild, wenn der Browser Dateien teilen kann; sonst wird er wie bisher gespeichert.
