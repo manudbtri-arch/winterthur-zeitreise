@@ -328,3 +328,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Schulen und Forschung: «Bild speichern» der 2D-Karte zeichnet eine fertige Messung (Linie, Punkte, Distanz) und den markierten Punkt mit ins Bild.
 - [x] Schulen: Unterrichtsseite und Produktseite nennen «Bild speichern» der 2D-Karte (Kartenbild mit Quelle fürs Arbeitsblatt).
 - [x] Forschung: Methodik erklärt «Bild speichern» der 2D-Karte (Randlegende, Ausschnittbreite) mit Zitiervorschlag.
+
+## 52. Zugänglich auf allen Seiten
+- [ ] Handy: Zeitraffer von oben – Navigation auf schmalen Bildschirmen als wischbare Zeile statt ausgeblendet (wie die Produktseite).
+- [ ] Barrierefreiheit: Produktseite mit Sprunglink «Zum Inhalt» und Hauptbereich (`main`), damit Tastatur und Bildschirmleser die Navigation überspringen.
+- [ ] Gemeinden: Story-Werkstatt weist darauf hin, wenn zwei Geschichten fast am selben Punkt liegen (unter 10 m) – ihre Marker würden sich in Karte und 3D-Flug verdecken.
