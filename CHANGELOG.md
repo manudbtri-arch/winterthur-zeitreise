@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-28
+- 3D-Flug (Handy): Die Übersicht «Tasten und Gesten» nennt, dass Bild, Vorher-Nachher-Bild und QR-Code im Reiter «Export» das Teilen öffnen.
 - Story-Werkstatt (Handy): Datei (JSON) und Tabelle (CSV) öffnen auf Touch-Geräten das System-Teilen, z. B. für eine Mail an die Verwaltung, wenn der Browser diese Dateiart teilen kann; sonst werden sie wie bisher gespeichert.
 - 3D-Flug, 2D-Karte und Zeitraffer (Handy): «Als Bild speichern» im QR-Fenster öffnet auf Touch-Geräten das System-Teilen mit dem QR-Code, wenn der Browser Dateien teilen kann; sonst wird er wie bisher gespeichert.
 - README: Bilder teilen auf dem Handy (3D-Flug, 2D-Karte, Zeitraffer) aufgeführt.
