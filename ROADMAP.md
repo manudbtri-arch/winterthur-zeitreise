@@ -343,3 +343,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Handy: «Bild speichern» der 2D-Karte und das Vorher-Nachher-Bild des 3D-Flugs öffnen auf Touch-Geräten das System-Teilen mit dem PNG (wenn der Browser Dateien teilen kann), sonst wie bisher speichern.
 - [x] Handy: Bildstreifen (PNG) des Zeitraffers ebenso über das System-Teilen.
 - [x] Barrierefreiheit: Story-Werkstatt mit Sprunglink «Zum Inhalt» und Hauptbereich wie die übrigen Seiten.
+
+## 55. Bilder teilen bekannt machen
+- [x] Produktseite: Funktion «Export und Zitieren» nennt, dass Bilder auf dem Handy direkt geteilt werden (3D-Flug, 2D-Karte, Zeitraffer).
+- [ ] Schulen: Unterrichtsseite nennt beim Vorher-Nachher-Auftrag, dass Tablets das Bild direkt an die Lehrperson schicken können.
+- [ ] README nachführen: Bilder teilen auf dem Handy (3D-Flug, 2D-Karte, Zeitraffer).

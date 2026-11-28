@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-28
+- Produktseite: Die Funktion «Export und Zitieren» nennt, dass Bilder auf dem Handy direkt geteilt werden können (3D-Flug, 2D-Karte, Zeitraffer).
 - Barrierefreiheit: Die Story-Werkstatt hat wie die übrigen Seiten einen Sprunglink «Zum Inhalt» zum Hauptbereich.
 - Zeitraffer von oben (Handy): Der Bildstreifen (PNG) öffnet auf Touch-Geräten das System-Teilen mit dem Bild, wenn der Browser Dateien teilen kann; sonst wird er wie bisher gespeichert.
 - 3D-Flug und 2D-Karte (Handy): «Bild speichern», das Vorher-Nachher-Bild und «Bild speichern (PNG)» öffnen auf Touch-Geräten das System-Teilen mit dem Bild (Nachricht, Mail, Fotos), wenn der Browser Dateien teilen kann; sonst wird das Bild wie bisher gespeichert.
