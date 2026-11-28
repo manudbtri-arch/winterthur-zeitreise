@@ -131,6 +131,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   <button class="btn" id="toTimelapse" style="width:100%;margin-top:8px">Ausschnitt als Zeitraffer von oben</button>
   <button class="btn" id="linkBtn" style="width:100%;margin-top:8px">Link zu dieser Ansicht kopieren</button>
   <button class="btn" id="qrBtn" style="width:100%;margin-top:8px" title="Link als QR-Code zum Aushängen oder Ausdrucken">QR-Code zu dieser Ansicht</button>
+  <button class="btn" id="pngBtn" type="button" style="width:100%;margin-top:8px" title="Kartenausschnitt als Bild mit Karte, Jahr, Lage, Quelle und Abrufdatum – fürs Arbeitsblatt oder den Bericht">Bild speichern (PNG)</button>
   <p class="sub" id="linkMsg" aria-live="polite" style="margin:6px 0 0"></p>
 
   <p class="note">Luftbilder gibt es nicht für jedes Jahr: Ist die Karte leer, wurde der Ort in diesem Jahr nicht beflogen. Die Zeitreihe zeigt jeweils den Kartenstand am 31. Dezember. Bei der Siegfriedkarte steht das Blatt am Kartenmittelpunkt mit seinem tatsächlichen Kartenstand dabei. Rechtsklick, Alt-Klick oder langes Drücken in die Karte (oder «Lage der Kartenmitte») zeigt die Lage in Landeskoordinaten (LV95); «Messen» gibt die waagrechte Distanz zwischen zwei Punkten.<br>Daten: © <a href="https://www.swisstopo.admin.ch">swisstopo</a></p>
@@ -168,7 +169,7 @@ const map = L.map('map',{zoomControl:true,minZoom:12,maxZoom:19}).setView(PLACES
 const mk = (key,year,pane) => {
   const s = SRC[key], t = s.fixed || s.ts(year);
   return L.tileLayer(`https://wmts.geo.admin.ch/1.0.0/${s.layer}/default/${t}/3857/{z}/{x}/{y}.${s.fmt}`,
-    {maxNativeZoom:s.nz,maxZoom:19,attribution:ATTR,pane:pane||'tilePane'});
+    {maxNativeZoom:s.nz,maxZoom:19,attribution:ATTR,pane:pane||'tilePane',crossOrigin:'anonymous'});   /* CORS, damit «Bild speichern» die Kacheln zeichnen darf */
 };
 const fill = (sel,keys,val) => { sel.innerHTML = keys.map(k=>`<option value="${k}">${SRC[k].name}</option>`).join(''); sel.value = val; };
 const setRange = (inp,key,keep) => {
@@ -722,6 +723,63 @@ $('qrSave').addEventListener('click', () => {
 $('qrClose').addEventListener('click', () => { $('qrDlg').hidden = true; $('qrBtn').focus(); });
 $('qrDlg').addEventListener('click', e => { if (e.target === $('qrDlg')) $('qrDlg').hidden = true; });
 $('qrDlg').addEventListener('keydown', e => { if (e.key === 'Escape') $('qrDlg').hidden = true; });
+/* ---------- Bild speichern: sichtbare Kacheln auf ein Canvas, darunter Karte, Jahr, Lage (LV95), Quelle und Abrufdatum ---------- */
+function mapPng(){
+  const box = map.getContainer().getBoundingClientRect(), w = Math.round(box.width), h = Math.round(box.height);
+  const k = Math.min(2, window.devicePixelRatio || 1), band = 74;
+  const cv = document.createElement('canvas'); cv.width = Math.round(w * k); cv.height = Math.round((h + band) * k);
+  const g = cv.getContext('2d'); g.scale(k, k);
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h + band);
+  const cmp = !$('pCmp').hidden, cut = w * frac;
+  for (const pn of ['tilePane', 'left', 'right']) {
+    const pane = map.getPane(pn); if (!pane) continue;
+    g.save();
+    if (cmp && pn !== 'tilePane') { g.beginPath(); pn === 'left' ? g.rect(0, 0, cut, h) : g.rect(cut, 0, w - cut, h); g.clip(); }
+    for (const lay of pane.querySelectorAll(':scope > .leaflet-layer')) {
+      const lo = parseFloat(getComputedStyle(lay).opacity); if (!(lo > 0)) continue;
+      const lv = [...lay.querySelectorAll(':scope > .leaflet-tile-container')].sort((a, b) => (+a.style.zIndex || 0) - (+b.style.zIndex || 0));
+      for (const tc of lv) for (const im of tc.querySelectorAll('img.leaflet-tile-loaded')) {
+        const r = im.getBoundingClientRect();
+        if (r.right < box.left || r.left > box.right || r.bottom < box.top || r.top > box.bottom) continue;
+        g.globalAlpha = lo * (parseFloat(getComputedStyle(im).opacity) || 0);
+        g.drawImage(im, r.left - box.left, r.top - box.top, r.width, r.height);
+      }
+    }
+    g.restore();
+  }
+  g.globalAlpha = 1;
+  if (cmp) { g.fillStyle = '#ffffff'; g.fillRect(cut - 2, 0, 4, h); }
+  /* Randlegende wie auf dem Kartenblatt: was, wo, woher, wann abgerufen (nur Text) */
+  const c = map.getCenter(), [E, N] = toLV95(c.lng, c.lat).map(Math.round);
+  const wide = Math.round(map.distance(map.containerPointToLatLng([0, h / 2]), map.containerPointToLatLng([w, h / 2])));
+  const what = cmp ? $('tagL').textContent + '  |  ' + $('tagR').textContent : $('yLbl').textContent + ' · ' + $('yBig').textContent;
+  const nm = $('q').value.trim(), day = new Date().toISOString().slice(0, 10);
+  g.fillStyle = '#ffffff'; g.fillRect(0, h, w, band);
+  g.fillStyle = '#dcdcd6'; g.fillRect(0, h, w, 1);
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.fillStyle = '#8a5a2b'; g.font = '800 17px Archivo, system-ui, sans-serif';
+  g.fillText(what, 12, h + 24, w - 24);
+  g.fillStyle = '#151515'; g.font = '600 13px Archivo, system-ui, sans-serif';
+  g.fillText((nm ? nm + ' · ' : '') + `Mitte LV95: E ${E}, N ${N} · Ausschnitt rund ${fmtM(wide)} breit`, 12, h + 44, w - 24);
+  g.fillStyle = '#5b5b5b'; g.font = '400 12px Archivo, system-ui, sans-serif';
+  g.fillText(`Karten und Luftbilder: © swisstopo (wmts.geo.admin.ch) · abgerufen am ${day} · Zeitreise Schweiz, 2D-Karte`, 12, h + 63, w - 24);
+  return cv;
+}
+$('pngBtn').addEventListener('click', () => {
+  let cv;
+  try { cv = mapPng(); } catch (e) { $('linkMsg').textContent = 'Bild konnte nicht erstellt werden.'; return; }
+  const cmp = !$('pCmp').hidden;
+  const file = 'zeitreise-karte-' + (cmp ? 'vergleich' : $('tSrc').value + '-' + $('yBig').textContent) + '.png';
+  try {
+    cv.toBlob(b => {
+      if (!b) { $('linkMsg').textContent = 'Bild konnte nicht erstellt werden.'; return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = file;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      $('linkMsg').textContent = 'Bild gespeichert (mit Quelle und Abrufdatum).';
+    }, 'image/png');
+  } catch (e) { $('linkMsg').textContent = 'Bild konnte nicht erstellt werden – der Kartendienst hat das Zeichnen nicht erlaubt.'; }
+});
 let measPending = null;
 const Q = new URLSearchParams(location.search), qn = k => (Q.get(k) !== null && Q.get(k) !== '' ? Number(Q.get(k)) : NaN);
 {

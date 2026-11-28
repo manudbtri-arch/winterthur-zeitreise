@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-28
+- 2D-Karte: Knopf «Bild speichern (PNG)» speichert den Kartenausschnitt (auch den Vergleich mit Trennlinie) mit Randlegende: Karte und Jahr bzw. Blatt, Ort, Mitte in LV95, Ausschnittbreite, Quelle swisstopo und Abrufdatum.
 - Produktseite (Handy): Die Navigation bleibt auf schmalen Bildschirmen sichtbar, als waagrecht wischbare Zeile mit grossen Tasten statt ausgeblendet.
 - Produktseite: Druckansicht als Infoblatt (Knopf «Als Infoblatt drucken» in der Fusszeile) – ohne Navigation und Spielknöpfe, mit der Adresse der Seite oben und ausgeschriebenen Links, zum Beilegen bei Gemeinderat oder Kommission.
 - Unterrichtsseite: Die Gruppenarbeit erklärt die blassen Marker der 2D-Karte (Geschichten ausserhalb des gezeigten Jahres) und lädt ein, mit dem Zeitregler zu beobachten.

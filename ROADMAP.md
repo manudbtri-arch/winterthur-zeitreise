@@ -322,4 +322,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 50. Produktseite weitergeben, Handy, Kartenbild
 - [x] Gemeinden: Produktseite druckbar als Infoblatt (Druckansicht ohne Navigation und Spielfläche, Links mit Adresse ausgeschrieben), zum Beilegen bei Gemeinderat oder Kommission.
 - [x] Handy: Produktseite – Navigation auf schmalen Bildschirmen als waagrecht wischbare Zeile statt ausgeblendet.
-- [ ] Schulen und Forschung: 2D-Karte – Knopf «Bild speichern» (PNG der Ansicht mit Karte, Jahr, Ort, Quelle und Abrufdatum) fürs Arbeitsblatt oder den Bericht.
+- [x] Schulen und Forschung: 2D-Karte – Knopf «Bild speichern» (PNG der Ansicht mit Karte, Jahr, Ort, Quelle und Abrufdatum) fürs Arbeitsblatt oder den Bericht.
