@@ -2918,7 +2918,7 @@ async function runTour(fmt, opt = {}){
         const f = Math.min(1, (vid.t - t0) / ms);
         if (seg.base !== 'heute') tourYear(Math.round(seg.from + (seg.to - seg.from) * f));
         if (render) {
-          const {cv} = await renderStep(pos360, 10);
+          const {cv} = await renderStep(pos360, render.wait ?? 2);   /* kurz nachladen lassen, nicht auf jede Kachel warten */
           await window.__zrFrame(cv.toDataURL('image/jpeg', 0.92), frames++);
           vid.t += 1000 / (render.fps || 24);
         } else await sleep(120);
