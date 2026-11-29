@@ -480,3 +480,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [ ] (Manuel) Action «Rundblick-Videos» einmal mit Winterthur, Format `quer`, YouTube `nein` starten und das Video im Artefakt anschauen; danach `360` testen.
 - [ ] (Manuel) YouTube-Zugang nach `YOUTUBE.md` einrichten (Google-Cloud-Projekt, OAuth-Client, drei Secrets) und einen Upload mit `private` prüfen.
 - [ ] (Manuel) Entscheiden, ob monatlich automatisch hochgeladen wird (Variable `YOUTUBE_STATUS`), und ob die Prüfung durch Google für öffentliche Uploads beantragt wird.
+
+## 82. Wie eine App, auffindbar, Vollbild
+- [ ] Handy und Ausstellungen: Web-App-Manifest mit Symbol, damit «Zeitreise Schweiz» vom Startbildschirm ohne Adresszeile startet (Kurzbefehle 3D-Flug, 2D-Karte, Zeitraffer); auf allen Seiten verlinkt.
+- [ ] Gemeinden und Schulen: auffindbar in Suchmaschinen – `sitemap.xml`, `robots.txt` und strukturierte Daten (schema.org) auf Produkt- und Unterrichtsseite.
+- [ ] Handy und Museen: 2D-Karte und Zeitraffer – Knopf «Vollbild» wie im 3D-Flug (wo der Browser es kann).
