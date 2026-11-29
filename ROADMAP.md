@@ -380,6 +380,6 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] README und Unterrichtsseite nachführen: Auswahl der Aufträge beim Drucken, Sprunglink der 2D-Karte.
 
 ## 62. Zugänglich und fingerfreundlich überall
-- [ ] Barrierefreiheit: 3D-Flug mit Sprunglink «Zum Menü» als erstes Tab-Ziel (nicht im Einbettungs- und Kiosk-Modus).
-- [ ] Produktseite: Abschnitt für Schulen nennt das Arbeitsblatt nach Mass (Aufträge ankreuzen, als Link teilen).
+- [ ] Barrierefreiheit: 3D-Flug mit Sprunglink «Zum Menü» als erstes Tab-Ziel (nicht im Einbettungs- und Kiosk-Modus). – zurückgestellt: Die Tab-Taste öffnet und schliesst im 3D-Flug das Menü und bewegt den Fokus nicht; ein Sprunglink wäre so nicht erreichbar. Braucht zuerst einen Entscheid, ob Tab im Menü den Fokus weitergeben soll.
+- [x] Produktseite: Abschnitt für Schulen nennt das Arbeitsblatt nach Mass (Aufträge ankreuzen, als Link teilen).
 - [ ] Handy: Story-Werkstatt – kleine Tasten und Links auf Touch-Geräten mindestens 44 px hoch.

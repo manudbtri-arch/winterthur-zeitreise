@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Produktseite: «In der Schule» nennt das Arbeitsblatt nach Mass (Aufträge ankreuzen, Auswahl als Link teilen); Sprunglink im 3D-Flug zurückgestellt, weil Tab dort das Menü umschaltet.
 - README und Unterrichtsseite: Auswahl der Aufträge beim Drucken (als Link teilbar), Sprunglink und Tastaturbedienung der 2D-Karte beschrieben.
 - Zeitraffer von oben (Handy): Sprungziele, Knöpfe, Reiter, Auswahlfelder, Häkchen, Zoomknöpfe und Links sind auf Touch-Geräten mindestens 44 px hoch.
 - Unterrichtsseite: «Link zu dieser Auswahl kopieren» gibt einen Link mit den angekreuzten Aufträgen (`?auftraege=1,6,8`), der die Seite mit derselben Auswahl öffnet.
