@@ -438,3 +438,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Museen: Kiosk-Modus von 3D-Flug, 2D-Karte und Zeitraffer hält den Bildschirm wach (Screen Wake Lock, wo der Browser es unterstützt), damit ein Tablet in der Ausstellung nicht dunkel wird.
 - [x] Museen und Gemeinden: Einbetten-Fenster des 3D-Flugs zeigt zusätzlich den Kiosk-Link für den gezeigten Ort (`?kiosk=1&lon=…&lat=…`) mit Knopf «Kiosk-Link kopieren».
 - [x] Produktseite, README und Methodik: wach gehaltenen Bildschirm im Kiosk und Kiosk-Link aus dem Einbetten-Fenster beschreiben.
+
+## 74. Zitieren mit Literaturverwaltung, Zurück-Taste auf dem Handy
+- [x] Forschung und Schulen: Methodik – Knöpfe «BibTeX kopieren» und «RIS herunterladen» (für Zotero, Citavi, EndNote) mit Titel, Adresse, Datenquellen und heutigem Abrufdatum.
+- [ ] Handy: 3D-Flug – die Zurück-Taste schliesst zuerst ein offenes Fenster (Einbetten, QR-Code, Tasten), statt die Seite zu verlassen.
+- [ ] Unterrichtsseite und README: Literaturverwaltung (BibTeX/RIS) und Zurück-Taste erwähnen.

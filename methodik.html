@@ -50,6 +50,10 @@ footer a{color:var(--mute)}
 .skip:focus{top:12px}
 main:focus{outline:none}
 @media print{.skip{display:none}}
+.refbtns button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.refbtns span{color:var(--mute);font-size:14px}
+@media (pointer:coarse){.refbtns button{min-height:44px}}
+@media print{.refbtns{display:none}}
 /* Druckansicht: schwarz auf weiss, ohne Navigation, Links mit Adresse – zum Beilegen als PDF */
 @media print{
   :root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#000;--mute:#333;--line:#bbb;--blue:#000;--brick:#000}
@@ -227,6 +231,7 @@ main:focus{outline:none}
 https://manudbtri-arch.github.io/winterthur-zeitreise/ (abgerufen am [Datum]).
 Daten: © swisstopo (Siegfriedkarte, swissBUILDINGS3D, Geländemodell, SWISSIMAGE);
 Bundesamt für Statistik, Eidg. Gebäude- und Wohnungsregister (GWR).</div>
+<p class="refbtns">Für die Literaturverwaltung (Zotero, Citavi, EndNote): <button type="button" id="bibBtn">BibTeX kopieren</button> <button type="button" id="risBtn">RIS herunterladen</button> <span id="refMsg" role="status"></span></p>
 <p>Für eine Bildreihe aus dem <a href="#zeitraffer">Zeitraffer von oben</a>:</p>
 <div class="cite">Zeitreise Schweiz: Zeitraffer von oben, [Ort], Stände [erstes Jahr]–[letztes Jahr].
 https://manudbtri-arch.github.io/winterthur-zeitreise/zeitraffer.html (abgerufen am [Datum]).
@@ -269,6 +274,29 @@ Daten: © swisstopo (Landeskarte-Zeitreihe, ch.swisstopo.zeitreihen; Siegfriedka
   }
   fill();
   window.addEventListener('beforeprint', fill);
+})();
+/* Literaturverwaltung: Eintrag als BibTeX (kopieren) bzw. RIS (Datei), mit heutigem Abrufdatum */
+(function () {
+  const msg = document.getElementById('refMsg');
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  const iso = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  const url = new URL('./', location.href).href;
+  const title = 'Zeitreise Schweiz: historische Karten und Luftbilder in 2D und 3D';
+  const note = 'Daten: swisstopo (Siegfriedkarte, swissBUILDINGS3D, Geländemodell, SWISSIMAGE); Bundesamt für Statistik, Eidg. Gebäude- und Wohnungsregister (GWR)';
+  document.getElementById('bibBtn').addEventListener('click', async () => {
+    const bib = '@misc{zeitreise_schweiz,\n  title = {' + title + '},\n  howpublished = {\\url{' + url + '}},\n  url = {' + url + '},\n  urldate = {' + iso + '},\n  note = {' + note + '},\n  language = {german}\n}\n';
+    try { await navigator.clipboard.writeText(bib); msg.textContent = 'BibTeX kopiert.'; }
+    catch (e) { window.prompt('BibTeX:', bib); }
+  });
+  document.getElementById('risBtn').addEventListener('click', () => {
+    const ris = ['TY  - ELEC', 'TI  - ' + title, 'UR  - ' + url, 'Y2  - ' + iso.replace(/-/g, '/'), 'N1  - ' + note, 'LA  - de', 'ER  - ', ''].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ris], {type: 'application/x-research-info-systems;charset=utf-8'}));
+    a.download = 'zeitreise-schweiz.ris';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    msg.textContent = 'RIS-Datei gespeichert.';
+  });
 })();
 </script>
 </body>

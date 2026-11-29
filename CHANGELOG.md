@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Methodik: Beim Zitiervorschlag kopieren «BibTeX kopieren» und «RIS herunterladen» einen Eintrag für Zotero, Citavi oder EndNote mit Titel, Adresse, Datenquellen und heutigem Abrufdatum.
 - Produktseite, README und Methodik: wach gehaltener Bildschirm im Kiosk und Kiosk-Link aus dem Einbetten-Fenster des 3D-Flugs beschrieben.
 - 3D-Flug: Das Einbetten-Fenster zeigt zusätzlich den Kiosk-Link für den Ort in der Bildmitte (mit Ort und Geschichten) und den Knopf «Kiosk-Link kopieren» (auf dem Handy «teilen»).
 - 3D-Flug, 2D-Karte und Zeitraffer im Kiosk-Modus halten den Bildschirm wach (Screen Wake Lock, wo der Browser es unterstützt), damit ein Ausstellungs-Tablet nicht dunkel wird.
