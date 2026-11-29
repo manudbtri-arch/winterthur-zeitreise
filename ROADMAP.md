@@ -412,4 +412,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 68. Zugänglich auch in Karte und 3D-Flug
 - [x] Barrierefreiheit: 2D-Karte – Beschriftung des Kartenbereichs nennt Kartenwerk, Jahr (im Vergleich beide) und Ort, damit Bildschirmleser erfahren, was gezeigt wird.
 - [x] Barrierefreiheit: 3D-Flug – Bildbereich beschriftet mit Ort und Jahr bzw. «Heute».
-- [ ] Methodik und Unterrichtsseite: Abschnitt «Barrierefreiheit» – was mit Tastatur und Bildschirmleser geht und wo die Grenzen sind (3D-Bild bleibt visuell).
+- [x] Methodik und Unterrichtsseite: Abschnitt «Barrierefreiheit» – was mit Tastatur und Bildschirmleser geht und wo die Grenzen sind (3D-Bild bleibt visuell).

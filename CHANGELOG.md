@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Methodik: neuer Abschnitt «Barrierefreiheit» (Tastatur, Bildschirmleser, Touch-Geräte und Grenzen); die Unterrichtsseite verweist darauf und nennt die CSV-Exporte für Lernende, die nicht sehen.
 - 3D-Flug: Der Bildbereich ist für Bildschirmleser beschriftet und nennt Ort und Kartenstand bzw. «heute».
 - 2D-Karte: Die Beschriftung des Kartenbereichs nennt für Bildschirmleser Kartenwerk, Jahr (im Vergleich beide) und den gesuchten Ort.
 - Zeitraffer von oben: Die Beschriftung der Bühne nennt für Bildschirmleser Ort und gezeigten Stand mit Quelle, im Vergleich beide Stände.
