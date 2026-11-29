@@ -324,7 +324,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
           <button class="btn" id="vidBtn" type="button">Zeitraffer als Video (WebM)</button>
           <button class="btn" id="csvBtn" type="button" title="Jahr, Quelle, Ebene und Zeitstand jedes gezeigten Bilds – zum Zitieren">Liste der Stände (CSV)</button>
           <button class="btn" id="citeBtn" type="button" title="Zitiervorschlag mit Ort, Ständen, Ebenen, Link und Abrufdatum für Bericht oder Arbeit">Zitiervorschlag kopieren</button>
-          <button class="btn" id="bibBtn" type="button" title="Eintrag dieser Bildreihe für Zotero, Citavi, EndNote oder LaTeX">BibTeX kopieren</button>
+          <div class="two-col">
+            <button class="btn" id="bibBtn" type="button" title="Eintrag dieser Bildreihe für Zotero, Citavi, EndNote oder LaTeX">BibTeX kopieren</button>
+            <button class="btn" id="risBtn" type="button" title="Eintrag dieser Bildreihe als Datei für Citavi, EndNote oder Zotero">RIS herunterladen</button>
+          </div>
           <div class="two-col">
             <button class="btn" id="linkBtn" type="button">Link kopieren</button>
             <button class="btn" id="qrBtn" type="button">QR-Code</button>
@@ -1771,19 +1774,39 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   });
 
   /* BibTeX der Bildreihe: gleiche Angaben wie der Zitiervorschlag; Sonderzeichen für LaTeX maskiert */
-  $('bibBtn').addEventListener('click', async () => {
-    if (!st.frames.length) { $('status').textContent = 'Noch keine Stände geladen.'; return; }
-    const tex = t => String(t).replace(/[{}\\]/g, '').replace(/([&%#_$])/g, '\\$1');
+  /* Gemeinsame Angaben für BibTeX und RIS */
+  function refData() {
     const d = new Date(), day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     const [E, N] = toLV95(st.lon, st.lat), f0 = st.frames[0].label, f1 = st.frames[st.frames.length - 1].label;
     const layers = [...new Set(st.frames.map(fr => fr.layer).filter(Boolean))].join(', ');
     const url = permalink(), range = f0 === f1 ? f0 : f0 + '–' + f1;
     const key = 'zeitreise_zeitraffer_' + (String(st.title).normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toLowerCase().slice(0, 30) || 'ort');
+    return {day, E, N, layers, url, range, key};
+  }
+  $('bibBtn').addEventListener('click', async () => {
+    if (!st.frames.length) { $('status').textContent = 'Noch keine Stände geladen.'; return; }
+    const tex = t => String(t).replace(/[{}\\]/g, '').replace(/([&%#_$])/g, '\\$1');
+    const {day, E, N, layers, url, range, key} = refData();
     const bib = `@misc{${key},\n  title = {Zeitreise Schweiz: Zeitraffer von oben, ${tex(st.title)}, Stände ${tex(range)}},\n` +
       `  howpublished = {\\url{${url}}},\n  url = {${url}},\n  urldate = {${day}},\n` +
       `  note = {Mitte LV95 E ${Math.round(E)}, N ${Math.round(N)}. Daten: swisstopo (${tex(layers || 'geo.admin.ch')})},\n  language = {german}\n}\n`;
     try { await navigator.clipboard.writeText(bib); $('status').textContent = 'BibTeX kopiert.'; }
     catch (e) { window.prompt('BibTeX:', bib.replace(/\n/g, ' ')); }
+  });
+  /* RIS der Bildreihe als Datei (Citavi, EndNote, Zotero importieren sie direkt) */
+  $('risBtn').addEventListener('click', () => {
+    if (!st.frames.length) { $('status').textContent = 'Noch keine Stände geladen.'; return; }
+    const {day, E, N, layers, url, range, key} = refData();
+    const one = t => String(t).replace(/[\r\n]+/g, ' ');
+    const ris = ['TY  - ELEC', 'TI  - ' + one(`Zeitreise Schweiz: Zeitraffer von oben, ${st.title}, Stände ${range}`), 'UR  - ' + url,
+      'Y2  - ' + day.replace(/-/g, '/'), 'N1  - ' + one(`Mitte LV95 E ${Math.round(E)}, N ${Math.round(N)}. Daten: swisstopo (${layers || 'geo.admin.ch'})`),
+      'LA  - de', 'ER  - ', ''].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ris], {type: 'application/x-research-info-systems;charset=utf-8'}));
+    a.download = key.replace(/_/g, '-') + '.ris';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    $('status').textContent = 'RIS-Datei gespeichert.';
   });
 
   let qrLib = null, qrFile = '';

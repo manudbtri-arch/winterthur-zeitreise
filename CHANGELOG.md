@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 2D-Karte und Zeitraffer von oben: Knopf «RIS herunterladen» neben «BibTeX kopieren» speichert den gleichen Eintrag als Datei für Citavi, EndNote oder Zotero (nicht im Kiosk).
 - 3D-Flug: Knopf «RIS herunterladen» im Reiter «Export» speichert einen Eintrag dieser Ansicht (Ort, Jahr, Kartenstand, Link, Abrufdatum) als Datei für Citavi, EndNote oder Zotero.
 - Produktseite, README und Methodik: «Kiosk-Link kopieren» in 2D-Karte und Zeitraffer beschrieben.
 - Zeitraffer von oben: Knopf «Kiosk-Link kopieren» kopiert den Link zum gezeigten Ausschnitt im Kiosk-Modus.
