@@ -499,5 +499,5 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 
 ## 85. Eigener Ort von der ersten Seite an, QR-Code auf dem Arbeitsblatt
 - [x] Gemeinden: Produktseite – Feld «Ihr Ort» mit Jahr unter den Beispielorten öffnet 3D-Flug, 2D-Karte oder Zeitraffer direkt am eigenen Ort (`?suche=`; funktioniert auch ohne JavaScript).
-- [ ] Schulen: Unterrichtsseite – mit «Ort der Klasse» trägt das gedruckte Arbeitsblatt einen QR-Code zum 3D-Flug an diesem Ort.
+- [x] Schulen: Unterrichtsseite – mit «Ort der Klasse» trägt das gedruckte Arbeitsblatt einen QR-Code zum 3D-Flug an diesem Ort.
 - [ ] 2D-Karte: `year` aus dem Link (z. B. vom Feld «Ihr Ort») als Jahr der Siegfriedkarte übernehmen, wenn kein `t`/`y` angegeben ist.

@@ -89,7 +89,7 @@ main:focus{outline:none}
 .task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 22px 16px;margin:16px 0}
 .task h3{font-size:20px;margin:16px 0 2px}
 .meta{font-size:14px;color:var(--brick);font-weight:600;margin:0 0 8px}
-.ans,.sheethead,.wsfoot{display:none}
+.ans,.sheethead,.wsfoot,.wsqr{display:none}
 .printbtn{font:600 16px Archivo,sans-serif;border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:8px;padding:10px 18px;min-height:44px;cursor:pointer;margin:16px 0 0}
 .printbtn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .pick{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 18px 12px;margin:14px 0 0}
@@ -115,6 +115,8 @@ main:focus{outline:none}
   .sheethead span{flex:1;border-bottom:1px solid #888;padding-bottom:18px}
   body.ws .lponly{display:none}
   body.ws .task.nows{display:none}
+  body.ws .wsqr.on{display:flex;gap:14px;align-items:center;margin:0 0 12px;font-size:11pt;break-inside:avoid}
+  .wsqr img{width:3.2cm;height:3.2cm;image-rendering:pixelated}
   .wsfoot{display:block;margin:18px 0 0;font-size:9pt;color:#444;overflow-wrap:anywhere}
 }
 /* Touch-Geräte: Links in Navigation, Inhaltsverzeichnis und Fusszeile mindestens 44 px hoch (Fingerbreite) */
@@ -136,6 +138,7 @@ main:focus{outline:none}
   <h1>Den eigenen Ort von 1880 bis 1940 erkunden</h1>
   <p class="lead">Ein Unterrichtsvorschlag für zwei bis drei Lektionen. Die Schülerinnen und Schüler gehen durch ihren Wohnort, wie ihn die Siegfriedkarte zeigt, vergleichen Jahrzehnte und prüfen, wie sicher das Gezeigte ist.</p>
   <div class="sheethead" aria-hidden="true"><span>Name:</span><span>Klasse:</span><span>Datum:</span></div>
+  <div class="wsqr" id="wsQr"><img id="wsQrImg" alt=""><p id="wsQrTxt"></p></div>
   <div class="toc">
     <ol>
       <li><a href="#ziele">Lernziele</a></li>
@@ -307,7 +310,7 @@ main:focus{outline:none}
   <li><b>Anmeldung:</b> Keine nötig.</li>
   <li><b>Quellen angeben:</b> Gespeicherte Bilder tragen die Quellenangabe bereits. Ein Zitiervorschlag steht auf der <a href="methodik.html#zitieren">Methodik-Seite</a>; ausgefüllt mit Ort, Jahr, Link und Abrufdatum liefert ihn der Knopf «Zitiervorschlag kopieren» (3D-Flug: Reiter «Export»; 2D-Karte: unter den Links; auf Tablet und Handy «teilen»). Für Maturaarbeiten mit Literaturverwaltung (Zotero, Citavi) gibt es auf der Methodik-Seite und in allen drei Ansichten (3D-Flug, 2D-Karte, Zeitraffer) auch «BibTeX kopieren» und «RIS herunterladen».</li>
 </ul>
-<p>Diese Seite lässt sich ausdrucken; Navigation und Fusszeile werden dabei weggelassen, unter jedem Auftrag stehen Linien für die Antworten. Der Knopf «Arbeitsblatt drucken» lässt zusätzlich Lernziele und diese Hinweise weg, druckt nur die oben unter «Aufträge fürs Arbeitsblatt» angekreuzten Aufträge und ergänzt Felder für Name, Klasse und Datum; am Ende stehen Datenquellen, Druckdatum und der Link zur Auswahl (beim gewöhnlichen Druck die Adresse der Seite). «Link zu dieser Auswahl kopieren» gibt einen Link, der die Seite mit denselben Häkchen öffnet (z. B. <code>unterricht.html?auftraege=1,6,8</code>) – zum Teilen im Kollegium. Steht unter «Ort der Klasse» ein Ort, öffnen die Links der Aufträge 3D-Flug, 2D-Karte und Zeitraffer direkt dort, der Link zur Auswahl enthält den Ort (<code>&amp;ort=Uster</code>) und das gedruckte Arbeitsblatt nennt am Ende den Startlink zum Ort.</p>
+<p>Diese Seite lässt sich ausdrucken; Navigation und Fusszeile werden dabei weggelassen, unter jedem Auftrag stehen Linien für die Antworten. Der Knopf «Arbeitsblatt drucken» lässt zusätzlich Lernziele und diese Hinweise weg, druckt nur die oben unter «Aufträge fürs Arbeitsblatt» angekreuzten Aufträge und ergänzt Felder für Name, Klasse und Datum; am Ende stehen Datenquellen, Druckdatum und der Link zur Auswahl (beim gewöhnlichen Druck die Adresse der Seite). «Link zu dieser Auswahl kopieren» gibt einen Link, der die Seite mit denselben Häkchen öffnet (z. B. <code>unterricht.html?auftraege=1,6,8</code>) – zum Teilen im Kollegium. Steht unter «Ort der Klasse» ein Ort, öffnen die Links der Aufträge 3D-Flug, 2D-Karte und Zeitraffer direkt dort, der Link zur Auswahl enthält den Ort (<code>&amp;ort=Uster</code>) und das gedruckte Arbeitsblatt trägt oben einen QR-Code zum 3D-Flug an diesem Ort und nennt am Ende den Startlink.</p>
 </div>
 <p class="wsfoot" id="wsFoot"></p>
 </main>
@@ -359,9 +362,38 @@ document.getElementById('wsLink').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(url); wsMsg.textContent = 'Link kopiert – er öffnet die Seite mit dieser Auswahl.'; }
   catch (e) { window.prompt('Link zu dieser Auswahl:', url); }
 });
-document.getElementById('printWs').addEventListener('click', () => {
+/* QR-Code zum 3D-Flug am Ort der Klasse (Bibliothek qrcode-generator, erst beim Drucken mit Ort geladen) */
+let qrLib = null;
+const loadQrLib = () => qrLib || (qrLib = new Promise((res, rej) => {
+  const sc = document.createElement('script');
+  sc.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
+  sc.onload = () => typeof window.qrcode === 'function' ? res() : rej(new Error('qrcode fehlt'));
+  sc.onerror = () => { qrLib = null; rej(new Error('nicht geladen')); };
+  document.head.appendChild(sc);
+}));
+async function prepQr(){
+  const box = document.getElementById('wsQr'), img = document.getElementById('wsQrImg');
+  box.classList.remove('on');
+  if (!ort()) return;
+  const base = location.href.split(/[?#]/)[0].replace(/[^/]*$/, '');
+  const url = `${base}flug-3d.html?suche=${encodeURIComponent(ort())}`;
+  try {
+    await Promise.race([loadQrLib(), new Promise((_, rej) => setTimeout(() => rej(new Error('Zeit')), 4000))]);
+    const q = window.qrcode(0, 'M'); q.addData(url); q.make();
+    const n = q.getModuleCount(), cell = 8, pad = 4 * cell, cv = document.createElement('canvas');
+    cv.width = cv.height = n * cell + 2 * pad;
+    const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = '#000';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) g.fillRect(pad + c * cell, pad + r * cell, cell, cell);
+    await new Promise(res => { img.onload = res; img.onerror = res; img.src = cv.toDataURL('image/png'); });
+    img.alt = `QR-Code: 3D-Flug ${ort()}`;
+    document.getElementById('wsQrTxt').textContent = `Scannen und starten: 3D-Flug in ${ort()}. ${url}`;
+    box.classList.add('on');
+  } catch (e) { /* ohne Bibliothek: Startlink steht weiterhin in der Fusszeile */ }
+}
+document.getElementById('printWs').addEventListener('click', async () => {
   const sel = picked();
   if (!sel.length) { wsMsg.textContent = 'Bitte mindestens einen Auftrag ankreuzen.'; return; }
+  await prepQr();
   for (const t of tasks) t.classList.toggle('nows', !sel.includes(t.id));
   /* Fusszeile des Arbeitsblatts: Quelle, Link zu dieser Auswahl, Datenquellen, Druckdatum */
   const base = location.href.split(/[?#]/)[0].replace(/[^/]*$/, '');
