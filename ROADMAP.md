@@ -451,5 +451,5 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 
 ## 76. BibTeX in allen Ansichten, Kartenansicht schliessen
 - [x] Forschung: 2D-Karte – Knopf «BibTeX kopieren» neben «Zitiervorschlag kopieren», mit Kartenwerk, Jahr, Ort, Mitte LV95, Link und Abrufdatum.
-- [ ] Forschung: Zeitraffer – Knopf «BibTeX kopieren» neben «Zitiervorschlag kopieren», mit Ort, Ständen, Link und Abrufdatum.
+- [x] Forschung: Zeitraffer – Knopf «BibTeX kopieren» neben «Zitiervorschlag kopieren», mit Ort, Ständen, Link und Abrufdatum.
 - [ ] Handy: 3D-Flug – die Zurück-Taste schliesst auch die offene Kartenansicht (M); Methodik und README nachführen.

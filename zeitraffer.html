@@ -324,6 +324,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
           <button class="btn" id="vidBtn" type="button">Zeitraffer als Video (WebM)</button>
           <button class="btn" id="csvBtn" type="button" title="Jahr, Quelle, Ebene und Zeitstand jedes gezeigten Bilds – zum Zitieren">Liste der Stände (CSV)</button>
           <button class="btn" id="citeBtn" type="button" title="Zitiervorschlag mit Ort, Ständen, Ebenen, Link und Abrufdatum für Bericht oder Arbeit">Zitiervorschlag kopieren</button>
+          <button class="btn" id="bibBtn" type="button" title="Eintrag dieser Bildreihe für Zotero, Citavi, EndNote oder LaTeX">BibTeX kopieren</button>
           <div class="two-col">
             <button class="btn" id="linkBtn" type="button">Link kopieren</button>
             <button class="btn" id="qrBtn" type="button">QR-Code</button>
@@ -1760,6 +1761,22 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     }
     try { await navigator.clipboard.writeText(t); $('status').textContent = 'Zitiervorschlag kopiert.'; }
     catch (e) { window.prompt('Zitiervorschlag:', t.replace(/\n/g, ' ')); }
+  });
+
+  /* BibTeX der Bildreihe: gleiche Angaben wie der Zitiervorschlag; Sonderzeichen für LaTeX maskiert */
+  $('bibBtn').addEventListener('click', async () => {
+    if (!st.frames.length) { $('status').textContent = 'Noch keine Stände geladen.'; return; }
+    const tex = t => String(t).replace(/[{}\\]/g, '').replace(/([&%#_$])/g, '\\$1');
+    const d = new Date(), day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const [E, N] = toLV95(st.lon, st.lat), f0 = st.frames[0].label, f1 = st.frames[st.frames.length - 1].label;
+    const layers = [...new Set(st.frames.map(fr => fr.layer).filter(Boolean))].join(', ');
+    const url = permalink(), range = f0 === f1 ? f0 : f0 + '–' + f1;
+    const key = 'zeitreise_zeitraffer_' + (String(st.title).normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toLowerCase().slice(0, 30) || 'ort');
+    const bib = `@misc{${key},\n  title = {Zeitreise Schweiz: Zeitraffer von oben, ${tex(st.title)}, Stände ${tex(range)}},\n` +
+      `  howpublished = {\\url{${url}}},\n  url = {${url}},\n  urldate = {${day}},\n` +
+      `  note = {Mitte LV95 E ${Math.round(E)}, N ${Math.round(N)}. Daten: swisstopo (${tex(layers || 'geo.admin.ch')})},\n  language = {german}\n}\n`;
+    try { await navigator.clipboard.writeText(bib); $('status').textContent = 'BibTeX kopiert.'; }
+    catch (e) { window.prompt('BibTeX:', bib.replace(/\n/g, ' ')); }
   });
 
   let qrLib = null, qrFile = '';
