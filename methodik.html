@@ -106,6 +106,7 @@ main:focus{outline:none}
       <li><a href="#zeitraffer">Zeitraffer von oben</a></li>
       <li><a href="#zitieren">Zitiervorschlag</a></li>
       <li><a href="#barrierefreiheit">Barrierefreiheit</a></li>
+      <li><a href="#links">Links und Parameter</a></li>
     </ol>
   </div>
 </header>
@@ -261,6 +262,37 @@ Daten: © swisstopo (Landeskarte-Zeitreihe, ch.swisstopo.zeitreihen; Siegfriedka
   <li><b>Touch-Geräte:</b> Knöpfe und Links sind mindestens 44 px hoch. Wer im Betriebssystem «Bewegung reduzieren» wählt, sieht weniger Übergänge; die Kioske von 2D-Karte und Zeitraffer spielen dann nicht von selbst ab.</li>
 </ul>
 <div class="box">Grenzen: Karten, Luftbilder und das 3D-Bild sind Bilder; ihr Inhalt (welche Häuser, Strassen, Gewässer) wird nicht als Text beschrieben. Für Lernende, die nicht sehen, eignen sich die Exporte besser: Gebäudeliste und Statistik (CSV) lassen sich in einer Tabelle mit Bildschirmleser lesen.</div>
+<h2 id="links">11. Links und Parameter</h2>
+<p>Jede Ansicht lässt sich als Link weitergeben; die Knöpfe «Link kopieren» setzen die Angaben selbst ein. Von Hand lassen sie sich so kombinieren (Koordinaten in WGS84, Dezimalgrad):</p>
+<div class="tbl"><table>
+  <thead><tr><th>Ansicht</th><th>Angabe</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td rowspan="9">3D-Flug<br><code>flug-3d.html</code></td><td><code>lon</code>, <code>lat</code>, <code>h</code>, <code>hdg</code>, <code>pitch</code></td><td>Kamera: Lage, Höhe in m (200–20&nbsp;000), Blickrichtung und Neigung in Grad</td></tr>
+    <tr><td><code>c=lon,lat</code></td><td>Mitte des gebauten Gebiets</td></tr>
+    <tr><td><code>year</code>, <code>mode</code></td><td>Jahr 1870–1949; <code>fly</code> (Fliegen), <code>walk</code> (Gehen) oder <code>now</code> (Heute)</td></tr>
+    <tr><td><code>pin=lat,lon</code></td><td>markierter Punkt; allein genügt er, der Blick kommt von Süden</td></tr>
+    <tr><td><code>suche</code></td><td>Ort per Name (Ortssuche geo.admin.ch, Gemeinde zuerst), z.&nbsp;B. <code>?suche=Uster&amp;year=1900</code>; nur ohne Koordinaten</td></tr>
+    <tr><td><code>themen</code></td><td>Themen gleich einschalten: <code>ivs</code>, <code>isos</code>, <code>kgs</code>, <code>lubis</code>, <code>names</code>, <code>gew</code>, <code>areal</code> (mit Komma getrennt)</td></tr>
+    <tr><td><code>stories</code>, <code>story</code></td><td>Geschichten-Datei aus <code>stories/</code> (z.&nbsp;B. <code>basel</code>) bzw. eine einzelne Geschichte</td></tr>
+    <tr><td><code>kiosk=1</code></td><td>Ausstellung: Rundflug im Leerlauf um den Ort aus dem Link (auch mit <code>suche</code>), mit <code>stories</code> als Rundgang</td></tr>
+    <tr><td><code>embed=1</code></td><td>für den iframe auf einer Website</td></tr>
+    <tr><td rowspan="7">2D-Karte<br><code>karte-2d.html</code></td><td><code>lat</code>, <code>lon</code>, <code>z</code></td><td>Kartenmitte und Zoomstufe (12–19)</td></tr>
+    <tr><td><code>t</code>, <code>y</code>, <code>op</code></td><td>Zeitregler: Quelle <code>zeit</code> (Zeitreihe), <code>sieg</code> (Siegfriedkarte) oder <code>luft</code> (Luftbilder), Jahr, Durchsicht auf heute in Prozent</td></tr>
+    <tr><td><code>mode=cmp</code>, <code>l</code>, <code>ly</code>, <code>r</code>, <code>ry</code></td><td>Vergleich: Quelle und Jahr links und rechts (<code>zeit</code>, <code>sieg</code>, <code>dufour</code>, <code>luft</code>, <code>karte</code>, <code>foto</code>)</td></tr>
+    <tr><td><code>pin=lat,lon</code>, <code>mess=lat,lon;lat,lon</code></td><td>markierter Punkt bzw. Messung zwischen zwei Punkten</td></tr>
+    <tr><td><code>suche</code></td><td>Ort per Name, nur ohne Koordinaten, Punkt und Messung</td></tr>
+    <tr><td><code>stories</code></td><td>Geschichten-Datei aus <code>stories/</code></td></tr>
+    <tr><td><code>kiosk=1</code>, <code>embed=1</code></td><td>Ausstellung bzw. Website</td></tr>
+    <tr><td rowspan="6">Zeitraffer<br><code>zeitraffer.html</code></td><td><code>ort</code></td><td>Beispielort: <code>sulzer</code>, <code>flughafen</code>, <code>zuerich-west</code>, <code>rheinhafen</code>, <code>dixence</code>, <code>grindelwald</code>, <code>aletsch</code>, <code>wankdorf</code></td></tr>
+    <tr><td><code>lat</code>, <code>lon</code>, <code>z</code>, <code>name</code></td><td>eigener Ausschnitt: Mitte, Grösse (13–17) und Titel</td></tr>
+    <tr><td><code>mode</code>, <code>base</code>, <code>e</code></td><td><code>luft</code>, <code>karte</code> oder <code>cmp</code> (Vorher / Jetzt, mit <code>base=karte</code> auf Karten); Jahr des gezeigten Stands</td></tr>
+    <tr><td><code>suche</code></td><td>Ort per Name, nur ohne Beispielort und Koordinaten</td></tr>
+    <tr><td><code>stories</code></td><td>Geschichten als Ausschnitte</td></tr>
+    <tr><td><code>kiosk=1</code>, <code>embed=1</code></td><td>Ausstellung bzw. Website</td></tr>
+    <tr><td>Unterricht<br><code>unterricht.html</code></td><td><code>auftraege</code>, <code>ort</code></td><td>angekreuzte Aufträge (z.&nbsp;B. <code>1,6,8</code>) und Ort der Klasse</td></tr>
+  </tbody>
+</table></div>
+<p>Ungültige oder fehlende Angaben werden übergangen; die Ansicht startet dann wie ohne sie. Ortsnamen aus <code>suche</code> und <code>name</code> erscheinen nur als Text.</p>
 <p>Änderungen am Verfahren stehen im <a href="https://github.com/manudbtri-arch/winterthur-zeitreise/blob/main/CHANGELOG.md">Änderungsprotokoll</a>; der Quelltext ist auf <a href="https://github.com/manudbtri-arch/winterthur-zeitreise">GitHub</a> einsehbar.</p>
 <p class="printfoot" id="printFoot"></p>
 </main>

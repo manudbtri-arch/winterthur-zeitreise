@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Methodik: neuer Abschnitt «Links und Parameter» mit allen Link-Angaben von 3D-Flug, 2D-Karte, Zeitraffer und Unterrichtsseite.
 - Unterrichtsseite: Feld «Ort der Klasse» – die Links der Aufträge öffnen 3D-Flug, 2D-Karte und Zeitraffer direkt am Ort, der Link zur Auswahl enthält ihn (`&ort=`), das Arbeitsblatt nennt den Startlink.
 - 3D-Flug im Kiosk: `?kiosk=1&suche=Uster` lässt den Rundflug um den gefundenen Ort kreisen (Höhe aus dem Gelände); auf der Produktseite beim Museum erklärt.
 - 2D-Karte und Zeitraffer: Link mit Ortsnamen (`?suche=Uster`) zeigt den Ort ohne Koordinaten (Ortssuche von geo.admin.ch, Gemeinde zuerst); in der 2D-Karte mit `y=` für das Jahr kombinierbar.

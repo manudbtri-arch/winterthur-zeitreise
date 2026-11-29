@@ -494,5 +494,5 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 
 ## 84. Unterricht am eigenen Ort, Links erklärt, ohne Netz
 - [x] Schulen: Unterrichtsseite – Feld «Ort der Klasse»: alle Links der Aufträge öffnen 3D-Flug, 2D-Karte und Zeitraffer direkt dort (`?suche=`), der Ort steht im Link zur Auswahl (`&ort=`) und auf dem gedruckten Arbeitsblatt.
-- [ ] Forschung und Gemeinden: Methodik – Abschnitt «Links und Parameter» mit allen Link-Angaben der drei Ansichten (Ort, Jahr, Blick, Punkt, Messung, Suche, Kiosk, Einbetten, Geschichten, Themen).
+- [x] Forschung und Gemeinden: Methodik – Abschnitt «Links und Parameter» mit allen Link-Angaben der drei Ansichten (Ort, Jahr, Blick, Punkt, Messung, Suche, Kiosk, Einbetten, Geschichten, Themen).
 - [ ] Handy und Exkursion: 3D-Flug, 2D-Karte und Zeitraffer – Hinweis, wenn das Gerät keine Internetverbindung hat (Karten laden erst wieder mit Netz), und Meldung, sobald sie zurück ist.
