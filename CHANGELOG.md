@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Neue GitHub Action «Rundblick-Videos»: erzeugt den Rundblick 1880 bis heute automatisch als MP4 (quer 16:9, hoch 9:16 oder 360°-Video für VR) mit Titel, Beschreibung und Quellen, monatlich für den nächsten Ort der Liste; auf Wunsch Upload auf YouTube (Einrichtung in YOUTUBE.md). Der 3D-Flug hat dafür einen Render-Modus, der nur mit dem Aufnahmeprogramm aktiv ist.
 - 3D-Flug: «Rundblick 360°» im Reiter «Zeit» (live) und als Video im Reiter «Export»: Die Kamera kreist einmal ganz um den Ort, die Jahre laufen von 1880 bis heute, echte Häuser erscheinen im Jahr ihres Baujahrs (GWR); bis 1949 auf der Siegfriedkarte mit rekonstruierten Häusern, ab 1950 auf dem heutigen Luftbild, zuletzt der heutige Stand. Methodik, Produktseite und README nachgeführt.
 - 3D-Flug: Video «Rundflug durch die Jahre» (Reiter «Export», Hoch- oder Querformat): Die Kamera kreist automatisch um den Ort in der Bildmitte, die Kartenstände 1880, 1900, 1920, 1940 und heute folgen aufeinander, im Bild stehen Jahr, Ort und Quelle; während eine Karte lädt, pausiert die Aufnahme. Produktseite und README nachgeführt.
 - 3D-Flug: Sprunglink «Zum Menü» als erstes Tab-Ziel (nicht eingebettet und nicht im Kiosk); Tab gibt den Fokus durch das Menü weiter, bei geschlossenem Menü öffnet es die erste Tab-Taste, Esc schliesst es; beim Gehen mit gefangener Maus schaltet Tab das Menü wie bisher um. Methodik und Unterrichtsseite nachgeführt.

@@ -1,0 +1,6 @@
+[
+  {"id": "winterthur", "name": "Winterthur", "q": "lon=8.7290&lat=47.4890&h=800&hdg=15&pitch=-22"},
+  {"id": "basel", "name": "Basel", "q": "lon=7.5930&lat=47.5545&h=600&hdg=330&pitch=-30"},
+  {"id": "grindelwald", "name": "Grindelwald", "q": "lon=8.0330&lat=46.6020&h=2400&hdg=10&pitch=-28"},
+  {"id": "rapperswil", "name": "Rapperswil", "q": "lon=8.8350&lat=47.2050&h=1300&hdg=300&pitch=-25"}
+]

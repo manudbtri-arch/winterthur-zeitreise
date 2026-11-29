@@ -1,0 +1,92 @@
+# Rundblick-Videos: erzeugt mit echtem Cesium (Software-Grafik) den Rundblick 1880 bis heute als MP4 –
+# quer (16:9), hoch (9:16, für Shorts/Reels) oder als 360°-Video (VR) – und legt sie als Artefakt ab.
+# Auf Wunsch Upload auf YouTube (Zugang über Secrets, Einrichtung in YOUTUBE.md).
+# Von Hand: Actions → Rundblick-Videos → Run workflow. Monatlich: der nächste Ort der Liste, quer und hoch;
+# Upload nur, wenn die Repository-Variable YOUTUBE_STATUS auf private, unlisted oder public steht.
+name: Rundblick-Videos
+on:
+  workflow_dispatch:
+    inputs:
+      orte:
+        description: 'Orte aus tools/video-orte.json, mit Komma getrennt, oder «alle»'
+        default: 'winterthur'
+      formate:
+        description: 'Formate'
+        type: choice
+        options: ['quer,hoch', 'quer', 'hoch', '360', 'quer,hoch,360']
+        default: 'quer,hoch'
+      youtube:
+        description: 'Auf YouTube hochladen (nein, private, unlisted, public)'
+        type: choice
+        options: ['nein', 'private', 'unlisted', 'public']
+        default: 'nein'
+  schedule:
+    - cron: '23 4 5 * *'
+permissions:
+  contents: read
+concurrency:
+  group: rundblick-videos
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        env:
+          EV: ${{ github.event_name }}
+          IN_ORTE: ${{ inputs.orte }}
+          IN_FMT: ${{ inputs.formate }}
+          IN_YT: ${{ inputs.youtube }}
+          VARS_YT: ${{ vars.YOUTUBE_STATUS }}
+        run: |
+          node -e '
+            const orte = require("./tools/video-orte.json"), env = process.env;
+            let ids, fm, yt;
+            if (env.EV === "schedule") { ids = [orte[new Date().getUTCMonth() % orte.length].id]; fm = ["quer", "hoch"]; yt = env.VARS_YT || "nein"; }
+            else { ids = (env.IN_ORTE || "").trim() === "alle" ? orte.map(o => o.id) : (env.IN_ORTE || "").split(",").map(s => s.trim()).filter(Boolean); fm = (env.IN_FMT || "quer").split(","); yt = env.IN_YT || "nein"; }
+            if (!["nein", "private", "unlisted", "public"].includes(yt)) yt = "nein";
+            const bad = ids.filter(i => !orte.some(o => o.id === i));
+            if (bad.length || !ids.length) { console.error("Unbekannte Orte: " + bad.join(", ") + " – erlaubt: " + orte.map(o => o.id).join(", ")); process.exit(1); }
+            const include = []; for (const ort of ids) for (const fmt of fm) include.push({ort, fmt, youtube: yt});
+            require("fs").appendFileSync(env.GITHUB_OUTPUT, "matrix=" + JSON.stringify({include}) + "\n");
+            console.log(JSON.stringify(include));'
+  video:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install --no-save playwright@1.47.2
+      - run: npx playwright install --with-deps chromium
+      - name: ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: 360°-Angaben (google/spatial-media)
+        if: matrix.fmt == '360'
+        run: git clone -q --depth 1 https://github.com/google/spatial-media.git "$RUNNER_TEMP/spatial-media"
+      - name: Video rendern
+        env:
+          SPATIAL_MEDIA: ${{ runner.temp }}/spatial-media
+        run: node tools/rundblick-video.mjs "${{ matrix.ort }}" "${{ matrix.fmt }}" video-out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rundblick-${{ matrix.ort }}-${{ matrix.fmt }}
+          path: video-out/*
+          retention-days: 30
+      - name: Auf YouTube hochladen
+        if: matrix.youtube != 'nein'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          for f in video-out/*.mp4; do node tools/youtube-upload.mjs "$f" "${f%.mp4}.json" "${{ matrix.youtube }}"; done

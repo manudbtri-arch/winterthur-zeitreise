@@ -2679,7 +2679,9 @@ $('cmpBtn').addEventListener('click', saveCompare);
 /* ---------- Rundblick 360°: die Kamera kreist einmal ganz um den Ort, die Jahre laufen von 1880 bis heute ----------
    Echte Häuser erscheinen im Jahr ihres Baujahrs (GWR), nachgebaute mit der Kartenausgabe; ab 1950 nur Häuser mit Baujahr
    auf dem heutigen Luftbild (für spätere Jahre gibt es keine Siegfriedkarte), am Schluss der heutige Stand mit allen Gebäuden.
-   Live im Reiter «Zeit» oder als Video (Reiter «Export»). Während eine Karte lädt, steht der Rundblick still (und die Aufnahme pausiert). */
+   Live im Reiter «Zeit» oder als Video (Reiter «Export»). Während eine Karte lädt, steht der Rundblick still (und die Aufnahme pausiert).
+   Render-Modus für die GitHub Action «Rundblick-Videos» (tools/rundblick-video.mjs): Bild für Bild ohne Zeitdruck, auch als
+   360°-Video (Rundumbild, die Kamera steht über dem Ort). Nur aktiv, wenn das Aufnahmeprogramm window.__zrFrame bereitstellt. */
 const NOW_Y = new Date().getFullYear();
 const TOUR = [
   {from: 1880, to: 1899, ms: 3200, base: 1880},
@@ -2690,11 +2692,12 @@ const TOUR = [
   {from: NOW_Y, to: NOW_Y, ms: 4000, base: 'heute'}
 ];
 const TOUR_MS = TOUR.reduce((t, s) => t + s.ms, 0);
-const vid = {rec: null, cancel: false, ctr: null, h0: 0, pitch: 0, r: 0, t: 0, last: 0, on: false, run: false, out: null, fmt: '', label: ''};
+const vid = {rec: null, cancel: false, ctr: null, h0: 0, pitch: 0, r: 0, t: 0, last: 0, on: false, run: false, out: null, fmt: '', label: '',
+  render: null, scale: 1};
 const CAN_VIDEO = typeof MediaRecorder !== 'undefined' && typeof HTMLCanvasElement.prototype.captureStream === 'function';
 if (!CAN_VIDEO) { $('vidHoch').disabled = $('vidQuer').disabled = true; $('vidNote').textContent = 'Dieser Browser kann keine Videos aufnehmen (z. B. ältere Safari-Versionen); bitte Chrome, Edge oder Firefox verwenden.'; }
 /* genau eine volle Umdrehung über die ganze Dauer (bei «Bewegung reduzieren» eine halbe) */
-const TOUR_TURN = (REDUCE ? Math.PI : 2 * Math.PI) / (TOUR_MS / 1000);
+const tourTurn = () => (REDUCE && !vid.render ? Math.PI : 2 * Math.PI) / (TOUR_MS * vid.scale / 1000);
 function vidCenter(){
   /* Punkt in der Bildmitte; fehlt er (Blick in den Himmel) oder ist er zu weit weg, der Boden unter der Kamera */
   const cv = viewer.canvas, ray = camera.getPickRay(new C.Cartesian2(cv.clientWidth / 2, cv.clientHeight / 2));
@@ -2708,17 +2711,18 @@ function vidCenter(){
   return {enu: C.Transforms.eastNorthUpToFixedFrame(p), r: Math.min(r, 2500), pitch};
 }
 scene.preRender.addEventListener(() => {
-  if (!vid.on) return;
+  if (!vid.on || vid.fmt === '360') return;
   const now = performance.now();
-  if (vid.run) vid.t += now - vid.last;
+  if (vid.run && !vid.render) vid.t += now - vid.last;   /* im Render-Modus zählt jedes Bild einen festen Schritt */
   vid.last = now;
-  const h = vid.h0 + TOUR_TURN * vid.t / 1000, p = C.Math.toRadians(vid.pitch), r = vid.r;
+  const h = vid.h0 + tourTurn() * vid.t / 1000, p = C.Math.toRadians(vid.pitch), r = vid.r;
   const local = new C.Cartesian3(-Math.sin(h) * Math.cos(p) * r, -Math.cos(h) * Math.cos(p) * r, -Math.sin(p) * r);
   camera.setView({destination: C.Matrix4.multiplyByPoint(vid.ctr, local, new C.Cartesian3()), orientation: {heading: h, pitch: p, roll: 0}});
 });
+const tourCredit = () => `${vid.label} · © swisstopo, BFS GWR · ${location.host}${location.pathname.replace(/[^/]*$/, '')}`;
 /* Video: jedes gerenderte Bild in die Videoleinwand kopieren (Ausschnitt im gewählten Format) und beschriften */
 scene.postRender.addEventListener(() => {
-  if (!vid.on || !vid.out) return;
+  if (!vid.on || !vid.out || vid.fmt === '360') return;
   const src = viewer.canvas, out = vid.out, g = out.getContext('2d'), W = out.width, H = out.height;
   const a = W / H, sw = Math.min(src.width, src.height * a), sh = sw / a;
   g.drawImage(src, (src.width - sw) / 2, (src.height - sh) / 2, sw, sh, 0, 0, W, H);
@@ -2727,14 +2731,14 @@ scene.postRender.addEventListener(() => {
   gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.72)');
   g.fillStyle = gr; g.fillRect(0, H - band, W, band);
   /* Fortschritt der Umdrehung als feine Linie am oberen Rand */
-  g.fillStyle = 'rgba(255,255,255,.8)'; g.fillRect(0, 0, W * Math.min(1, vid.t / TOUR_MS), Math.max(3, Math.round(4 * u)));
+  g.fillStyle = 'rgba(255,255,255,.8)'; g.fillRect(0, 0, W * Math.min(1, vid.t / (TOUR_MS * vid.scale)), Math.max(3, Math.round(4 * u)));
   g.textBaseline = 'alphabetic'; g.fillStyle = '#fff';
   g.font = `800 ${Math.round(84 * u)}px Archivo, system-ui, sans-serif`;
   g.fillText(present ? 'Heute' : $('yBig').textContent, pad, H - Math.round(96 * u));
   g.font = `600 ${Math.round(30 * u)}px Archivo, system-ui, sans-serif`;
   g.fillText(placeName, pad, H - Math.round(56 * u), W - 2 * pad);
   g.fillStyle = 'rgba(255,255,255,.85)'; g.font = `400 ${Math.round(17 * u)}px Archivo, system-ui, sans-serif`;
-  g.fillText(`${vid.label} · © swisstopo, BFS GWR · ${location.host}${location.pathname.replace(/[^/]*$/, '')}`, pad, H - Math.round(26 * u), W - 2 * pad);
+  g.fillText(tourCredit(), pad, H - Math.round(26 * u), W - 2 * pad);
 });
 const setChk = (id, v) => { if ($(id).checked !== v) { $(id).checked = v; $(id).dispatchEvent(new Event('change')); } };
 /* Abschnitt des Rundblicks vorbereiten: Kartengrund und Ebenen */
@@ -2757,10 +2761,90 @@ function tourYear(y){
   applyYear(y);
   $('yBig').textContent = y;
 }
+
+/* ---- Render-Modus: Bild für Bild (eigene Renderschleife), flach oder als 360°-Rundumbild ---- */
+const loadedNow = () => globe.tilesLoaded && (!bldTs || !bldTs.show || bldTs.tilesLoaded) && (!tiles.v || !tiles.v.show || tiles.v.tilesLoaded);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+/* 360°: sechs Würfelseiten (Blick nach N, O, S, W, oben, unten), dann in ein Rundumbild (2:1) umrechnen */
+const CUBE = [{h: 0, p: 0}, {h: 90, p: 0}, {h: 180, p: 0}, {h: 270, p: 0}, {h: 0, p: 90}, {h: 0, p: -90}];
+const cube = {faces: null, map: null, W: 0, H: 0, S: 0, out: null};
+function cubeSetup(S, W){
+  const H = W / 2, rad = Math.PI / 180;
+  /* Achsen je Seite in ENU (Ost, Nord, Oben): Blickrichtung d, rechts r, oben u */
+  const ax = CUBE.map(f => {
+    const h = f.h * rad, p = f.p * rad;
+    const d = [Math.sin(h) * Math.cos(p), Math.cos(h) * Math.cos(p), Math.sin(p)];
+    const r = [Math.cos(h), -Math.sin(h), 0];
+    const u = [r[1] * d[2] - r[2] * d[1], r[2] * d[0] - r[0] * d[2], r[0] * d[1] - r[1] * d[0]];   /* oben = rechts × Blick */
+    return {d, r, u};
+  });
+  const map = new Int32Array(W * H);
+  for (let y = 0; y < H; y++) {
+    const lat = Math.PI / 2 - (y + 0.5) / H * Math.PI;
+    for (let x = 0; x < W; x++) {
+      const lon = (x + 0.5) / W * 2 * Math.PI - Math.PI;   /* Bildmitte = Norden */
+      const v = [Math.cos(lat) * Math.sin(lon), Math.cos(lat) * Math.cos(lon), Math.sin(lat)];
+      let best = 0, bd = -2;
+      for (let i = 0; i < 6; i++) { const t = v[0] * ax[i].d[0] + v[1] * ax[i].d[1] + v[2] * ax[i].d[2]; if (t > bd) { bd = t; best = i; } }
+      const A = ax[best];
+      const sx = (v[0] * A.r[0] + v[1] * A.r[1] + v[2] * A.r[2]) / bd, sy = (v[0] * A.u[0] + v[1] * A.u[1] + v[2] * A.u[2]) / bd;
+      const px = Math.min(S - 1, Math.max(0, Math.floor((sx + 1) / 2 * S))), py = Math.min(S - 1, Math.max(0, Math.floor((1 - sy) / 2 * S)));
+      map[y * W + x] = (best * S + py) * S + px;
+    }
+  }
+  cube.faces = new Uint8ClampedArray(6 * S * S * 4);
+  cube.map = map; cube.W = W; cube.H = H; cube.S = S;
+  cube.out = document.createElement('canvas'); cube.out.width = W; cube.out.height = H;
+}
+const _scratch = document.createElement('canvas');
+function grabFace(i){
+  const S = cube.S, src = viewer.canvas;
+  _scratch.width = S; _scratch.height = S;
+  const g = _scratch.getContext('2d', {willReadFrequently: true});
+  g.drawImage(src, 0, 0, src.width, src.height, 0, 0, S, S);
+  cube.faces.set(g.getImageData(0, 0, S, S).data, i * S * S * 4);
+}
+/* eine Würfelseite rendern, bei fehlenden Kacheln kurz nachladen lassen */
+async function renderFace(i, pos, wait = 10){
+  camera.setView({destination: pos, orientation: {heading: C.Math.toRadians(CUBE[i].h), pitch: C.Math.toRadians(CUBE[i].p), roll: 0}});
+  viewer.render();
+  for (let k = 0; k < wait && !loadedNow(); k++) { await sleep(150); viewer.render(); }
+  return loadedNow();
+}
+function compose360(){
+  const {W, H, map, faces} = cube, g = cube.out.getContext('2d'), img = g.createImageData(W, H), d = img.data;
+  for (let j = 0, n = W * H; j < n; j++) { const s = map[j] * 4, o = j * 4; d[o] = faces[s]; d[o + 1] = faces[s + 1]; d[o + 2] = faces[s + 2]; d[o + 3] = 255; }
+  g.putImageData(img, 0, 0);
+  /* Jahr, Ort und Quelle viermal rundum knapp unter dem Horizont, damit man sie in jeder Blickrichtung findet */
+  const u = W / 3840;
+  for (let k = 0; k < 4; k++) {
+    const x = (k + 0.5) / 4 * W, y = H * 0.62;
+    g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(x - 300 * u, y - 70 * u, 600 * u, 120 * u);
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.font = `800 ${Math.round(56 * u)}px Archivo, system-ui, sans-serif`; g.fillText(`${present ? 'Heute' : $('yBig').textContent} · ${placeName}`, x, y, 580 * u);
+    g.font = `400 ${Math.round(18 * u)}px Archivo, system-ui, sans-serif`; g.fillText(tourCredit(), x, y + 34 * u, 580 * u);
+  }
+  g.textAlign = 'start';
+  return cube.out;
+}
+/* ein Bild des Render-Modus erzeugen; prewarm: nur laden, nichts senden */
+async function renderStep(pos360, wait){
+  if (vid.fmt === '360') {
+    let ok = true;
+    for (let i = 0; i < 6; i++) { ok = (await renderFace(i, pos360, wait)) && ok; grabFace(i); }
+    return {ok, cv: compose360()};
+  }
+  viewer.render();
+  for (let k = 0; k < wait && !loadedNow(); k++) { await sleep(150); viewer.render(); }
+  return {ok: loadedNow(), cv: vid.out};
+}
+
 const tourBtns = () => [$('rundBtn'), $('vidHoch'), $('vidQuer')];
-async function runTour(fmt){
+async function runTour(fmt, opt = {}){
   if (vid.on) { vid.cancel = true; return; }
   if (cmpBusy) return;
+  const render = opt.render && typeof window.__zrFrame === 'function' ? opt : null;
+  if (fmt === '360' && !render) return;
   const btn = $(fmt === 'hoch' ? 'vidHoch' : fmt === 'quer' ? 'vidQuer' : 'rundBtn'), label = btn.textContent;
   const keep = ['bld', 'genOn', 'groundOn', 'veg'].map(id => [id, $(id).checked]);
   const was = {present, year: +$('yr').value || 1880, src: $('src').value, walk,
@@ -2768,13 +2852,23 @@ async function runTour(fmt){
   if (document.pointerLockElement) document.exitPointerLock();
   if (walk) setMode(false);
   const c = vidCenter();
-  Object.assign(vid, {ctr: c.enu, r: c.r, pitch: c.pitch, h0: camera.heading, t: 0, last: performance.now(), cancel: false, fmt: fmt || '', run: false, rec: null, out: null});
-  let rec = null, mime = '';
+  Object.assign(vid, {ctr: c.enu, r: c.r, pitch: c.pitch, h0: camera.heading, t: 0, last: performance.now(), cancel: false, fmt: fmt || '', run: false, rec: null, out: null,
+    render, scale: render && render.scale > 0 ? render.scale : 1});
+  let rec = null, mime = '', pos360 = null, oldFov = null;
   const chunks = [];
-  if (fmt) {
-    if (!CAN_VIDEO) return;
+  if (fmt && fmt !== '360') {
     vid.out = document.createElement('canvas');
     [vid.out.width, vid.out.height] = fmt === 'hoch' ? [720, 1280] : [1280, 720];
+  }
+  if (fmt === '360') {
+    /* Standpunkt über der Bildmitte; die Würfelseiten brauchen 90° Blickwinkel bei quadratischem Bild */
+    pos360 = C.Matrix4.multiplyByPoint(c.enu, new C.Cartesian3(0, 0, render.height360 || 120), new C.Cartesian3());
+    oldFov = camera.frustum.fov; camera.frustum.fov = C.Math.PI_OVER_TWO;
+    cubeSetup(render.face || 1024, render.width360 || 3840);
+  }
+  if (render) viewer.useDefaultRenderLoop = false;
+  else if (fmt) {
+    if (!CAN_VIDEO) return;
     mime = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'].find(m => MediaRecorder.isTypeSupported(m)) || '';
     try {
       const stream = vid.out.captureStream(30);
@@ -2789,29 +2883,41 @@ async function runTour(fmt){
   btn.textContent = 'Abbrechen'; $('cmpBtn').disabled = true;
   const hold = () => { vid.run = false; if (rec && rec.state === 'recording') rec.pause(); };
   const go = () => { if (rec) { if (rec.state === 'inactive') rec.start(500); else if (rec.state === 'paused') rec.resume(); } vid.last = performance.now(); vid.run = true; };
+  let frames = 0;
   try {
     let t0 = 0;
     for (let i = 0; i < TOUR.length && !vid.cancel; i++) {
-      const seg = TOUR[i];
+      const seg = TOUR[i], ms = seg.ms * vid.scale;
       hold();
-      toast(`Rundblick: lade ${seg.base === 'heute' ? 'heute' : seg.from} …`, 20000);
+      if (!render) toast(`Rundblick: lade ${seg.base === 'heute' ? 'heute' : seg.from} …`, 20000);
       tourBase(seg);
-      await settle();
+      if (render) {
+        /* ohne eigene Renderschleife laden: so lange Bilder rendern, bis alles da ist (höchstens 90 s) */
+        const tl = performance.now();
+        while (performance.now() - tl < 90000) { await sleep(400); if ((await renderStep(pos360, 4)).ok && performance.now() - tl > 2000) break; }
+      } else await settle();
       if (vid.cancel) break;
-      toast(`Rundblick ${seg.base === 'heute' ? 'heute' : seg.from + '–' + seg.to}${rec ? ' · Aufnahme' : ''}`, 1600);
+      if (!render) toast(`Rundblick ${seg.base === 'heute' ? 'heute' : seg.from + '–' + seg.to}${rec ? ' · Aufnahme' : ''}`, 1600);
       go();
-      while (vid.t - t0 < seg.ms && !vid.cancel) {
-        const f = Math.min(1, (vid.t - t0) / seg.ms);
+      while (vid.t - t0 < ms && !vid.cancel) {
+        const f = Math.min(1, (vid.t - t0) / ms);
         if (seg.base !== 'heute') tourYear(Math.round(seg.from + (seg.to - seg.from) * f));
-        await new Promise(r => setTimeout(r, 120));
+        if (render) {
+          const {cv} = await renderStep(pos360, 10);
+          await window.__zrFrame(cv.toDataURL('image/jpeg', 0.92), frames++);
+          vid.t += 1000 / (render.fps || 24);
+        } else await sleep(120);
       }
-      t0 += seg.ms;
+      t0 += ms;
     }
   } catch (e) { console.error(e); vid.cancel = true; }
   vid.run = false;
   if (rec && rec.state !== 'inactive') { rec.stop(); await stopped; }
-  vid.on = false; vid.out = null; vid.rec = null; ctl.enableInputs = !locked;
+  if (render) viewer.useDefaultRenderLoop = true;
+  if (oldFov !== null) camera.frustum.fov = oldFov;
+  vid.on = false; vid.out = null; vid.rec = null; vid.render = null; ctl.enableInputs = !locked;
   btn.textContent = label; for (const b of tourBtns()) b.disabled = (b !== $('rundBtn') && !CAN_VIDEO); $('cmpBtn').disabled = false;
+  const startLink = (() => { camera.setView({destination: was.pos, orientation: {heading: was.hdg, pitch: was.pitch, roll: was.roll}}); return permalink(); })();
   /* Ausgangslage wiederherstellen: Jahr bzw. heute, Kartengrund, Ebenen, Blick und Modus */
   if (was.present) { if (!present) setPresent(true); }
   else {
@@ -2821,8 +2927,8 @@ async function runTour(fmt){
     showLayer(); applyYear(was.year);
   }
   for (const [id, v] of keep) setChk(id, v);
-  camera.setView({destination: was.pos, orientation: {heading: was.hdg, pitch: was.pitch, roll: was.roll}});
   if (was.walk) setMode(true);
+  if (render) return {ok: !vid.cancel, frames, fps: render.fps || 24, ort: placeName, link: startLink, bis: NOW_Y};
   if (!fmt) { toast(vid.cancel ? 'Rundblick abgebrochen' : 'Rundblick fertig'); return; }
   if (vid.cancel || !chunks.length) { toast('Video abgebrochen'); return; }
   const type = (mime || 'video/webm').split(';')[0], ext = type === 'video/mp4' ? 'mp4' : 'webm';
@@ -2839,6 +2945,11 @@ async function runTour(fmt){
 $('rundBtn').addEventListener('click', () => runTour(''));
 $('vidHoch').addEventListener('click', () => runTour('hoch'));
 $('vidQuer').addEventListener('click', () => runTour('quer'));
+/* Schnittstelle für das Aufnahmeprogramm der GitHub Action (nur wenn es window.__zrFrame bereitstellt) */
+if (typeof window.__zrFrame === 'function') {
+  window.__zrRender = (fmt, opt) => runTour(fmt, Object.assign({render: true}, opt || {}));
+  window.__zrReady = () => terrainOk && loadedNow();
+}
 
 /* ---------- Gebäude-Export: belegte und rekonstruierte Häuser des gebauten Gebiets zum gewählten Jahr ---------- */
 const SRC_OLD = 'swissBUILDINGS3D (swisstopo), Gebäuderegister GWR (BFS)';
