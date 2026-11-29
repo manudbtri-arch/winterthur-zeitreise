@@ -496,3 +496,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Schulen: Unterrichtsseite – Feld «Ort der Klasse»: alle Links der Aufträge öffnen 3D-Flug, 2D-Karte und Zeitraffer direkt dort (`?suche=`), der Ort steht im Link zur Auswahl (`&ort=`) und auf dem gedruckten Arbeitsblatt.
 - [x] Forschung und Gemeinden: Methodik – Abschnitt «Links und Parameter» mit allen Link-Angaben der drei Ansichten (Ort, Jahr, Blick, Punkt, Messung, Suche, Kiosk, Einbetten, Geschichten, Themen).
 - [x] Handy und Exkursion: 3D-Flug, 2D-Karte und Zeitraffer – Hinweis, wenn das Gerät keine Internetverbindung hat (Karten laden erst wieder mit Netz), und Meldung, sobald sie zurück ist.
+
+## 85. Eigener Ort von der ersten Seite an, QR-Code auf dem Arbeitsblatt
+- [x] Gemeinden: Produktseite – Feld «Ihr Ort» mit Jahr unter den Beispielorten öffnet 3D-Flug, 2D-Karte oder Zeitraffer direkt am eigenen Ort (`?suche=`; funktioniert auch ohne JavaScript).
+- [ ] Schulen: Unterrichtsseite – mit «Ort der Klasse» trägt das gedruckte Arbeitsblatt einen QR-Code zum 3D-Flug an diesem Ort.
+- [ ] 2D-Karte: `year` aus dem Link (z. B. vom Feld «Ihr Ort») als Jahr der Siegfriedkarte übernehmen, wenn kein `t`/`y` angegeben ist.

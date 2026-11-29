@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Produktseite: Feld «Ihr Ort» mit Jahr öffnet 3D-Flug, 2D-Karte oder Zeitraffer direkt an der eigenen Gemeinde oder Adresse.
 - 3D-Flug, 2D-Karte und Zeitraffer: Hinweis, wenn das Gerät keine Internetverbindung hat (Geladenes bleibt sichtbar), und Meldung, sobald sie zurück ist.
 - Methodik: neuer Abschnitt «Links und Parameter» mit allen Link-Angaben von 3D-Flug, 2D-Karte, Zeitraffer und Unterrichtsseite.
 - Unterrichtsseite: Feld «Ort der Klasse» – die Links der Aufträge öffnen 3D-Flug, 2D-Karte und Zeitraffer direkt am Ort, der Link zur Auswahl enthält ihn (`&ort=`), das Arbeitsblatt nennt den Startlink.

@@ -112,6 +112,11 @@ h3{font-size:20px;margin:0 0 6px}
 .quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--mute)}
 .quick a{display:inline-flex;align-items:center;min-height:36px;padding:4px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;text-decoration:none}
 .quick a:hover{border-color:var(--brick);color:var(--brick)}
+.mine{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:15px}
+.mine label{font-weight:600}
+.mine input,.mine select{min-height:46px;font:16px Archivo,sans-serif;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.mine input{flex:1 1 200px}
+.mine input:focus-visible,.mine select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:clamp(28px,4vw,44px)}
 .facts div{background:var(--card);padding:18px 20px}
 .facts b{display:block;font-size:26px;line-height:1.1;font-weight:800;color:var(--brick)}
@@ -150,7 +155,7 @@ main:focus{outline:none}
 @media print{
   :root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#000;--mute:#333;--line:#bbb;--blue:#000;--brick:#000;--tint:#fff}
   body{font-size:11pt;line-height:1.45;background:#fff}
-  nav,.skip,.cta,.play,.stagenote,.quick,#contactBtn,#contactNote,.printbtn{display:none!important}
+  nav,.skip,.cta,.play,.stagenote,.quick,.mine,#contactBtn,#contactNote,.printbtn{display:none!important}
   .wrap{max-width:none;padding:0}
   .band,.hero{padding:14pt 0}
   h1{font-size:24pt;max-width:none}h2{font-size:16pt;break-after:avoid}h3{font-size:12pt;break-after:avoid}
@@ -215,6 +220,14 @@ main:focus{outline:none}
       <a href="zeitraffer.html">Zeitraffer von oben</a>
       <a href="karte-2d.html">2D-Wischvergleich</a>
     </div>
+    <form class="mine" action="flug-3d.html" method="get" role="search" aria-label="Eigenen Ort ansehen">
+      <label for="mineQ">Ihr Ort:</label>
+      <input id="mineQ" name="suche" type="text" required maxlength="80" autocomplete="off" placeholder="Gemeinde oder Adresse">
+      <select name="year" aria-label="Jahr"><option>1880</option><option selected>1900</option><option>1920</option><option>1940</option></select>
+      <button class="btn primary" type="submit">Im 3D-Flug ansehen</button>
+      <button class="btn" type="submit" formaction="karte-2d.html">2D-Karte</button>
+      <button class="btn" type="submit" formaction="zeitraffer.html">Zeitraffer</button>
+    </form>
 
     <div class="facts">
       <div><b>1870–1949</b><span>Siegfriedkarte, ein Kartenstand pro Jahr</span></div>
