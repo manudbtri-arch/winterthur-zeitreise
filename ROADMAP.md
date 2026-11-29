@@ -383,3 +383,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [ ] Barrierefreiheit: 3D-Flug mit Sprunglink «Zum Menü» als erstes Tab-Ziel (nicht im Einbettungs- und Kiosk-Modus). – zurückgestellt: Die Tab-Taste öffnet und schliesst im 3D-Flug das Menü und bewegt den Fokus nicht; ein Sprunglink wäre so nicht erreichbar. Braucht zuerst einen Entscheid, ob Tab im Menü den Fokus weitergeben soll.
 - [x] Produktseite: Abschnitt für Schulen nennt das Arbeitsblatt nach Mass (Aufträge ankreuzen, als Link teilen).
 - [x] Handy: Story-Werkstatt – kleine Tasten und Links auf Touch-Geräten mindestens 44 px hoch.
+
+## 63. Arbeitsblatt fertig, Fingerbreite auf den Textseiten
+- [ ] Schulen: Auswahl der Aufträge mit Knöpfen «Alle» und «Keine».
+- [ ] Schulen: Gedrucktes Arbeitsblatt nennt am Ende Datenquellen und den Link zur Auswahl, damit Kopien nachvollziehbar bleiben.
+- [ ] Handy: Produktseite, Methodik und Unterrichtsseite – Links in Navigation und Fusszeile auf Touch-Geräten mindestens 44 px hoch.
