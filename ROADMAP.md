@@ -401,5 +401,5 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 
 ## 66. Karte drucken, Druck dokumentiert
 - [x] Gemeinden und Forschung: 2D-Karte – Druck (Ctrl+P) zeigt nur die Karte, unten mit Kartenwerk, Jahr, Ort, Mitte LV95, Link, Druckdatum und Quelle.
-- [ ] Methodik und README: Druckfusszeilen (Methodik, Unterrichtsseite, Infoblatt, QR-Blatt, 2D-Karte) und Fokusrahmen beschreiben.
+- [x] Methodik und README: Druckfusszeilen (Methodik, Unterrichtsseite, Infoblatt, QR-Blatt, 2D-Karte) und Fokusrahmen beschreiben.
 - [ ] Gemeinden: Produktseite – Abschnitt «Auf der Gemeinde-Website» nennt den Kartendruck der 2D-Karte für Aushang und Sitzungsunterlagen.
