@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Unterrichtsseite: Auch der gewöhnliche Druck (ohne «Arbeitsblatt drucken») nennt am Ende Adresse, Druckdatum und Datenquellen.
 - Produktseite: Das gedruckte Infoblatt nennt neben der Adresse auch das Druckdatum.
 - 3D-Flug, 2D-Karte, Story-Werkstatt, Methodik und Unterrichtsseite: sichtbarer Fokusrahmen für Links, Knöpfe, Häkchen und Aufklapper bei Tastaturbedienung.
 - Methodik: Die Druckansicht nennt am Ende Adresse der Seite, Druckdatum und Datenquellen, damit eine beigelegte PDF nachvollziehbar bleibt.

@@ -396,5 +396,5 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 
 ## 65. Gedrucktes nachvollziehbar
 - [x] Gemeinden: Infoblatt der Produktseite nennt neben der Adresse auch das Druckdatum.
-- [ ] Schulen: Unterrichtsseite – auch der gewöhnliche Druck (ohne «Arbeitsblatt drucken») nennt am Ende Adresse, Druckdatum und Datenquellen.
+- [x] Schulen: Unterrichtsseite – auch der gewöhnliche Druck (ohne «Arbeitsblatt drucken») nennt am Ende Adresse, Druckdatum und Datenquellen.
 - [ ] Gemeinden: Story-Werkstatt – das QR-Blatt für Tafeln nennt Druckdatum und Datenquellen.
