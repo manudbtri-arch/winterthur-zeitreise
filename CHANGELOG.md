@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Methodik und README: BibTeX der 3D-Ansicht und Zurück-Taste in 2D-Karte und Zeitraffer beschrieben.
 - 2D-Karte und Zeitraffer: Die Zurück-Taste schliesst zuerst das offene QR-Code-Fenster, statt die Seite zu verlassen.
 - 3D-Flug: Knopf «BibTeX kopieren» im Reiter «Export» liefert einen Eintrag mit Ort, Jahr, Kartenstand, Link auf genau diese Ansicht und Abrufdatum für die Literaturverwaltung.
 - Unterrichtsseite und README: BibTeX und RIS für die Literaturverwaltung sowie die Zurück-Taste im 3D-Flug erwähnt.

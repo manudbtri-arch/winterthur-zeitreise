@@ -447,4 +447,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 75. Ansichten in der Literaturverwaltung, Zurück-Taste überall
 - [x] Forschung: 3D-Flug – Knopf «BibTeX kopieren» im Reiter «Export»: Eintrag mit Ort, Jahr, Kartenstand, Link auf genau diese Ansicht und Abrufdatum.
 - [x] Handy: 2D-Karte und Zeitraffer – die Zurück-Taste schliesst zuerst das offene QR-Code-Fenster, wie im 3D-Flug.
-- [ ] Methodik und README: BibTeX der 3D-Ansicht und Zurück-Taste in 2D-Karte und Zeitraffer beschreiben.
+- [x] Methodik und README: BibTeX der 3D-Ansicht und Zurück-Taste in 2D-Karte und Zeitraffer beschreiben.
