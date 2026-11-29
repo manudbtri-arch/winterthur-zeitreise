@@ -323,10 +323,10 @@ const LINK = (() => {
     mode: ['fly', 'walk', 'now'].includes(q.get('mode')) ? q.get('mode') : 'fly'};
 })();
 
-/* Ort per Name aus dem Link (?suche=Thun, optional &year=1900): nur ohne Koordinaten, Kiosk und Geschichten; Ziel kommt aus der Ortssuche von geo.admin.ch */
+/* Ort per Name aus dem Link (?suche=Thun, optional &year=1900; auch ?kiosk=1&suche=Thun): nur ohne Koordinaten und Geschichten; Ziel kommt aus der Ortssuche von geo.admin.ch */
 const SUCHE = (() => {
   const q = new URLSearchParams(location.search), t = (q.get('suche') || '').trim().slice(0, 80);
-  if (!t || LINK || KIOSK || q.get('stories') || q.get('story')) return null;
+  if (!t || LINK || q.get('stories') || q.get('story')) return null;
   const y = Math.round(Number(q.get('year')));
   return {text: t, year: y >= 1870 && y <= 1949 ? y : null};
 })();
@@ -3143,15 +3143,18 @@ $('toTl').addEventListener('click', () => {
 /* ---------- Kiosk-Modus (?kiosk=1): Rundflug oder Story-Rundgang (?kiosk=1&stories=<name>) im Leerlauf, Neustart nach 2 Min. ---------- */
 const kiosk = {auto: false, last: performance.now(), hdg: 0, yearT: 0, ei: 0, si: 0, tour: false, startedAt: performance.now()};
 /* Mittelpunkt des Rundflugs: Altstadt Winterthur, oder mit Link (?kiosk=1&lon=&lat=, bzw. c=) der Ort aus dem Link; Höhe aus dem Gelände */
-const KIOSK_LL = LINK ? LINK.c : [8.7290, 47.4997];
+let KIOSK_LL = LINK ? LINK.c : [8.7290, 47.4997];
 let KIOSK_ENU = C.Transforms.eastNorthUpToFixedFrame(C.Cartesian3.fromDegrees(KIOSK_LL[0], KIOSK_LL[1], 450));
-if (KIOSK) (async () => {
+/* Höhe des Mittelpunkts aus dem Gelände; mit ?suche= erneut, sobald der Ort gefunden ist */
+async function kioskGround(){
+  const ll = KIOSK_LL;
   while (!terrainOk) await new Promise(r => setTimeout(r, 500));
   try {
-    const [p] = await C.sampleTerrainMostDetailed(viewer.terrainProvider, [C.Cartographic.fromDegrees(KIOSK_LL[0], KIOSK_LL[1])]);
-    if (Number.isFinite(p.height)) KIOSK_ENU = C.Transforms.eastNorthUpToFixedFrame(C.Cartesian3.fromDegrees(KIOSK_LL[0], KIOSK_LL[1], p.height - 40));
+    const [p] = await C.sampleTerrainMostDetailed(viewer.terrainProvider, [C.Cartographic.fromDegrees(ll[0], ll[1])]);
+    if (Number.isFinite(p.height) && ll === KIOSK_LL) KIOSK_ENU = C.Transforms.eastNorthUpToFixedFrame(C.Cartesian3.fromDegrees(ll[0], ll[1], p.height - 40));
   } catch (e) {}
-})();
+}
+if (KIOSK) kioskGround();
 /* Kamera im Kreis um die Altstadt: Blickrichtung aus Kurs und Neigung, Abstand r */
 function kioskView(h, pDeg, r){
   const p = C.Math.toRadians(pDeg);
@@ -3245,7 +3248,14 @@ if (LINK) {
       const it = {name: plain(r.attrs.label), lon: +r.attrs.lon, lat: +r.attrs.lat};
       searchStart = [it.lon, it.lat];
       $('q').value = it.name;
-      goPlace(it);
+      if (KIOSK) {
+        /* Kiosk: Rundflug um den gefundenen Ort statt Flug dorthin */
+        KIOSK_LL = searchStart;
+        KIOSK_ENU = C.Transforms.eastNorthUpToFixedFrame(C.Cartesian3.fromDegrees(it.lon, it.lat, 450));
+        kioskGround();
+        placeName = it.name; placeKey = `${Math.round(it.lon * 50)}:${Math.round(it.lat * 50)}`;
+        if (terrainOk && !present) buildHouses(searchStart);
+      } else goPlace(it);
     }).catch(() => toast('Ortssuche nicht erreichbar – bitte im Menü suchen', 4000));
 }
 })();
