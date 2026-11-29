@@ -69,6 +69,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 @media(max-width:600px){.panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:46vh;padding:14px}.year{margin-top:0}.tag{top:8px}
   .ptog{display:block;width:100%;margin:0 0 10px}
   .panel.min{padding:8px}.panel.min > :not(.ptog){display:none!important}.panel.min .ptog{margin:0}}
+/* Handy im Querformat: schmale, kompakte Steuerung, damit mehr Karte sichtbar bleibt; einklappbar wie im Hochformat */
+@media(orientation:landscape) and (max-height:500px){.panel{top:8px;left:8px;bottom:8px;width:270px;padding:10px 12px}
+  h1{font-size:18px}.sub{font-size:13px;margin:0 0 8px}.year{font-size:34px;margin:2px 0 0}.yl{margin:0 0 6px}
+  .tabs{margin-bottom:8px}label{margin:8px 0 4px}.note{margin-top:10px;padding-top:8px}.tag{top:8px}
+  .ptog{display:block;width:100%;margin:0 0 8px}
+  .panel.min{bottom:auto;padding:6px}.panel.min > :not(.ptog){display:none!important}.panel.min .ptog{margin:0}}
 .skip{position:absolute;left:12px;top:-60px;z-index:3000;background:var(--blue);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
 .skip:focus{top:12px}
 .panel:focus{outline:none}
@@ -191,6 +197,8 @@ const ATTR = '© <a href="https://www.swisstopo.admin.ch">swisstopo</a>';
 const $ = id => document.getElementById(id);
 /* Kiosk für Ausstellungen (?kiosk=1): ohne Navigation, Export und Links nach aussen;
    nach zwei Minuten ohne Berührung beginnt die Seite wieder im Ausgangszustand, wie der Zeitraffer */
+/* kleine Bildschirme: Handy hoch oder quer – dort klappt die Steuerung zum Messen ein */
+const SMALL = '(max-width:600px), (orientation:landscape) and (max-height:500px)';
 const KIOSK = new URLSearchParams(location.search).get('kiosk') === '1';
 if (KIOSK) {
   document.documentElement.classList.add('kiosk');
@@ -576,7 +584,7 @@ map.on('popupclose', e => { if (e.popup === pinPop) { pinLL = null; pinPop = nul
 map.on('contextmenu', e => showLV(e.latlng));
 /* Lage der Kartenmitte: für Tastatur und Bildschirmleser ohne Rechtsklick; auf dem Handy wird die Karte frei */
 $('lvMid').addEventListener('click', () => {
-  if (matchMedia('(max-width:600px)').matches && !$('panel').classList.contains('min')) $('pTog').click();
+  if (matchMedia(SMALL).matches && !$('panel').classList.contains('min')) $('pTog').click();
   const pop = showLV(map.getCenter()), el = pop.getElement && pop.getElement(), b = el && el.querySelector('button');
   if (b) b.focus();
 });
@@ -592,7 +600,7 @@ function setMeasure(on){
   $('map').style.cursor = on ? 'crosshair' : '';
   $('linkMsg').textContent = on ? 'Messen: ersten Punkt in der Karte anklicken.' : '';
   /* Handy: Seitenleiste einklappen, damit die Karte zum Messen frei ist */
-  if (on && matchMedia('(max-width:600px)').matches && !$('panel').classList.contains('min')) $('pTog').click();
+  if (on && matchMedia(SMALL).matches && !$('panel').classList.contains('min')) $('pTog').click();
   else if ($('panel').classList.contains('min')) $('pTog').textContent = ptogText(true);
 }
 function measureAt(ll){

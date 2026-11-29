@@ -421,5 +421,5 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 
 ## 70. 2D-Karte für Ausstellungen und Handy im Querformat
 - [x] Museen: 2D-Karte im Kiosk-Modus (`karte-2d.html?kiosk=1`) – ohne Navigation, Export und Links nach aussen, grössere Knöpfe; nach zwei Minuten ohne Berührung wieder im Ausgangszustand, wie der Zeitraffer.
-- [ ] Handy: 2D-Karte im Querformat – Steuerung schmaler und kompakter, damit mehr Karte sichtbar bleibt.
+- [x] Handy: 2D-Karte im Querformat – Steuerung schmaler und kompakter, damit mehr Karte sichtbar bleibt.
 - [ ] Produktseite, README und Methodik: Kiosk-Modus der 2D-Karte erwähnen.
