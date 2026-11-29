@@ -60,6 +60,8 @@ main:focus{outline:none}
 .pick legend{font-weight:600;font-size:15px;padding:0 6px}
 .pick label{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px;cursor:pointer}
 .pick input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.linkbtn{font:600 15px Archivo,sans-serif;border:1px solid var(--blue);background:transparent;color:var(--blue);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer;margin:8px 0 0}
+.linkbtn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .pick p{font-size:14px;color:var(--mute);margin:4px 0 0}
 @media print{
   :root{color-scheme:light}
@@ -109,6 +111,7 @@ main:focus{outline:none}
   <fieldset class="pick" id="wsPick">
     <legend>Aufträge fürs Arbeitsblatt</legend>
     <div id="wsList"></div>
+    <button class="linkbtn" id="wsLink" type="button">Link zu dieser Auswahl kopieren</button>
     <p id="wsMsg" aria-live="polite"></p>
   </fieldset>
   <button class="printbtn" id="printWs" type="button">Arbeitsblatt drucken</button>
@@ -256,7 +259,7 @@ main:focus{outline:none}
   <li><b>Anmeldung:</b> Keine nötig.</li>
   <li><b>Quellen angeben:</b> Gespeicherte Bilder tragen die Quellenangabe bereits. Ein Zitiervorschlag steht auf der <a href="methodik.html#zitieren">Methodik-Seite</a>; ausgefüllt mit Ort, Jahr, Link und Abrufdatum liefert ihn der Knopf «Zitiervorschlag kopieren» (3D-Flug: Reiter «Export»; 2D-Karte: unter den Links; auf Tablet und Handy «teilen»).</li>
 </ul>
-<p>Diese Seite lässt sich ausdrucken; Navigation und Fusszeile werden dabei weggelassen, unter jedem Auftrag stehen Linien für die Antworten. Der Knopf «Arbeitsblatt drucken» lässt zusätzlich Lernziele und diese Hinweise weg, druckt nur die oben unter «Aufträge fürs Arbeitsblatt» angekreuzten Aufträge und ergänzt Felder für Name, Klasse und Datum.</p>
+<p>Diese Seite lässt sich ausdrucken; Navigation und Fusszeile werden dabei weggelassen, unter jedem Auftrag stehen Linien für die Antworten. Der Knopf «Arbeitsblatt drucken» lässt zusätzlich Lernziele und diese Hinweise weg, druckt nur die oben unter «Aufträge fürs Arbeitsblatt» angekreuzten Aufträge und ergänzt Felder für Name, Klasse und Datum. «Link zu dieser Auswahl kopieren» gibt einen Link, der die Seite mit denselben Häkchen öffnet (z. B. <code>unterricht.html?auftraege=1,6,8</code>) – zum Teilen im Kollegium.</p>
 </div>
 </main>
 
@@ -273,9 +276,22 @@ for (const t of tasks) {
   wsList.append(l);
 }
 const picked = () => [...wsList.querySelectorAll('input')].filter(c => c.checked).map(c => c.dataset.task);
-wsList.addEventListener('change', () => {
+const showCount = () => {
   const n = picked().length;
   wsMsg.textContent = n === tasks.length ? '' : n ? `${n} von ${tasks.length} Aufträgen werden gedruckt.` : 'Kein Auftrag angekreuzt.';
+};
+wsList.addEventListener('change', showCount);
+/* Auswahl aus dem Link übernehmen: ?auftraege=1,3,5 (Nummern der Aufträge) */
+const want = (new URLSearchParams(location.search).get('auftraege') || '').split(',').map(x => 'a' + x.trim()).filter(id => tasks.some(t => t.id === id));
+if (want.length) { for (const c of wsList.querySelectorAll('input')) c.checked = want.includes(c.dataset.task); showCount(); }
+document.getElementById('wsLink').addEventListener('click', async () => {
+  const sel = picked();
+  if (!sel.length) { wsMsg.textContent = 'Bitte mindestens einen Auftrag ankreuzen.'; return; }
+  const u = new URL(location.href); u.hash = '';
+  if (sel.length === tasks.length) u.searchParams.delete('auftraege'); else u.searchParams.set('auftraege', sel.map(id => id.slice(1)).join(','));
+  const url = u.toString().replace(/%2C/g, ',');
+  try { await navigator.clipboard.writeText(url); wsMsg.textContent = 'Link kopiert – er öffnet die Seite mit dieser Auswahl.'; }
+  catch (e) { window.prompt('Link zu dieser Auswahl:', url); }
 });
 document.getElementById('printWs').addEventListener('click', () => {
   const sel = picked();
