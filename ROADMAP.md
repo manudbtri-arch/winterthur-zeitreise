@@ -460,6 +460,6 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Produktseite, README und Methodik: Kiosk-Link in 2D-Karte und Zeitraffer beschreiben.
 
 ## 78. RIS in allen Ansichten, ruhiger Kiosk
-- [ ] Forschung: 3D-Flug – Knopf «RIS herunterladen» neben «BibTeX kopieren» (für Citavi und EndNote), mit Ort, Jahr, Kartenstand, Link auf die Ansicht und Abrufdatum.
+- [x] Forschung: 3D-Flug – Knopf «RIS herunterladen» neben «BibTeX kopieren» (für Citavi und EndNote), mit Ort, Jahr, Kartenstand, Link auf die Ansicht und Abrufdatum.
 - [ ] Forschung: 2D-Karte und Zeitraffer – Knopf «RIS herunterladen» neben «BibTeX kopieren», mit den gleichen Angaben wie der BibTeX-Eintrag.
 - [ ] Barrierefreiheit: 2D-Karte im Kiosk – der Leerlauf spielt den Zeitregler nicht ab, wenn das Gerät «Bewegung reduzieren» verlangt (wie der Zeitraffer); Methodik nachführen.

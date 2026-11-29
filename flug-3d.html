@@ -72,7 +72,10 @@
     </div>
     <button class="btn" id="cmpBtn" title="Gleicher Blick im gewählten Jahr und heute nebeneinander">Vorher-Nachher-Bild</button>
     <button class="btn" id="citeBtn" title="Zitiervorschlag mit Ort, Jahr, Kartenstand, Link und Abrufdatum für Bericht oder Arbeit">Zitiervorschlag kopieren</button>
-    <button class="btn" id="bibBtn" title="Eintrag dieser Ansicht für Zotero, Citavi, EndNote oder LaTeX">BibTeX kopieren</button>
+    <div class="row2">
+      <button class="btn" id="bibBtn" title="Eintrag dieser Ansicht für Zotero, Citavi, EndNote oder LaTeX">BibTeX kopieren</button>
+      <button class="btn" id="risBtn" title="Eintrag dieser Ansicht als Datei für Citavi, EndNote oder Zotero">RIS herunterladen</button>
+    </div>
     <div class="row2">
       <button class="btn" id="embedBtn" title="Code für die eigene Website">Einbetten</button>
       <button class="btn" id="qrBtn" title="Link als QR-Code zum Aushängen oder Ausdrucken">QR-Code</button>
@@ -2263,17 +2266,34 @@ $('citeBtn').addEventListener('click', async () => {
   catch (e) { window.prompt('Zitiervorschlag:', t.replace(/\n/g, ' ')); }
 });
 /* BibTeX dieser Ansicht: gleiche Angaben wie der Zitiervorschlag; Sonderzeichen für LaTeX maskiert */
-$('bibBtn').addEventListener('click', async () => {
-  const tex = t => String(t).replace(/[{}\\]/g, '').replace(/([&%#_$])/g, '\\$1');
+/* Gemeinsame Angaben für BibTeX und RIS */
+function refData(){
   const yr = present ? 'heute' : $('yBig').textContent;
   const key = 'zeitreise_' + (placeName.normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toLowerCase() || 'ort') + '_' + String(yr).replace(/\W/g, '');
   const note = 'Kartenstand: ' + $('yLbl').textContent + '. Daten: swisstopo (Siegfriedkarte, swissBUILDINGS3D, Geländemodell, SWISSIMAGE); Bundesamt für Statistik, Eidg. Gebäude- und Wohnungsregister (GWR)' +
     (!present && $('genOn').checked ? '. Abgerissene Häuser aus der Karte rekonstruiert, Höhe geschätzt' : '');
-  const url = permalink();
+  return {yr, key, note, url: permalink()};
+}
+$('bibBtn').addEventListener('click', async () => {
+  const tex = t => String(t).replace(/[{}\\]/g, '').replace(/([&%#_$])/g, '\\$1');
+  const {yr, key, note, url} = refData();
   const bib = `@misc{${key},\n  title = {Zeitreise Schweiz: 3D-Ansicht ${tex(placeName)}, ${present ? 'heute' : 'Kartenstand ' + tex(yr)}},\n` +
     `  howpublished = {\\url{${url}}},\n  url = {${url}},\n  urldate = {${today()}},\n  note = {${tex(note)}},\n  language = {german}\n}\n`;
   try { await navigator.clipboard.writeText(bib); toast('BibTeX kopiert'); }
   catch (e) { window.prompt('BibTeX:', bib.replace(/\n/g, ' ')); }
+});
+/* RIS dieser Ansicht als Datei (Citavi, EndNote, Zotero importieren sie direkt) */
+$('risBtn').addEventListener('click', () => {
+  const {yr, key, note, url} = refData();
+  const one = t => String(t).replace(/[\r\n]+/g, ' ');
+  const ris = ['TY  - ELEC', 'TI  - ' + one(`Zeitreise Schweiz: 3D-Ansicht ${placeName}, ${present ? 'heute' : 'Kartenstand ' + yr}`),
+    'UR  - ' + url, 'Y2  - ' + today().replace(/-/g, '/'), 'N1  - ' + one(note), 'LA  - de', 'ER  - ', ''].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ris], {type: 'application/x-research-info-systems;charset=utf-8'}));
+  a.download = key.replace(/_/g, '-') + '.ris';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('RIS-Datei gespeichert');
 });
 /* ---------- Geschichten an Orten: stories/<ort>.json, Marker im 3D-Bild ---------- */
 const stories = [];
