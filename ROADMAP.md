@@ -467,4 +467,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 79. Zitieren überall bekannt, Knöpfe lesbar, Meldungen hörbar
 - [x] Produktseite und Unterrichtsseite: BibTeX und RIS in allen drei Ansichten (3D-Flug, 2D-Karte, Zeitraffer) nennen.
 - [x] Handy: 3D-Flug und Zeitraffer – Knöpfe in Zweierreihen (z. B. «BibTeX kopieren» / «RIS herunterladen») brechen auf schmalen Bildschirmen sauber um, statt über den Rand zu laufen. – geprüft mit Playwright bei 320, 360 und 1280 px: kein Knopf läuft über, der Text bricht innerhalb des Knopfs um; keine Änderung nötig.
-- [ ] Barrierefreiheit: 3D-Flug – kurze Meldungen («Link kopiert», «RIS-Datei gespeichert», Fluggeschwindigkeit) über einen dauerhaft vorhandenen Statusbereich, damit Bildschirmleser sie zuverlässig ansagen.
+- [x] Barrierefreiheit: 3D-Flug – kurze Meldungen («Link kopiert», «RIS-Datei gespeichert», Fluggeschwindigkeit) über einen dauerhaft vorhandenen Statusbereich, damit Bildschirmleser sie zuverlässig ansagen.

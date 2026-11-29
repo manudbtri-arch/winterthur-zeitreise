@@ -96,6 +96,7 @@ details.more[open] summary::after{content:"▴"}
 .nowbtn[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row2 .btn{margin-top:8px}
 .f3{position:absolute;z-index:12;left:16px;bottom:118px;margin:0;background:rgba(0,0,0,.55);color:#fff;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:8px 12px;border-radius:6px;white-space:pre;pointer-events:none}
+.srmsg{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .toast{position:absolute;z-index:13;left:50%;top:22%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;padding:8px 16px;border-radius:20px;font-weight:600;pointer-events:none}
 .mapov{position:absolute;inset:0;z-index:30;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 #omap{grid-row:2;min-height:0}

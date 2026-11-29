@@ -125,7 +125,8 @@
 </aside>
 
 <pre class="f3" id="f3" hidden></pre>
-<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+<div class="toast" id="toast" hidden aria-hidden="true"></div>
+<div class="srmsg" id="srMsg" role="status" aria-live="polite"></div>
 <div class="hint" id="hint" hidden role="dialog" aria-labelledby="hintT"><b id="hintT">So bewegst du dich</b><ul id="hintL"></ul><button class="btn primary" id="hintOk" type="button">Verstanden</button></div>
 <div class="mapov" id="mapov" hidden>
   <div id="omap"></div>
@@ -411,7 +412,11 @@ $('qLow').addEventListener('click', () => { setQuality('low'); toast('Qualität:
 $('qMid').addEventListener('click', () => { setQuality('mid'); toast('Qualität: Mittel'); });
 $('qHigh').addEventListener('click', () => { setQuality('high'); toast('Qualität: Hoch'); });
 let toastT;
-function toast(t, ms = 1600){ const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, ms); }
+function toast(t, ms = 1600){
+  const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, ms);
+  /* Bildschirmleser: dauerhaft vorhandener Statusbereich; erst leeren, damit gleiche Meldungen erneut angesagt werden */
+  const sr = $('srMsg'); sr.textContent = ''; setTimeout(() => { sr.textContent = t; }, 50);
+}
 
 /* Unterlage, damit Lücken nicht schwarz bleiben */
 /* nur Kacheln über der Schweiz abfragen: ausserhalb antwortet geo.admin.ch mit Fehler 400 (im Bildtest gefunden) */

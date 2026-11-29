@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 3D-Flug: Kurze Meldungen («kopiert», «gespeichert», Fluggeschwindigkeit) gehen zusätzlich an einen dauerhaft vorhandenen Statusbereich, damit Bildschirmleser sie zuverlässig ansagen; Methodik nachgeführt.
 - Produktseite und Unterrichtsseite: BibTeX und RIS-Datei für die Literaturverwaltung in allen drei Ansichten erwähnt.
 - 2D-Karte im Kiosk: Verlangt das Gerät «Bewegung reduzieren», spielt der Zeitregler im Leerlauf nicht von selbst ab; Methodik und README nennen dies und «RIS herunterladen» in allen Ansichten.
 - 2D-Karte und Zeitraffer von oben: Knopf «RIS herunterladen» neben «BibTeX kopieren» speichert den gleichen Eintrag als Datei für Citavi, EndNote oder Zotero (nicht im Kiosk).
