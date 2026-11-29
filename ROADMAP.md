@@ -406,5 +406,5 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 
 ## 67. Zeitraffer drucken und zugänglich
 - [x] Gemeinden und Schulen: Zeitraffer von oben – Druck (Ctrl+P) zeigt das Bild des gezeigten Stands und den Epochen-Streifen, unten Stand, Ort, Mitte LV95, Link, Druckdatum und Quelle, wie die 2D-Karte.
-- [ ] Methodik, README, Unterrichtsseite und Produktseite: Druck des Zeitraffers beschreiben (Abgabe im Unterricht, Aushang in der Gemeinde).
+- [x] Methodik, README, Unterrichtsseite und Produktseite: Druck des Zeitraffers beschreiben (Abgabe im Unterricht, Aushang in der Gemeinde).
 - [ ] Barrierefreiheit: Zeitraffer – Beschriftung der Bühne nennt Ort und gezeigten Stand (bzw. beide Stände im Vergleich), damit Bildschirmleser erfahren, was zu sehen ist.

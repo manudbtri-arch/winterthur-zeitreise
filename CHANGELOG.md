@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Methodik, README, Unterrichtsseite und Produktseite: Druck des Zeitraffers mit Quellenzeile beschrieben (Abgabe im Unterricht, Aushang in der Gemeinde).
 - Zeitraffer von oben: Beim Drucken (Ctrl+P) erscheinen nur das Bild des gezeigten Stands und der Epochen-Streifen, unten mit Stand, Ort, Mitte LV95, Link, Druckdatum und Quelle swisstopo.
 - Produktseite: «Auf der Gemeinde-Website» nennt den Druck der 2D-Karte mit Quellenzeile für Aushang und Sitzungsunterlagen.
 - Methodik und README: Druck der 2D-Karte mit Quellenzeile, Druckfusszeilen von Methodik, Unterrichtsseite und QR-Blatt sowie Fokusrahmen und Fingergrösse beschrieben.
