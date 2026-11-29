@@ -431,5 +431,5 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 
 ## 72. Zeitraffer auf Websites und Lernplattformen
 - [x] Gemeinden und Museen: Zeitraffer einbettbar – Knopf «Einbetten (Code für Website)» kopiert einen iframe-Code mit `?embed=1`; eingebettet nur Bühne, Abspielen, Darstellung und Epochen-Streifen, mit Link «In voller Grösse öffnen».
-- [ ] Produktseite, README und Methodik: Einbetten des Zeitraffers beschreiben.
+- [x] Produktseite, README und Methodik: Einbetten des Zeitraffers beschreiben.
 - [ ] Schulen: Unterrichtsseite – kurzer Hinweis, wie 2D-Karte und Zeitraffer mit dem iframe-Code in eine Lernplattform eingebunden werden.

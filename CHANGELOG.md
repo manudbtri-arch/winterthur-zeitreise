@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Produktseite, README und Methodik: Einbetten des Zeitraffers beschrieben.
 - Zeitraffer von oben: Knopf «Einbetten (Code für Website)» kopiert einen iframe-Code; eingebettet (`?embed=1`) erscheinen nur Bühne, Abspielen, Darstellung und Epochen-Streifen, dazu «In voller Grösse öffnen».
 - Produktseite, README und Methodik: Einbetten der 2D-Karte auf Websites und Leerlauf des 2D-Kiosks beschrieben.
 - 2D-Karte im Kiosk: Nach 30 Sekunden ohne Berührung spielt der Zeitregler in Schleife ab; jede Berührung hält ihn an.
