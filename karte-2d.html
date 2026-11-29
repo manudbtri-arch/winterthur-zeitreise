@@ -72,6 +72,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .skip{position:absolute;left:12px;top:-60px;z-index:3000;background:var(--blue);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
 .skip:focus{top:12px}
 .panel:focus{outline:none}
+/* Touch-Geräte: kleine Tasten und Links mindestens 44 px hoch (Fingerbreite) */
+@media(pointer:coarse){.places .btn,.story button,.chk{min-height:44px}
+  .story a,#storyTowns a,.panel .sub a{display:inline-flex;align-items:center;min-height:44px}
+  .search li{padding:12px 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>

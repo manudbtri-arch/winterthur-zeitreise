@@ -372,4 +372,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 60. Arbeitsblatt nach Mass, 2D-Karte zugänglich und fingerfreundlich
 - [x] Schulen: «Arbeitsblatt drucken» mit Auswahl der Aufträge (Häkchen pro Auftrag), damit die Lehrperson nur die passenden Aufträge druckt.
 - [x] Barrierefreiheit: 2D-Karte mit Sprunglink «Zur Steuerung» und benanntem Kartenbereich, wie die übrigen Seiten.
-- [ ] Handy: 2D-Karte – kleine Tasten und Links (Sprungziele, Links in Geschichten) auf Touch-Geräten mindestens 44 px hoch.
+- [x] Handy: 2D-Karte – kleine Tasten und Links (Sprungziele, Links in Geschichten) auf Touch-Geräten mindestens 44 px hoch.

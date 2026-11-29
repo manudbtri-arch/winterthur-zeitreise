@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 2D-Karte (Handy): Sprungziele, Häkchen, Links in Geschichten, «Orte mit Geschichten» und Suchtreffer sind auf Touch-Geräten mindestens 44 px hoch.
 - 2D-Karte: Sprunglink «Zur Steuerung» als erstes Tab-Ziel und benannter Kartenbereich (Pfeiltasten verschieben, + und − zoomen) für Tastatur und Bildschirmleser.
 - Unterrichtsseite: Unter «Aufträge fürs Arbeitsblatt» kreuzt die Lehrperson an, welche Aufträge «Arbeitsblatt drucken» mitdruckt.
 - Unterrichtsseite: Der Auftrag mit dem Zeitraffer nennt «Zitiervorschlag kopieren» als Quellenbeleg für den Epochen-Streifen.
