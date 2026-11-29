@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Produktseite, README und Methodik: «Kiosk-Link kopieren» in 2D-Karte und Zeitraffer beschrieben.
 - Zeitraffer von oben: Knopf «Kiosk-Link kopieren» kopiert den Link zum gezeigten Ausschnitt im Kiosk-Modus.
 - 2D-Karte: Knopf «Kiosk-Link kopieren» kopiert den Link zur gezeigten Ansicht im Kiosk-Modus (ohne Messung und markierten Punkt).
 - 3D-Flug: Die Zurück-Taste schliesst auch die offene Kartenansicht (M); Methodik und README nennen BibTeX in 2D-Karte und Zeitraffer.

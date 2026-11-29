@@ -457,4 +457,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 77. Kiosk-Link aus jeder Ansicht
 - [x] Museen: 2D-Karte – Knopf «Kiosk-Link kopieren» für die gezeigte Ansicht (`?kiosk=1` mit Ausschnitt und Jahr), nicht im Kiosk und nicht eingebettet.
 - [x] Museen: Zeitraffer – Knopf «Kiosk-Link kopieren» für den gezeigten Ausschnitt.
-- [ ] Produktseite, README und Methodik: Kiosk-Link in 2D-Karte und Zeitraffer beschreiben.
+- [x] Produktseite, README und Methodik: Kiosk-Link in 2D-Karte und Zeitraffer beschreiben.
