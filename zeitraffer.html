@@ -163,6 +163,17 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   .towns a,.rail .src a{display:inline-flex;align-items:center;min-height:44px;padding:0}
   .ztools button{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Handy im Querformat: Kopfzeile und Ortsleiste schmal, Bühne so gross, dass sie ganz in die Höhe passt */
+@media(orientation:landscape) and (max-height:520px){
+  nav{position:static}nav .wrap{min-height:44px}
+  main{padding-top:10px}
+  .kicker,.lead{display:none}
+  h1{font-size:22px}
+  .head{margin-bottom:8px}
+  .spots{flex-wrap:nowrap;overflow-x:auto;margin-bottom:8px;padding-bottom:6px}
+  .stage-card{padding:8px}
+  .viewport{width:min(100%,calc((100svh - 34px) * 1.5));margin:0 auto}
+}
 /* Kiosk (?kiosk=1): nur Bühne, Orte, Darstellung und Epochen-Streifen; grössere Knöpfe */
 .kiosk nav,.kiosk footer,.kiosk .lead,.kiosk .skip,.kiosk .search,.kiosk #geoMe,.kiosk .towns,.kiosk #placeSrc,.kiosk #placeMeta,.kiosk #saveGrp,.kiosk #optGrp{display:none!important}
 .kiosk .spot,.kiosk .btn,.kiosk .tabs button{min-height:52px;font-size:16px}

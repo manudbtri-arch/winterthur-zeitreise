@@ -417,4 +417,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 69. Zeitraffer für Ausstellungen, Handy im Querformat
 - [x] Museen: Zeitraffer im Kiosk-Modus (`zeitraffer.html?kiosk=1`) – spielt den Ausschnitt in Schleife ab, ohne Navigation, Export und Links nach aussen; nach zwei Minuten ohne Berührung wieder im Ausgangszustand.
 - [x] Produktseite, README und Methodik: Kiosk-Zeitraffer erwähnen; Produktseite verweist auf den Abschnitt «Barrierefreiheit» der Methodik.
-- [ ] Handy: Zeitraffer im Querformat – Kopfzeile und Ortsleiste kleiner, damit die Bühne möglichst gross bleibt.
+- [x] Handy: Zeitraffer im Querformat – Kopfzeile und Ortsleiste kleiner, damit die Bühne möglichst gross bleibt.
