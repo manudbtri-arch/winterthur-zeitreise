@@ -1748,6 +1748,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     fl.addEventListener('pointerdown', upd); fl.addEventListener('focus', upd);
     setTimeout(upd, 0);
   }
+  /* ohne Internet (z. B. auf der Exkursion): Hinweis in der Statuszeile, und Meldung, sobald das Netz zurück ist */
+  addEventListener('offline', () => { $('status').textContent = 'Keine Internetverbindung – neue Karten laden erst wieder mit Netz; bereits Geladenes bleibt sichtbar.'; });
+  addEventListener('online', () => { $('status').textContent = 'Wieder verbunden – Karten laden weiter.'; });
+  if (navigator.onLine === false) $('status').textContent = 'Keine Internetverbindung – neue Karten laden erst wieder mit Netz; bereits Geladenes bleibt sichtbar.';
   /* Vollbild (wo der Browser es kann, z. B. nicht auf dem iPhone): auch im Kiosk für das Ausstellungs-Tablet */
   if (document.fullscreenEnabled && !EMBED) {
     const fb = $('fullBtn'); fb.hidden = false;

@@ -1009,6 +1009,10 @@ if (KIOSK && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   ['pointerdown', 'keydown', 'wheel'].forEach(ev => addEventListener(ev, arm, {passive: true}));
   arm();
 }
+/* ohne Internet (z. B. auf der Exkursion): Hinweis unter den Knöpfen, und Meldung, sobald das Netz zurück ist */
+addEventListener('offline', () => { $('linkMsg').textContent = 'Keine Internetverbindung – neue Karten laden erst wieder mit Netz; bereits Geladenes bleibt sichtbar.'; });
+addEventListener('online', () => { $('linkMsg').textContent = 'Wieder verbunden – Karten laden weiter.'; });
+if (navigator.onLine === false) $('linkMsg').textContent = 'Keine Internetverbindung – neue Karten laden erst wieder mit Netz; bereits Geladenes bleibt sichtbar.';
 /* Vollbild (wo der Browser es kann, z. B. nicht auf dem iPhone): auch im Kiosk für das Ausstellungs-Tablet */
 if (document.fullscreenEnabled && !(EMBED && !KIOSK)) {
   const fb = $('fullBtn'); fb.hidden = false;

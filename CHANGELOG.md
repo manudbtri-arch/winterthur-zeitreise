@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 3D-Flug, 2D-Karte und Zeitraffer: Hinweis, wenn das Gerät keine Internetverbindung hat (Geladenes bleibt sichtbar), und Meldung, sobald sie zurück ist.
 - Methodik: neuer Abschnitt «Links und Parameter» mit allen Link-Angaben von 3D-Flug, 2D-Karte, Zeitraffer und Unterrichtsseite.
 - Unterrichtsseite: Feld «Ort der Klasse» – die Links der Aufträge öffnen 3D-Flug, 2D-Karte und Zeitraffer direkt am Ort, der Link zur Auswahl enthält ihn (`&ort=`), das Arbeitsblatt nennt den Startlink.
 - 3D-Flug im Kiosk: `?kiosk=1&suche=Uster` lässt den Rundflug um den gefundenen Ort kreisen (Höhe aus dem Gelände); auf der Produktseite beim Museum erklärt.
