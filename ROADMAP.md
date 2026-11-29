@@ -413,3 +413,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Barrierefreiheit: 2D-Karte – Beschriftung des Kartenbereichs nennt Kartenwerk, Jahr (im Vergleich beide) und Ort, damit Bildschirmleser erfahren, was gezeigt wird.
 - [x] Barrierefreiheit: 3D-Flug – Bildbereich beschriftet mit Ort und Jahr bzw. «Heute».
 - [x] Methodik und Unterrichtsseite: Abschnitt «Barrierefreiheit» – was mit Tastatur und Bildschirmleser geht und wo die Grenzen sind (3D-Bild bleibt visuell).
+
+## 69. Zeitraffer für Ausstellungen, Handy im Querformat
+- [x] Museen: Zeitraffer im Kiosk-Modus (`zeitraffer.html?kiosk=1`) – spielt den Ausschnitt in Schleife ab, ohne Navigation, Export und Links nach aussen; nach zwei Minuten ohne Berührung wieder im Ausgangszustand.
+- [ ] Produktseite, README und Methodik: Kiosk-Zeitraffer erwähnen; Produktseite verweist auf den Abschnitt «Barrierefreiheit» der Methodik.
+- [ ] Handy: Zeitraffer im Querformat – Kopfzeile und Ortsleiste kleiner, damit die Bühne möglichst gross bleibt.

@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Zeitraffer von oben: Kiosk-Modus für Ausstellungen (`?kiosk=1`) ohne Navigation, Export und Links nach aussen; der Zeitraffer läuft in Schleife, nach zwei Minuten ohne Berührung beginnt die Seite wieder im Ausgangszustand.
 - Methodik: neuer Abschnitt «Barrierefreiheit» (Tastatur, Bildschirmleser, Touch-Geräte und Grenzen); die Unterrichtsseite verweist darauf und nennt die CSV-Exporte für Lernende, die nicht sehen.
 - 3D-Flug: Der Bildbereich ist für Bildschirmleser beschriftet und nennt Ort und Kartenstand bzw. «heute».
 - 2D-Karte: Die Beschriftung des Kartenbereichs nennt für Bildschirmleser Kartenwerk, Jahr (im Vergleich beide) und den gesuchten Ort.
