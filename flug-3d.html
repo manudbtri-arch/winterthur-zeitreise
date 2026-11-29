@@ -2774,8 +2774,8 @@ $('qrDlg').addEventListener('keydown', e => { e.stopPropagation(); if (e.key ===
       if (b && b.isConnected && b.offsetParent !== null && (!document.activeElement || document.activeElement === document.body || dlg.contains(document.activeElement))) b.focus();
     }).observe(dlg, {attributes: true, attributeFilter: ['hidden']});
   }
-  /* Zurück-Taste (Handy, Browser): schliesst zuerst ein offenes Fenster, statt die Seite zu verlassen */
-  const DLGS = ['embedDlg', 'qrDlg', 'helpDlg'];
+  /* Zurück-Taste (Handy, Browser): schliesst zuerst ein offenes Fenster oder die Kartenansicht, statt die Seite zu verlassen */
+  const DLGS = ['embedDlg', 'qrDlg', 'helpDlg', 'mapov'];
   for (const id of DLGS) new MutationObserver(() => {
     const dlg = $(id), mine = history.state && history.state.zrDlg === id;
     if (!dlg.hidden && !mine) { try { history.pushState({zrDlg: id}, ''); } catch (e) {} }
