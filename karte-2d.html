@@ -978,8 +978,9 @@ const Q = new URLSearchParams(location.search), qn = k => (Q.get(k) !== null && 
 }
 if (Q.get('mode') === 'cmp') mode(true); else showTime();
 if (measPending) { setMeasure(true); measureAt(measPending[0]); measureAt(measPending[1]); }
-/* Kiosk im Leerlauf: nach 30 Sekunden ohne Berührung spielt der Zeitregler in Schleife; jede Berührung hält an */
-if (KIOSK) {
+/* Kiosk im Leerlauf: nach 30 Sekunden ohne Berührung spielt der Zeitregler in Schleife; jede Berührung hält an.
+   Verlangt das Gerät «Bewegung reduzieren», bleibt das Bild stehen (wie im Zeitraffer). */
+if (KIOSK && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let t30 = 0;
   const arm = () => {
     clearTimeout(t30);
