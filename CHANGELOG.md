@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Story-Werkstatt: Das QR-Blatt für Tafeln nennt neben den Datenquellen auch das Druckdatum.
 - Unterrichtsseite: Auch der gewöhnliche Druck (ohne «Arbeitsblatt drucken») nennt am Ende Adresse, Druckdatum und Datenquellen.
 - Produktseite: Das gedruckte Infoblatt nennt neben der Adresse auch das Druckdatum.
 - 3D-Flug, 2D-Karte, Story-Werkstatt, Methodik und Unterrichtsseite: sichtbarer Fokusrahmen für Links, Knöpfe, Häkchen und Aufklapper bei Tastaturbedienung.

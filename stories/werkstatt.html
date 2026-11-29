@@ -496,7 +496,7 @@ $('qrBtn').addEventListener('click', async () => {
   });
   if (!n) { $('testHint').textContent = 'Keine vollständige Geschichte für QR-Codes vorhanden.'; return; }
   $('qrSheetH').textContent = (doc.ort ? doc.ort + ': ' : '') + 'Geschichten an Orten';
-  $('qrSheetSub').textContent = `Zeitreise Schweiz · Datei ${fn}.json · Karten und Daten © swisstopo, BFS Gebäuderegister · Die Codes funktionieren, sobald die Datei freigeschaltet ist.`;
+  $('qrSheetSub').textContent = `Zeitreise Schweiz · Datei ${fn}.json · Karten und Daten © swisstopo, BFS Gebäuderegister (GWR) · gedruckt am ${new Date().toLocaleDateString('de-CH')} · Die Codes funktionieren, sobald die Datei freigeschaltet ist.`;
   document.body.classList.add('qrprint');
   setTimeout(() => window.print(), 100);
 });
