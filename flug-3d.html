@@ -2760,6 +2760,14 @@ $('qrDlg').addEventListener('keydown', e => { e.stopPropagation(); if (e.key ===
       if (b && b.isConnected && b.offsetParent !== null && (!document.activeElement || document.activeElement === document.body || dlg.contains(document.activeElement))) b.focus();
     }).observe(dlg, {attributes: true, attributeFilter: ['hidden']});
   }
+  /* Zurück-Taste (Handy, Browser): schliesst zuerst ein offenes Fenster, statt die Seite zu verlassen */
+  const DLGS = ['embedDlg', 'qrDlg', 'helpDlg'];
+  for (const id of DLGS) new MutationObserver(() => {
+    const dlg = $(id), mine = history.state && history.state.zrDlg === id;
+    if (!dlg.hidden && !mine) { try { history.pushState({zrDlg: id}, ''); } catch (e) {} }
+    else if (dlg.hidden && mine) history.back();
+  }).observe($(id), {attributes: true, attributeFilter: ['hidden']});
+  addEventListener('popstate', e => { const keep = e.state && e.state.zrDlg; for (const id of DLGS) if (id !== keep && !$(id).hidden) $(id).hidden = true; });
 }
 $('openFull').addEventListener('click', () => { $('openFull').href = permalink(); });
 /* 2D-Karte am aktuellen Ort und im gewählten Jahr öffnen */

@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 3D-Flug: Die Zurück-Taste (Handy und Browser) schliesst zuerst ein offenes Fenster (Einbetten, QR-Code, Tasten), statt die Seite zu verlassen.
 - Methodik: Beim Zitiervorschlag kopieren «BibTeX kopieren» und «RIS herunterladen» einen Eintrag für Zotero, Citavi oder EndNote mit Titel, Adresse, Datenquellen und heutigem Abrufdatum.
 - Produktseite, README und Methodik: wach gehaltener Bildschirm im Kiosk und Kiosk-Link aus dem Einbetten-Fenster des 3D-Flugs beschrieben.
 - 3D-Flug: Das Einbetten-Fenster zeigt zusätzlich den Kiosk-Link für den Ort in der Bildmitte (mit Ort und Geschichten) und den Knopf «Kiosk-Link kopieren» (auf dem Handy «teilen»).
