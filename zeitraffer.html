@@ -833,6 +833,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     return Math.max(2000, (st.frames.length - 1) * st.speedMs);
   }
 
+  /* Beschriftung der Bühne für Bildschirmleser: Ort und gezeigter Stand (nur bei Änderung gesetzt) */
+  let stageLbl = '';
+  function setStageLabel(t){
+    if (t === stageLbl) return;
+    stageLbl = t; $('stage').setAttribute('aria-label', t);
+  }
+  const frameTxt = f => f ? 'Stand ' + f.label + (f.sub ? ' (' + f.sub + ')' : '') : 'Stand unbekannt';
   function drawStage(){
     ctx.fillStyle = '#dcd6c8';
     ctx.fillRect(0, 0, W, H);
@@ -852,6 +859,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
         ctx.restore();
       }
       drawOverlay(ctx, null, 0);
+      setStageLabel('Vergleich ' + st.title + ': links ' + frameTxt(fl) + ', rechts ' + frameTxt(fr));
       return;
     }
 
@@ -868,6 +876,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       ctx.restore();
     }
     st.activeIdx = active;
+    setStageLabel('Zeitraffer ' + st.title + ': ' + frameTxt(st.frames[active] || f0));
     drawOverlay(ctx, st.frames[active] || f0, alpha);
     highlightActive(active);
   }
