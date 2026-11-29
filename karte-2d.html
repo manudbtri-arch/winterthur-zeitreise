@@ -69,15 +69,19 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 @media(max-width:600px){.panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:46vh;padding:14px}.year{margin-top:0}.tag{top:8px}
   .ptog{display:block;width:100%;margin:0 0 10px}
   .panel.min{padding:8px}.panel.min > :not(.ptog){display:none!important}.panel.min .ptog{margin:0}}
+.skip{position:absolute;left:12px;top:-60px;z-index:3000;background:var(--blue);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+.panel:focus{outline:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div id="map"></div>
+<a class="skip" href="#panel">Zur Steuerung</a>
+<div id="map" role="region" aria-label="Karte (Pfeiltasten verschieben, + und − zoomen)"></div>
 <div id="divider" hidden><span>⇔</span></div>
 <div id="tagL" class="tag" hidden></div><div id="tagR" class="tag" hidden></div>
 
-<aside class="panel" id="panel" aria-label="Steuerung">
+<aside class="panel" id="panel" aria-label="Steuerung" tabindex="-1">
   <button class="btn ptog" id="pTog" type="button" aria-expanded="true" aria-controls="panel">Karte ganz zeigen ▾</button>
   <h1>Zeitreise Schweiz</h1>
   <p class="sub"><a href="./" style="color:var(--blue)">← Übersicht</a> · <a href="flug-3d.html" style="color:var(--blue)">3D-Flug</a> · <a href="zeitraffer.html" style="color:var(--blue)">Zeitraffer</a></p>

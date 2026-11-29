@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 2D-Karte: Sprunglink «Zur Steuerung» als erstes Tab-Ziel und benannter Kartenbereich (Pfeiltasten verschieben, + und − zoomen) für Tastatur und Bildschirmleser.
 - Unterrichtsseite: Unter «Aufträge fürs Arbeitsblatt» kreuzt die Lehrperson an, welche Aufträge «Arbeitsblatt drucken» mitdruckt.
 - Unterrichtsseite: Der Auftrag mit dem Zeitraffer nennt «Zitiervorschlag kopieren» als Quellenbeleg für den Epochen-Streifen.
 - Zeitraffer von oben: Die Liste der Stände (CSV) enthält die Spalte `ansicht_link` mit dem Link auf diesen Zeitraffer; in der Methodik erklärt.
