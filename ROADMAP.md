@@ -486,3 +486,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Gemeinden und Schulen: auffindbar in Suchmaschinen – `sitemap.xml`, `robots.txt` und strukturierte Daten (schema.org) auf Produkt- und Unterrichtsseite. – `robots.txt` wirkt erst mit eigener Domain (sie muss im Hauptverzeichnis liegen); bis dahin die Sitemap in der Google Search Console einreichen.
 - [ ] (Manuel) Sitemap `https://manudbtri-arch.github.io/winterthur-zeitreise/sitemap.xml` in der Google Search Console (und Bing Webmaster Tools) einreichen; nach dem Umzug auf eine eigene Domain Adressen in `sitemap.xml`, `robots.txt` und `canonical` anpassen.
 - [x] Handy und Museen: 2D-Karte und Zeitraffer – Knopf «Vollbild» wie im 3D-Flug (wo der Browser es kann).
+
+## 83. Einfache Links, Ortsname überall
+- [x] Gemeinden: 3D-Flug – Link mit Ortsnamen statt Koordinaten (`flug-3d.html?suche=Uster`, optional `&year=1900`), auf der Produktseite erklärt.
+- [ ] Gemeinden und Schulen: 2D-Karte und Zeitraffer – derselbe Link mit Ortsnamen (`?suche=`).
+- [ ] Museen: Kiosk-Rundflug auch mit Ortsnamen (`?kiosk=1&suche=…`).

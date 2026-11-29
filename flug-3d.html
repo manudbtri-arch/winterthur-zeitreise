@@ -323,6 +323,14 @@ const LINK = (() => {
     mode: ['fly', 'walk', 'now'].includes(q.get('mode')) ? q.get('mode') : 'fly'};
 })();
 
+/* Ort per Name aus dem Link (?suche=Thun, optional &year=1900): nur ohne Koordinaten, Kiosk und Geschichten; Ziel kommt aus der Ortssuche von geo.admin.ch */
+const SUCHE = (() => {
+  const q = new URLSearchParams(location.search), t = (q.get('suche') || '').trim().slice(0, 80);
+  if (!t || LINK || KIOSK || q.get('stories') || q.get('story')) return null;
+  const y = Math.round(Number(q.get('year')));
+  return {text: t, year: y >= 1870 && y <= 1949 ? y : null};
+})();
+let searchStart = null;   /* gefundener Ort aus ?suche=, damit das Bauen nach dem Gelände dort beginnt */
 /* markierter Punkt aus dem Link (pin=<lat>,<lon>, z. B. aus dem Lage-Fenster der 2D-Karte) */
 const PIN = (() => {
   const m = /^(4[5-8]\.\d{1,8}),(\d{1,2}\.\d{1,8})$/.exec(new URLSearchParams(location.search).get('pin') || '');
@@ -365,7 +373,7 @@ C.CesiumTerrainProvider.fromUrl('https://3d.geo.admin.ch/ch.swisstopo.terrain.3d
       if (g && Number.isFinite(g.height)) camera.setView({destination: C.Cartesian3.fromDegrees(LINK.lon, LINK.lat, g.height + 600),
         orientation: {heading: 0, pitch: C.Math.toRadians(-38), roll: 0}});
     }).catch(() => {});
-    buildHouses(LINK ? LINK.c : (STORY_NAME && stories.length ? [stories[0].story.lon, stories[0].story.lat] : [8.7290, 47.4997]));
+    buildHouses(LINK ? LINK.c : searchStart ? searchStart : (STORY_NAME && stories.length ? [stories[0].story.lon, stories[0].story.lat] : [8.7290, 47.4997]));
     bridgeLayer();
     if (KIOSK_TOUR && kiosk.auto && tourIdx >= 0 && stories[tourIdx] && !Number.isFinite(stories[tourIdx].story._gh)) tourGo(tourIdx, true, 0);
     else if (STORY_NAME && !LINK && !KIOSK_TOUR && stories.length) centerStoryTown(stories[0].story);
@@ -3225,6 +3233,20 @@ if (LINK) {
   if (LINK.year) { $('yr').value = LINK.year; $('yBig').textContent = LINK.year; applyYear(LINK.year); showLayer(); }
   if (LINK.mode === 'now') setPresent(true);
   if (LINK.mode === 'walk') { setMode(true); setPanel(false); }
+} else if (SUCHE) {
+  /* ?suche=: erster Treffer der Ortssuche (Gemeinden zuerst), Name nur als Text */
+  if (SUCHE.year) { $('yr').value = SUCHE.year; $('yBig').textContent = SUCHE.year; applyYear(SUCHE.year); showLayer(); }
+  $('q').value = SUCHE.text;
+  fetch(`https://api3.geo.admin.ch/rest/services/api/SearchServer?searchText=${encodeURIComponent(SUCHE.text)}&type=locations&sr=4326&limit=5`)
+    .then(r => r.json()).then(j => {
+      const rs = (j.results || []).filter(r => r.attrs && Number.isFinite(+r.attrs.lon) && Number.isFinite(+r.attrs.lat));
+      const r = rs.find(r => r.attrs.origin === 'gg25') || rs[0];
+      if (!r) { toast(`«${SUCHE.text}» nicht gefunden – bitte im Menü suchen`, 4000); return; }
+      const it = {name: plain(r.attrs.label), lon: +r.attrs.lon, lat: +r.attrs.lat};
+      searchStart = [it.lon, it.lat];
+      $('q').value = it.name;
+      goPlace(it);
+    }).catch(() => toast('Ortssuche nicht erreichbar – bitte im Menü suchen', 4000));
 }
 })();
 </script>
