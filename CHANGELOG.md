@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 2D-Karte und Zeitraffer: Knopf «Vollbild» (auch im Kiosk, nicht eingebettet), wo der Browser es unterstützt; erneut tippen oder Esc beendet es.
 - Auffindbar in Suchmaschinen: `sitemap.xml`, `robots.txt`, kanonische Adresse und strukturierte Daten (schema.org: Web-Anwendung mit Zielgruppen und Datenquellen; Unterrichtsvorschlag mit Zyklus 2 und 3 des Lehrplans 21) auf Produkt- und Unterrichtsseite.
 - Web-App-Manifest mit Symbol: Zeitreise Schweiz lässt sich auf Handy und Tablet «Zum Home-Bildschirm» hinzufügen, startet ohne Adresszeile und bietet 3D-Flug, 2D-Karte und Zeitraffer als Kurzbefehle; auf der Produktseite beim Museum erklärt.
 - Neue GitHub Action «Rundblick-Videos»: erzeugt den Rundblick 1880 bis heute automatisch als MP4 (quer 16:9, hoch 9:16 oder 360°-Video für VR) mit Titel, Beschreibung und Quellen, monatlich für den nächsten Ort der Liste; auf Wunsch Upload auf YouTube (Einrichtung in YOUTUBE.md). Der 3D-Flug hat dafür einen Render-Modus, der nur mit dem Aufnahmeprogramm aktiv ist.

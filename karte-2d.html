@@ -94,7 +94,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .kiosk .places .btn{min-height:52px;font-size:15px}
 .kiosk body{user-select:none;-webkit-user-select:none}
 /* Einbettung (?embed=1) auf einer fremden Website: ohne Navigation, Steuerung zu Beginn eingeklappt, Link «In voller Grösse öffnen» */
-.embed #navLinks,.embed #storyTowns,.embed #geoMe,.embed #embedBtn,.kiosk #embedBtn,.embed #kioskBtn,.kiosk #kioskBtn,.kiosk #fullLink{display:none!important}
+.embed #fullBtn,.embed #navLinks,.embed #storyTowns,.embed #geoMe,.embed #embedBtn,.kiosk #embedBtn,.embed #kioskBtn,.kiosk #kioskBtn,.kiosk #fullLink{display:none!important}
 .embed .ptog{display:block;width:100%;margin:0 0 10px}
 .embed .panel.min{padding:8px}.embed .panel.min > :not(.ptog){display:none!important}.embed .panel.min .ptog{margin:0}
 @media(min-width:601px){.embed .panel.min{bottom:auto}}
@@ -165,6 +165,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   <div class="places" id="places"></div>
   <label class="chk"><input type="checkbox" id="storyOn" checked> Geschichten an Orten (Marker)</label>
   <p class="sub" id="storyTowns" role="navigation" aria-label="Orte mit Geschichten" style="margin:4px 0 0">Orte mit Geschichten: <a href="karte-2d.html" data-st="winterthur">Winterthur</a> · <a href="karte-2d.html?stories=basel" data-st="basel">Basel</a> · <a href="karte-2d.html?stories=grindelwald" data-st="grindelwald">Grindelwald</a></p>
+  <button class="btn" id="fullBtn" type="button" aria-pressed="false" hidden style="width:100%;margin-top:12px" title="Karte über den ganzen Bildschirm, ohne Adresszeile (Esc beendet)">Vollbild</button>
   <button class="btn" id="measBtn" type="button" aria-pressed="false" style="width:100%;margin-top:12px" title="Zwei Punkte in der Karte anklicken">Messen (zwei Punkte anklicken)</button>
   <button class="btn" id="lvMid" type="button" style="width:100%;margin-top:8px" title="Lage-Fenster für den Punkt in der Kartenmitte – ohne Rechtsklick, auch mit Tastatur">Lage der Kartenmitte (LV95)</button>
   <button class="btn primary" id="to3d" style="width:100%;margin-top:12px">Hier im 3D-Flug ansehen</button>
@@ -992,6 +993,17 @@ if (KIOSK && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   };
   ['pointerdown', 'keydown', 'wheel'].forEach(ev => addEventListener(ev, arm, {passive: true}));
   arm();
+}
+/* Vollbild (wo der Browser es kann, z. B. nicht auf dem iPhone): auch im Kiosk für das Ausstellungs-Tablet */
+if (document.fullscreenEnabled && !(EMBED && !KIOSK)) {
+  const fb = $('fullBtn'); fb.hidden = false;
+  fb.addEventListener('click', () => {
+    try { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); } catch (e) {}
+  });
+  document.addEventListener('fullscreenchange', () => {
+    const on = !!document.fullscreenElement;
+    fb.textContent = on ? 'Vollbild beenden' : 'Vollbild'; fb.setAttribute('aria-pressed', String(on));
+  });
 }
 /* Einbetten: iframe-Code mit genau dieser Ansicht (Werte aus permalink(), als Attribut maskiert) */
 /* Kiosk-Link: gezeigter Ausschnitt und Jahr mit ?kiosk=1, ohne Messung und markierten Punkt */
