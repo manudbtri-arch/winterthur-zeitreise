@@ -448,3 +448,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Forschung: 3D-Flug – Knopf «BibTeX kopieren» im Reiter «Export»: Eintrag mit Ort, Jahr, Kartenstand, Link auf genau diese Ansicht und Abrufdatum.
 - [x] Handy: 2D-Karte und Zeitraffer – die Zurück-Taste schliesst zuerst das offene QR-Code-Fenster, wie im 3D-Flug.
 - [x] Methodik und README: BibTeX der 3D-Ansicht und Zurück-Taste in 2D-Karte und Zeitraffer beschreiben.
+
+## 76. BibTeX in allen Ansichten, Kartenansicht schliessen
+- [x] Forschung: 2D-Karte – Knopf «BibTeX kopieren» neben «Zitiervorschlag kopieren», mit Kartenwerk, Jahr, Ort, Mitte LV95, Link und Abrufdatum.
+- [ ] Forschung: Zeitraffer – Knopf «BibTeX kopieren» neben «Zitiervorschlag kopieren», mit Ort, Ständen, Link und Abrufdatum.
+- [ ] Handy: 3D-Flug – die Zurück-Taste schliesst auch die offene Kartenansicht (M); Methodik und README nachführen.

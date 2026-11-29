@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 2D-Karte: Knopf «BibTeX kopieren» liefert einen Eintrag mit Kartenwerk, Jahr bzw. Vergleich, Ort, Mitte LV95, Link und Abrufdatum (nicht im Kiosk).
 - Methodik und README: BibTeX der 3D-Ansicht und Zurück-Taste in 2D-Karte und Zeitraffer beschrieben.
 - 2D-Karte und Zeitraffer: Die Zurück-Taste schliesst zuerst das offene QR-Code-Fenster, statt die Seite zu verlassen.
 - 3D-Flug: Knopf «BibTeX kopieren» im Reiter «Export» liefert einen Eintrag mit Ort, Jahr, Kartenstand, Link auf genau diese Ansicht und Abrufdatum für die Literaturverwaltung.

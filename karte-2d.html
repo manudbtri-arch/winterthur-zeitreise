@@ -84,7 +84,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   .search li{padding:12px 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Kiosk (?kiosk=1): ohne Navigation, Export und Links nach aussen; grössere Knöpfe */
-.kiosk .skip,.kiosk #navLinks,.kiosk #geoMe,.kiosk #storyTowns,.kiosk #to3d,.kiosk #toTimelapse,.kiosk #linkBtn,.kiosk #qrBtn,.kiosk #pngBtn,.kiosk #citeBtn,
+.kiosk .skip,.kiosk #navLinks,.kiosk #geoMe,.kiosk #storyTowns,.kiosk #to3d,.kiosk #toTimelapse,.kiosk #linkBtn,.kiosk #qrBtn,.kiosk #pngBtn,.kiosk #citeBtn,.kiosk #bibBtn,
 .kiosk .leaflet-popup .story a,.kiosk .leaflet-popup .story button,.kiosk .leaflet-popup .story br{display:none!important}
 .kiosk .note a,.kiosk .leaflet-control-attribution a{pointer-events:none;color:inherit;text-decoration:none}
 .kiosk .btn,.kiosk .tabs button,.kiosk select,.kiosk .chk{min-height:52px;font-size:16px}
@@ -170,6 +170,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   <button class="btn" id="qrBtn" style="width:100%;margin-top:8px" title="Link als QR-Code zum Aushängen oder Ausdrucken">QR-Code zu dieser Ansicht</button>
   <button class="btn" id="pngBtn" type="button" style="width:100%;margin-top:8px" title="Kartenausschnitt als Bild mit Karte, Jahr, Lage, Quelle und Abrufdatum – fürs Arbeitsblatt oder den Bericht">Bild speichern (PNG)</button>
   <button class="btn" id="citeBtn" type="button" style="width:100%;margin-top:8px" title="Zitiervorschlag mit Karte, Jahr bzw. Blatt, Ort, Link und Abrufdatum für Bericht oder Arbeit">Zitiervorschlag kopieren</button>
+  <button class="btn" id="bibBtn" type="button" style="width:100%;margin-top:8px" title="Eintrag dieser Ansicht für Zotero, Citavi, EndNote oder LaTeX">BibTeX kopieren</button>
   <button class="btn" id="embedBtn" type="button" style="width:100%;margin-top:8px" title="iframe-Code für die Website der Gemeinde, des Museums oder der Schule – zeigt genau diese Ansicht">Einbetten (Code für Website)</button>
   <p class="sub" id="linkMsg" aria-live="polite" style="margin:6px 0 0"></p>
 
@@ -746,6 +747,19 @@ $('citeBtn').addEventListener('click', async () => {
   }
   try { await navigator.clipboard.writeText(t); $('linkMsg').textContent = 'Zitiervorschlag kopiert.'; }
   catch (e) { window.prompt('Zitiervorschlag:', t.replace(/\n/g, ' ')); }
+});
+/* BibTeX dieser Ansicht: gleiche Angaben wie der Zitiervorschlag; Sonderzeichen für LaTeX maskiert */
+$('bibBtn').addEventListener('click', async () => {
+  const tex = t => String(t).replace(/[{}\\]/g, '').replace(/([&%#_$])/g, '\\$1');
+  const cmp = !$('pCmp').hidden, c = map.getCenter(), [E, N] = toLV95(c.lng, c.lat).map(Math.round);
+  const what = cmp ? 'Vergleich ' + $('tagL').textContent + ' / ' + $('tagR').textContent : $('yLbl').textContent + ', ' + $('yBig').textContent;
+  const nm = $('q').value.trim(), day = new Date().toISOString().slice(0, 10), url = permalink();
+  const key = 'zeitreise_2d_' + (nm.normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toLowerCase().slice(0, 30) || 'karte') + '_' + (cmp ? 'vergleich' : $('yBig').textContent.replace(/\W/g, ''));
+  const bib = `@misc{${key},\n  title = {Zeitreise Schweiz: 2D-Karte ${tex(nm ? nm + ', ' : '')}${tex(what)}},\n` +
+    `  howpublished = {\\url{${url}}},\n  url = {${url}},\n  urldate = {${day}},\n` +
+    `  note = {Mitte LV95 E ${E}, N ${N}. Karten und Luftbilder: swisstopo (Bundesamt für Landestopografie), über wmts.geo.admin.ch},\n  language = {german}\n}\n`;
+  try { await navigator.clipboard.writeText(bib); $('linkMsg').textContent = 'BibTeX kopiert.'; }
+  catch (e) { window.prompt('BibTeX:', bib.replace(/\n/g, ' ')); }
 });
 /* «Mein Standort»: nur auf Knopfdruck, nur innerhalb der Schweiz; nichts wird gespeichert oder übermittelt */
 let meDot = null;
