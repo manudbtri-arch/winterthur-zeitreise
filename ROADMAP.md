@@ -362,4 +362,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 58. Zitieren überall
 - [x] Forschung: Zeitraffer von oben – Knopf «Zitiervorschlag kopieren» (Ort, erster bis letzter Stand, Mitte LV95, Ebenen, Link, Abrufdatum).
 - [x] Produktseite: Funktion «Export und Zitieren» und Abschnitt Forschung nennen «Zitiervorschlag kopieren» (3D-Flug, 2D-Karte, Zeitraffer); Methodik ergänzt den Zeitraffer.
-- [ ] Bedienung: Übersicht «Tasten und Gesten» im 3D-Flug nennt «Zitiervorschlag kopieren» im Reiter «Export».
+- [x] Bedienung: Übersicht «Tasten und Gesten» im 3D-Flug nennt «Zitiervorschlag kopieren» im Reiter «Export».
