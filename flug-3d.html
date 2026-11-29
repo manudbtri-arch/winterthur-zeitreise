@@ -71,6 +71,7 @@
       <button class="btn" id="shotBtn">Bild (P)</button>
     </div>
     <button class="btn" id="cmpBtn" title="Gleicher Blick im gewählten Jahr und heute nebeneinander">Vorher-Nachher-Bild</button>
+    <button class="btn" id="citeBtn" title="Zitiervorschlag mit Ort, Jahr, Kartenstand, Link und Abrufdatum für Bericht oder Arbeit">Zitiervorschlag kopieren</button>
     <div class="row2">
       <button class="btn" id="embedBtn" title="Code für die eigene Website">Einbetten</button>
       <button class="btn" id="qrBtn" title="Link als QR-Code zum Aushängen oder Ausdrucken">QR-Code</button>
@@ -2234,6 +2235,24 @@ async function shareLink(url, title, label){
 if (CAN_SHARE) { $('linkBtn').textContent = 'Link teilen'; $('iShare').textContent = 'Link zu dieser Geschichte teilen'; }
 $('linkBtn').addEventListener('click', () => {
   shareLink(permalink(), `Zeitreise Schweiz – ${placeName} ${present ? 'heute' : +$('yr').value || 1880}`, 'Link');
+});
+/* Zitiervorschlag dieser Ansicht (wie in methodik.html#zitieren, mit Ort, Jahr, Kartenstand, Link und Abrufdatum) */
+function citeText(){
+  const yearTxt = present ? 'heute' : 'Kartenstand ' + $('yBig').textContent;
+  const note = !present && $('genOn').checked ? '\nAbgerissene Häuser aus der Karte rekonstruiert, Höhe geschätzt; Methodik: ' + new URL('methodik.html', location.href).href : '';
+  return `Zeitreise Schweiz: 3D-Ansicht ${placeName}, ${yearTxt} (${$('yLbl').textContent}).\n${permalink()} (abgerufen am ${today()}).\n` +
+    'Daten: © swisstopo (Siegfriedkarte, swissBUILDINGS3D, Geländemodell, SWISSIMAGE);\nBundesamt für Statistik, Eidg. Gebäude- und Wohnungsregister (GWR).' + note;
+}
+if (CAN_SHARE) $('citeBtn').textContent = 'Zitiervorschlag teilen';
+$('citeBtn').addEventListener('click', async () => {
+  const t = citeText();
+  /* Handy: System-Teilen (Mail, Notizen), sonst Zwischenablage */
+  if (CAN_SHARE) {
+    try { await navigator.share({title: 'Zeitreise Schweiz – Zitiervorschlag', text: t}); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(t); toast('Zitiervorschlag kopiert'); }
+  catch (e) { window.prompt('Zitiervorschlag:', t.replace(/\n/g, ' ')); }
 });
 /* ---------- Geschichten an Orten: stories/<ort>.json, Marker im 3D-Bild ---------- */
 const stories = [];

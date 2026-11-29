@@ -353,3 +353,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Handy: QR-Code-Bild (3D-Flug, 2D-Karte, Zeitraffer) über das System-Teilen, sonst wie bisher speichern.
 - [x] Gemeinden: Story-Werkstatt – Datei (JSON) und Tabelle (CSV) auf dem Handy über das System-Teilen (z. B. per Mail an die Verwaltung), sonst wie bisher speichern.
 - [x] Bedienung: Übersicht «Tasten und Gesten» im 3D-Flug nennt das Teilen der Bilder auf dem Handy.
+
+## 57. Ansichten zitieren
+- [x] Forschung und Schulen: 3D-Flug – Knopf «Zitiervorschlag kopieren» im Reiter «Export» (auf dem Handy «teilen»): Ort, Jahr, Kartenstand mit Blatt, Link auf die Ansicht, Abrufdatum und Datenquellen wie in der Methodik.
+- [ ] Forschung und Schulen: 2D-Karte – Knopf «Zitiervorschlag kopieren» mit Karte, Jahr bzw. Blatt, Ort, Link auf die Ansicht, Abrufdatum und Quelle.
+- [ ] Methodik, Unterrichtsseite und README: «Zitiervorschlag kopieren» in 3D-Flug und 2D-Karte erklären.
