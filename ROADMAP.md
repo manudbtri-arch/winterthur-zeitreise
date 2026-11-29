@@ -442,4 +442,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 74. Zitieren mit Literaturverwaltung, Zurück-Taste auf dem Handy
 - [x] Forschung und Schulen: Methodik – Knöpfe «BibTeX kopieren» und «RIS herunterladen» (für Zotero, Citavi, EndNote) mit Titel, Adresse, Datenquellen und heutigem Abrufdatum.
 - [x] Handy: 3D-Flug – die Zurück-Taste schliesst zuerst ein offenes Fenster (Einbetten, QR-Code, Tasten), statt die Seite zu verlassen.
-- [ ] Unterrichtsseite und README: Literaturverwaltung (BibTeX/RIS) und Zurück-Taste erwähnen.
+- [x] Unterrichtsseite und README: Literaturverwaltung (BibTeX/RIS) und Zurück-Taste erwähnen.
