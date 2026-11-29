@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 2D-Karte: Knopf «Kiosk-Link kopieren» kopiert den Link zur gezeigten Ansicht im Kiosk-Modus (ohne Messung und markierten Punkt).
 - 3D-Flug: Die Zurück-Taste schliesst auch die offene Kartenansicht (M); Methodik und README nennen BibTeX in 2D-Karte und Zeitraffer.
 - Zeitraffer von oben: Knopf «BibTeX kopieren» liefert einen Eintrag mit Ort, erstem bis letztem Stand, Mitte LV95, Ebenen, Link und Abrufdatum.
 - 2D-Karte: Knopf «BibTeX kopieren» liefert einen Eintrag mit Kartenwerk, Jahr bzw. Vergleich, Ort, Mitte LV95, Link und Abrufdatum (nicht im Kiosk).

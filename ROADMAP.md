@@ -453,3 +453,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Forschung: 2D-Karte – Knopf «BibTeX kopieren» neben «Zitiervorschlag kopieren», mit Kartenwerk, Jahr, Ort, Mitte LV95, Link und Abrufdatum.
 - [x] Forschung: Zeitraffer – Knopf «BibTeX kopieren» neben «Zitiervorschlag kopieren», mit Ort, Ständen, Link und Abrufdatum.
 - [x] Handy: 3D-Flug – die Zurück-Taste schliesst auch die offene Kartenansicht (M); Methodik und README nachführen.
+
+## 77. Kiosk-Link aus jeder Ansicht
+- [x] Museen: 2D-Karte – Knopf «Kiosk-Link kopieren» für die gezeigte Ansicht (`?kiosk=1` mit Ausschnitt und Jahr), nicht im Kiosk und nicht eingebettet.
+- [ ] Museen: Zeitraffer – Knopf «Kiosk-Link kopieren» für den gezeigten Ausschnitt.
+- [ ] Produktseite, README und Methodik: Kiosk-Link in 2D-Karte und Zeitraffer beschreiben.

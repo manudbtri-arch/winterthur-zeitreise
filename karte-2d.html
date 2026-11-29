@@ -91,7 +91,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .kiosk .places .btn{min-height:52px;font-size:15px}
 .kiosk body{user-select:none;-webkit-user-select:none}
 /* Einbettung (?embed=1) auf einer fremden Website: ohne Navigation, Steuerung zu Beginn eingeklappt, Link «In voller Grösse öffnen» */
-.embed #navLinks,.embed #storyTowns,.embed #geoMe,.embed #embedBtn,.kiosk #embedBtn,.kiosk #fullLink{display:none!important}
+.embed #navLinks,.embed #storyTowns,.embed #geoMe,.embed #embedBtn,.kiosk #embedBtn,.embed #kioskBtn,.kiosk #kioskBtn,.kiosk #fullLink{display:none!important}
 .embed .ptog{display:block;width:100%;margin:0 0 10px}
 .embed .panel.min{padding:8px}.embed .panel.min > :not(.ptog){display:none!important}.embed .panel.min .ptog{margin:0}
 @media(min-width:601px){.embed .panel.min{bottom:auto}}
@@ -172,6 +172,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   <button class="btn" id="citeBtn" type="button" style="width:100%;margin-top:8px" title="Zitiervorschlag mit Karte, Jahr bzw. Blatt, Ort, Link und Abrufdatum für Bericht oder Arbeit">Zitiervorschlag kopieren</button>
   <button class="btn" id="bibBtn" type="button" style="width:100%;margin-top:8px" title="Eintrag dieser Ansicht für Zotero, Citavi, EndNote oder LaTeX">BibTeX kopieren</button>
   <button class="btn" id="embedBtn" type="button" style="width:100%;margin-top:8px" title="iframe-Code für die Website der Gemeinde, des Museums oder der Schule – zeigt genau diese Ansicht">Einbetten (Code für Website)</button>
+  <button class="btn" id="kioskBtn" type="button" style="width:100%;margin-top:8px" title="Link für einen Touchscreen in der Ausstellung: diese Ansicht ohne Export und Links nach aussen, Neustart nach zwei Minuten">Kiosk-Link kopieren</button>
   <p class="sub" id="linkMsg" aria-live="polite" style="margin:6px 0 0"></p>
 
   <p class="note">Luftbilder gibt es nicht für jedes Jahr: Ist die Karte leer, wurde der Ort in diesem Jahr nicht beflogen. Die Zeitreihe zeigt jeweils den Kartenstand am 31. Dezember. Bei der Siegfriedkarte steht das Blatt am Kartenmittelpunkt mit seinem tatsächlichen Kartenstand dabei. Rechtsklick, Alt-Klick oder langes Drücken in die Karte (oder «Lage der Kartenmitte») zeigt die Lage in Landeskoordinaten (LV95); «Messen» gibt die waagrechte Distanz zwischen zwei Punkten.<br>Daten: © <a href="https://www.swisstopo.admin.ch">swisstopo</a></p>
@@ -969,6 +970,13 @@ if (KIOSK) {
   arm();
 }
 /* Einbetten: iframe-Code mit genau dieser Ansicht (Werte aus permalink(), als Attribut maskiert) */
+/* Kiosk-Link: gezeigter Ausschnitt und Jahr mit ?kiosk=1, ohne Messung und markierten Punkt */
+$('kioskBtn').addEventListener('click', async () => {
+  const u = new URL(permalink()); u.searchParams.delete('mess'); u.searchParams.delete('pin'); u.searchParams.set('kiosk', '1');
+  const url = u.toString();
+  try { await navigator.clipboard.writeText(url); $('linkMsg').textContent = 'Kiosk-Link kopiert – im Vollbild auf dem Ausstellungsgerät öffnen.'; }
+  catch (e) { window.prompt('Kiosk-Link:', url); }
+});
 $('embedBtn').addEventListener('click', async () => {
   const esc = t => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const src = permalink().replace('?', '?embed=1&');
