@@ -1450,12 +1450,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     const [E, N] = toLV95(st.lon, st.lat);
     const widthKm = (metersPerPixel(st.lat, st.z) * W / 1000).toFixed(2);
     const esc = v => { const t = String(v ?? ''); return /[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
-    const cols = ['jahr', 'bezeichnung', 'kartenwerk', 'ebene', 'zeitstand', 'farbe', 'bodenaufloesung', 'ort', 'mitte_e_lv95', 'mitte_n_lv95', 'ausschnitt_km', 'stand_geprueft', 'quelle', 'abgerufen_am'];
+    const cols = ['jahr', 'bezeichnung', 'kartenwerk', 'ebene', 'zeitstand', 'farbe', 'bodenaufloesung', 'ort', 'mitte_e_lv95', 'mitte_n_lv95', 'ausschnitt_km', 'stand_geprueft', 'quelle', 'abgerufen_am', 'ansicht_link'];
+    const link = permalink();   /* Link auf diesen Zeitraffer, zum Nachvollziehen der Bildreihe */
     const rows = st.frames.map(fr => [
       fr.label === 'Heute' ? 'heute' : fr.year, fr.epoch, fr.sub, fr.layer, fr.ts, fr.color || '', fr.gsd || '', st.title,
       Math.round(E), Math.round(N), widthKm,
       fr.fallback ? 'nein (Ersatzliste, Dienst nicht erreichbar)' : 'ja',
-      'swisstopo, geo.admin.ch (' + fr.layer + ')', today
+      'swisstopo, geo.admin.ch (' + fr.layer + ')', today, link
     ].map(esc).join(';'));
     const csv = '\ufeff' + [cols.join(';'), ...rows].join('\r\n');
     const a = document.createElement('a');

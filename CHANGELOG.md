@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Zeitraffer von oben: Die Liste der Stände (CSV) enthält die Spalte `ansicht_link` mit dem Link auf diesen Zeitraffer; in der Methodik erklärt.
 - 3D-Flug: Gebäudeliste (CSV), GeoJSON und Statistik-CSV enthalten die Spalte `ansicht_link` mit dem Link auf die Ansicht beim Export; in der Methodik erklärt.
 - 3D-Flug: Die Übersicht «Tasten und Gesten» nennt «Zitiervorschlag kopieren» (Handy: «teilen») im Reiter «Export».
 - Produktseite und Methodik: «Zitiervorschlag kopieren» in 3D-Flug, 2D-Karte und Zeitraffer aufgeführt; die Methodik erklärt den Knopf beim Zeitraffer.
