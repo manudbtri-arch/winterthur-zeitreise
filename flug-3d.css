@@ -229,3 +229,10 @@ body.kiosk .compass{display:none}
   .info{left:auto;right:8px;transform:none;bottom:calc(var(--tl,90px) + 10px);max-width:min(460px,calc(100% - 140px))}
   .hint{top:12px}
 }
+/* Touch-Geräte: alle Bedienelemente mindestens 44 px hoch (Fingerbreite), wie auf den übrigen Seiten */
+@media(pointer:coarse){
+  details.more summary,.seg button,.chk,.legend .chk,.places button,.grab button,.tour .btn,.pill{min-height:44px}
+  .pill{display:inline-flex;align-items:center}
+  .search li{min-height:44px;padding:10px 12px}
+  .note a,.legend a,.info a{display:inline-flex;align-items:center;min-height:44px}
+}

@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 3D-Flug (Handy): Suchtreffer, Aufklapper, Umschalter, Häkchen, Ortsknöpfe, Rundgang-Leiste, Menüknopf und Links in Infokarte und Legende sind auf Touch-Geräten mindestens 44 px hoch.
 - Produktseite, Methodik und Unterrichtsseite (Handy): Links in Navigation, Inhaltsverzeichnis und Fusszeile sind auf Touch-Geräten mindestens 44 px hoch.
 - Unterrichtsseite: Das gedruckte Arbeitsblatt nennt am Ende Datenquellen, Druckdatum und den Link zur gewählten Auswahl der Aufträge.
 - Unterrichtsseite: Knöpfe «Alle» und «Keine» für die Auswahl der Aufträge.
