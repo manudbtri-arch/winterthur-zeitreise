@@ -408,3 +408,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Gemeinden und Schulen: Zeitraffer von oben – Druck (Ctrl+P) zeigt das Bild des gezeigten Stands und den Epochen-Streifen, unten Stand, Ort, Mitte LV95, Link, Druckdatum und Quelle, wie die 2D-Karte.
 - [x] Methodik, README, Unterrichtsseite und Produktseite: Druck des Zeitraffers beschreiben (Abgabe im Unterricht, Aushang in der Gemeinde).
 - [x] Barrierefreiheit: Zeitraffer – Beschriftung der Bühne nennt Ort und gezeigten Stand (bzw. beide Stände im Vergleich), damit Bildschirmleser erfahren, was zu sehen ist.
+
+## 68. Zugänglich auch in Karte und 3D-Flug
+- [x] Barrierefreiheit: 2D-Karte – Beschriftung des Kartenbereichs nennt Kartenwerk, Jahr (im Vergleich beide) und Ort, damit Bildschirmleser erfahren, was gezeigt wird.
+- [ ] Barrierefreiheit: 3D-Flug – Bildbereich beschriftet mit Ort und Jahr bzw. «Heute».
+- [ ] Methodik und Unterrichtsseite: Abschnitt «Barrierefreiheit» – was mit Tastatur und Bildschirmleser geht und wo die Grenzen sind (3D-Bild bleibt visuell).

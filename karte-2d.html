@@ -681,6 +681,20 @@ function citeText(){
   return `Zeitreise Schweiz: 2D-Karte ${nm ? nm + ', ' : ''}${what} (Mitte LV95 E ${E}, N ${N}).\n${permalink()} (abgerufen am ${day}).\n` +
     'Karten und Luftbilder: © swisstopo (Bundesamt für Landestopografie), über wmts.geo.admin.ch.';
 }
+/* Beschriftung des Kartenbereichs für Bildschirmleser: Kartenwerk und Jahr (im Vergleich beide) und Ort */
+function mapLabel(){
+  const cmp = !$('pCmp').hidden, nm = $('q').value.trim();
+  const what = cmp ? 'Vergleich ' + $('tagL').textContent + ' / ' + $('tagR').textContent : $('yLbl').textContent + ', ' + $('yBig').textContent;
+  const t = 'Karte: ' + what + (nm ? ', ' + nm : '') + ' (Pfeiltasten verschieben, + und − zoomen)';
+  if ($('map').getAttribute('aria-label') !== t) $('map').setAttribute('aria-label', t);
+}
+{
+  const mo = new MutationObserver(mapLabel);
+  ['yLbl', 'yBig', 'tagL', 'tagR'].forEach(id => mo.observe($(id), {childList: true, characterData: true, subtree: true}));
+  mo.observe($('pCmp'), {attributes: true, attributeFilter: ['hidden']});
+  map.on('moveend', mapLabel);
+  mapLabel();
+}
 if (SHARE) $('citeBtn').textContent = 'Zitiervorschlag teilen';
 window.addEventListener('beforeprint', () => { $('printCap').textContent = citeText() + '\nGedruckt am ' + new Date().toLocaleDateString('de-CH') + '.'; });
 $('citeBtn').addEventListener('click', async () => {

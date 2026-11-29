@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 2D-Karte: Die Beschriftung des Kartenbereichs nennt für Bildschirmleser Kartenwerk, Jahr (im Vergleich beide) und den gesuchten Ort.
 - Zeitraffer von oben: Die Beschriftung der Bühne nennt für Bildschirmleser Ort und gezeigten Stand mit Quelle, im Vergleich beide Stände.
 - Methodik, README, Unterrichtsseite und Produktseite: Druck des Zeitraffers mit Quellenzeile beschrieben (Abgabe im Unterricht, Aushang in der Gemeinde).
 - Zeitraffer von oben: Beim Drucken (Ctrl+P) erscheinen nur das Bild des gezeigten Stands und der Epochen-Streifen, unten mit Stand, Ort, Mitte LV95, Link, Druckdatum und Quelle swisstopo.
