@@ -144,6 +144,17 @@ footer a{color:var(--mute)}
 .skip:focus{top:12px}
 main:focus{outline:none}
 @media print{.skip{display:none}}
+/* Druck (Ctrl+P): Bild des gezeigten Stands und Epochen-Streifen, unten Ort, Stände, Mitte LV95, Link, Druckdatum und Quelle */
+.printcap{display:none}
+@media print{
+  @page{margin:1.2cm}
+  body{background:#fff;color:#000}
+  nav,footer,.search,#geoMe,.towns,.spots,.rail,.ztools,.wipe-handle,.loadbar,.player,.status,.lead,.kicker,#stripSub{display:none!important}
+  .layout{display:block}
+  .stage-card,.thumb{box-shadow:none;border-color:#999;break-inside:avoid}
+  .strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .printcap{display:block;margin:12pt 0 0;padding-top:6pt;border-top:1px solid #999;font:9pt/1.4 Archivo,sans-serif;color:#000;white-space:pre-wrap;overflow-wrap:anywhere}
+}
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 [hidden]{display:none!important}
 @media(max-width:600px){nav .wrap{gap:0 18px;padding-right:0;padding-top:6px}nav .links{flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:0 16px 8px 0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}nav .links::-webkit-scrollbar{display:none}nav .links a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:20px;background:var(--card);white-space:nowrap}.stage-card{padding:10px}.ztools{top:56px;right:8px}.ztools button{width:32px;height:32px;font-size:16px}}
@@ -314,6 +325,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     </div>
     <div class="strip" id="strip"></div>
   </section>
+  <p id="printCap" class="printcap"></p>
 </main>
 
 <div class="dlg" id="qrDlg" hidden role="dialog" aria-modal="true" aria-labelledby="qrH">
@@ -1661,13 +1673,24 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 
   /* Zitiervorschlag der Bildreihe (wie in methodik.html#zitieren): Ort, erster bis letzter Stand, Mitte LV95, Ebenen, Link, Abrufdatum */
   if (CAN_SHARE) $('citeBtn').textContent = 'Zitiervorschlag teilen';
-  $('citeBtn').addEventListener('click', async () => {
-    if (!st.frames.length) { $('status').textContent = 'Noch keine Stände geladen.'; return; }
+  function citeText(){
     const d = new Date(), day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     const [E, N] = toLV95(st.lon, st.lat), f0 = st.frames[0].label, f1 = st.frames[st.frames.length - 1].label;
     const layers = [...new Set(st.frames.map(fr => fr.layer).filter(Boolean))].join(', ');
-    const t = `Zeitreise Schweiz: Zeitraffer von oben, ${st.title}, Stände ${f0 === f1 ? f0 : f0 + '–' + f1} (Mitte LV95 E ${Math.round(E)}, N ${Math.round(N)}).\n` +
+    return `Zeitreise Schweiz: Zeitraffer von oben, ${st.title}, Stände ${f0 === f1 ? f0 : f0 + '–' + f1} (Mitte LV95 E ${Math.round(E)}, N ${Math.round(N)}).\n` +
       `${permalink()} (abgerufen am ${day}).\nDaten: © swisstopo (${layers || 'geo.admin.ch'}).`;
+  }
+  /* Druck: Quellenzeile mit gezeigtem Stand und Druckdatum (als Text eingesetzt) */
+  window.addEventListener('beforeprint', () => {
+    if (!st.frames.length) { $('printCap').textContent = 'Zeitreise Schweiz: Zeitraffer von oben. ' + location.href + '\nDaten: © swisstopo.'; return; }
+    let shown = '';
+    if (st.mode === 'cmp') { const a = st.frames[st.cmpL], b = st.frames[st.cmpR]; if (a && b) shown = 'Gezeigt: Vergleich ' + a.label + ' (links) und ' + b.label + ' (rechts).\n'; }
+    else { const fr = st.frames[posToState(st.pos).active]; if (fr) shown = 'Gezeigt: Stand ' + fr.label + '.\n'; }
+    $('printCap').textContent = shown + citeText() + '\nGedruckt am ' + new Date().toLocaleDateString('de-CH') + '.';
+  });
+  $('citeBtn').addEventListener('click', async () => {
+    if (!st.frames.length) { $('status').textContent = 'Noch keine Stände geladen.'; return; }
+    const t = citeText();
     if (CAN_SHARE) {
       try { await navigator.share({title: 'Zeitraffer von oben – Zitiervorschlag', text: t}); return; }
       catch (e) { if (e && e.name === 'AbortError') return; }

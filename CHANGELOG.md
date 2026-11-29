@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Zeitraffer von oben: Beim Drucken (Ctrl+P) erscheinen nur das Bild des gezeigten Stands und der Epochen-Streifen, unten mit Stand, Ort, Mitte LV95, Link, Druckdatum und Quelle swisstopo.
 - Produktseite: «Auf der Gemeinde-Website» nennt den Druck der 2D-Karte mit Quellenzeile für Aushang und Sitzungsunterlagen.
 - Methodik und README: Druck der 2D-Karte mit Quellenzeile, Druckfusszeilen von Methodik, Unterrichtsseite und QR-Blatt sowie Fokusrahmen und Fingergrösse beschrieben.
 - 2D-Karte: Beim Drucken (Ctrl+P) erscheint nur die Karte im Querformat, unten mit Kartenwerk, Jahr bzw. Vergleich, Ort, Mitte LV95, Link, Druckdatum und Quelle swisstopo.

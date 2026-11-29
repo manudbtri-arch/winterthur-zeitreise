@@ -403,3 +403,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Gemeinden und Forschung: 2D-Karte – Druck (Ctrl+P) zeigt nur die Karte, unten mit Kartenwerk, Jahr, Ort, Mitte LV95, Link, Druckdatum und Quelle.
 - [x] Methodik und README: Druckfusszeilen (Methodik, Unterrichtsseite, Infoblatt, QR-Blatt, 2D-Karte) und Fokusrahmen beschreiben.
 - [x] Gemeinden: Produktseite – Abschnitt «Auf der Gemeinde-Website» nennt den Kartendruck der 2D-Karte für Aushang und Sitzungsunterlagen.
+
+## 67. Zeitraffer drucken und zugänglich
+- [x] Gemeinden und Schulen: Zeitraffer von oben – Druck (Ctrl+P) zeigt das Bild des gezeigten Stands und den Epochen-Streifen, unten Stand, Ort, Mitte LV95, Link, Druckdatum und Quelle, wie die 2D-Karte.
+- [ ] Methodik, README, Unterrichtsseite und Produktseite: Druck des Zeitraffers beschreiben (Abgabe im Unterricht, Aushang in der Gemeinde).
+- [ ] Barrierefreiheit: Zeitraffer – Beschriftung der Bühne nennt Ort und gezeigten Stand (bzw. beide Stände im Vergleich), damit Bildschirmleser erfahren, was zu sehen ist.
