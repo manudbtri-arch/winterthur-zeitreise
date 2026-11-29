@@ -314,7 +314,9 @@ main:focus{outline:none}
 
   /* Infoblatt: Druckansicht nennt oben die Adresse der Seite (als Text) */
   const pu = document.getElementById('printUrl');
-  pu.textContent = 'Online ausprobieren: ' + location.origin + location.pathname.replace(/index\.html$/, '');
+  const setPu = () => { pu.textContent = 'Online ausprobieren: ' + location.origin + location.pathname.replace(/index\.html$/, '') + ' (gedruckt am ' + new Date().toLocaleDateString('de-CH') + ')'; };
+  setPu();
+  window.addEventListener('beforeprint', setPu);
   document.getElementById('printBtn').addEventListener('click', () => window.print());
 
   /* Spiel erst auf Klick laden: die Seite bleibt schnell */

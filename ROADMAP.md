@@ -393,3 +393,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Handy: 3D-Flug – Suchtreffer, Aufklapper und Knöpfe der Kartenansicht auf Touch-Geräten mindestens 44 px hoch, wie auf den übrigen Seiten.
 - [x] Forschung: Methodik im Druck mit Fusszeile (Link der Seite und Druckdatum), damit eine beigelegte PDF nachvollziehbar bleibt.
 - [x] Barrierefreiheit: 3D-Flug, Methodik und Unterrichtsseite – sichtbarer Fokusrahmen auch für Links bzw. Knöpfe (Tastaturbedienung).
+
+## 65. Gedrucktes nachvollziehbar
+- [x] Gemeinden: Infoblatt der Produktseite nennt neben der Adresse auch das Druckdatum.
+- [ ] Schulen: Unterrichtsseite – auch der gewöhnliche Druck (ohne «Arbeitsblatt drucken») nennt am Ende Adresse, Druckdatum und Datenquellen.
+- [ ] Gemeinden: Story-Werkstatt – das QR-Blatt für Tafeln nennt Druckdatum und Datenquellen.
