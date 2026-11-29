@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Produktseite, README und Methodik: Einbetten der 2D-Karte auf Websites und Leerlauf des 2D-Kiosks beschrieben.
 - 2D-Karte im Kiosk: Nach 30 Sekunden ohne Berührung spielt der Zeitregler in Schleife ab; jede Berührung hält ihn an.
 - 2D-Karte: Knopf «Einbetten (Code für Website)» kopiert einen iframe-Code mit der gezeigten Ansicht; eingebettet (`?embed=1`) ist die Steuerung eingeklappt, ohne Navigation, mit Link «In voller Grösse öffnen», und das Mausrad zoomt erst nach einem Klick in die Karte.
 - Produktseite, README und Methodik: Kiosk-Modus der 2D-Karte beschrieben; die Produktseite verlinkt ihn bei den Museen.

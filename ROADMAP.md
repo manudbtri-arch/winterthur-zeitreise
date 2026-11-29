@@ -427,4 +427,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 71. 2D-Karte auf der Gemeinde-Website, Kiosk im Leerlauf
 - [x] Gemeinden: 2D-Karte einbettbar – Knopf «Einbetten (Code für Website)» kopiert einen iframe-Code mit `?embed=1`; eingebettet ist die Steuerung eingeklappt, ohne Navigation, mit Link «In voller Grösse öffnen», und das Mausrad zoomt erst nach einem Klick in die Karte.
 - [x] Museen: 2D-Karte im Kiosk – nach 30 Sekunden ohne Berührung spielt der Zeitregler in Schleife ab, damit die Station von sich aus zeigt, was sie kann.
-- [ ] Produktseite, README und Methodik: Einbetten der 2D-Karte beschreiben.
+- [x] Produktseite, README und Methodik: Einbetten der 2D-Karte beschreiben.
