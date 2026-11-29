@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="flug-3d.css">
 </head>
 <body class="intro-on">
-<div id="scene"></div>
+<div id="scene" role="region" aria-label="3D-Ansicht"></div>
 <div id="cross" hidden></div>
 <div class="hud" id="hud">Lädt …</div>
 
@@ -2028,7 +2028,7 @@ const _want = new C.Cartesian3(), _disp = new C.Cartesian3(), _fw = new C.Cartes
 const _cTo = new C.Cartesian3(), _cE = new C.Cartesian3(), _cN = new C.Cartesian3(), _cDe = new C.Cartesian3(), _cDn = new C.Cartesian3(), _cRest = new C.Cartesian3(), _cTry = new C.Cartesian3();
 const _cEnu = new C.Matrix4(), _carto = new C.Cartographic(), _cartoG = new C.Cartographic();
 const SPEEDS = [1, 2, 5, 10, 20, 50, 100];
-let speedIdx = 2, smoothH = null, bob = 0, fps = 60, hudTxt = '';
+let speedIdx = 2, smoothH = null, bob = 0, fps = 60, hudTxt = '', sceneLbl = '';
 let last = performance.now();
 const gridFree = pos => {
   C.Cartographic.fromCartesian(pos, C.Ellipsoid.WGS84, _cartoG);
@@ -2155,6 +2155,9 @@ scene.preRender.addEventListener(() => {
       + (!world.done && world.want && !present ? ` · lädt ${Math.round(world.ready / world.want * 100)} %` : '');
     if (ht !== hudTxt) { hudTxt = ht; $('hud').textContent = ht; }   /* nur bei Änderung: jedes Schreiben kostet Layout */
   }
+  /* Beschriftung des Bildbereichs für Bildschirmleser: Ort und Jahr bzw. heute (nur bei Änderung) */
+  const sl = `3D-Ansicht ${placeName}, ${present ? 'heute' : 'Kartenstand ' + $('yBig').textContent}`;
+  if (sl !== sceneLbl) { sceneLbl = sl; $('scene').setAttribute('aria-label', sl); }
   if (!$('f3').hidden) {
     const lon = C.Math.toDegrees(_carto.longitude), lat = C.Math.toDegrees(_carto.latitude);
     const [E, N] = toLV95(lon, lat);
