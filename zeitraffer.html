@@ -330,6 +330,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
             <button class="btn" id="qrBtn" type="button">QR-Code</button>
           </div>
           <button class="btn" id="embedBtn" type="button" title="iframe-Code für die Website der Gemeinde, des Museums oder der Schule – zeigt diesen Ausschnitt">Einbetten (Code für Website)</button>
+          <button class="btn" id="kioskBtn" type="button" title="Link für einen Touchscreen in der Ausstellung: dieser Ausschnitt in Schleife, ohne Export und Links nach aussen">Kiosk-Link kopieren</button>
           <div class="two-col">
             <button class="btn" id="to3d" type="button">Im 3D-Flug</button>
             <a class="btn" id="to2d" href="karte-2d.html">In 2D-Karte</a>
@@ -1726,6 +1727,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     const code = `<iframe src="${esc(src)}" title="${esc('Zeitraffer von oben – ' + st.title)}" width="100%" height="720" style="border:0;max-width:100%" loading="lazy" allow="fullscreen"></iframe>`;
     try { await navigator.clipboard.writeText(code); $('status').textContent = 'Code kopiert – auf der Website als HTML einfügen. Die Quelle © swisstopo bleibt sichtbar.'; }
     catch (e) { window.prompt('Code für die Website:', code); }
+  });
+  /* Kiosk-Link: gezeigter Ausschnitt mit ?kiosk=1 */
+  $('kioskBtn').addEventListener('click', async () => {
+    const url = permalink().replace('?', '?kiosk=1&');
+    try { await navigator.clipboard.writeText(url); $('status').textContent = 'Kiosk-Link kopiert – im Vollbild auf dem Ausstellungsgerät öffnen.'; }
+    catch (e) { window.prompt('Kiosk-Link:', url); }
   });
   /* eingebettet: Link zur vollen Ansicht mit dem aktuellen Ausschnitt */
   if (EMBED) {
