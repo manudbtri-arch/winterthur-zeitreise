@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 3D-Flug: Knopf «BibTeX kopieren» im Reiter «Export» liefert einen Eintrag mit Ort, Jahr, Kartenstand, Link auf genau diese Ansicht und Abrufdatum für die Literaturverwaltung.
 - Unterrichtsseite und README: BibTeX und RIS für die Literaturverwaltung sowie die Zurück-Taste im 3D-Flug erwähnt.
 - 3D-Flug: Die Zurück-Taste (Handy und Browser) schliesst zuerst ein offenes Fenster (Einbetten, QR-Code, Tasten), statt die Seite zu verlassen.
 - Methodik: Beim Zitiervorschlag kopieren «BibTeX kopieren» und «RIS herunterladen» einen Eintrag für Zotero, Citavi oder EndNote mit Titel, Adresse, Datenquellen und heutigem Abrufdatum.

@@ -72,6 +72,7 @@
     </div>
     <button class="btn" id="cmpBtn" title="Gleicher Blick im gewählten Jahr und heute nebeneinander">Vorher-Nachher-Bild</button>
     <button class="btn" id="citeBtn" title="Zitiervorschlag mit Ort, Jahr, Kartenstand, Link und Abrufdatum für Bericht oder Arbeit">Zitiervorschlag kopieren</button>
+    <button class="btn" id="bibBtn" title="Eintrag dieser Ansicht für Zotero, Citavi, EndNote oder LaTeX">BibTeX kopieren</button>
     <div class="row2">
       <button class="btn" id="embedBtn" title="Code für die eigene Website">Einbetten</button>
       <button class="btn" id="qrBtn" title="Link als QR-Code zum Aushängen oder Ausdrucken">QR-Code</button>
@@ -2260,6 +2261,19 @@ $('citeBtn').addEventListener('click', async () => {
   }
   try { await navigator.clipboard.writeText(t); toast('Zitiervorschlag kopiert'); }
   catch (e) { window.prompt('Zitiervorschlag:', t.replace(/\n/g, ' ')); }
+});
+/* BibTeX dieser Ansicht: gleiche Angaben wie der Zitiervorschlag; Sonderzeichen für LaTeX maskiert */
+$('bibBtn').addEventListener('click', async () => {
+  const tex = t => String(t).replace(/[{}\\]/g, '').replace(/([&%#_$])/g, '\\$1');
+  const yr = present ? 'heute' : $('yBig').textContent;
+  const key = 'zeitreise_' + (placeName.normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toLowerCase() || 'ort') + '_' + String(yr).replace(/\W/g, '');
+  const note = 'Kartenstand: ' + $('yLbl').textContent + '. Daten: swisstopo (Siegfriedkarte, swissBUILDINGS3D, Geländemodell, SWISSIMAGE); Bundesamt für Statistik, Eidg. Gebäude- und Wohnungsregister (GWR)' +
+    (!present && $('genOn').checked ? '. Abgerissene Häuser aus der Karte rekonstruiert, Höhe geschätzt' : '');
+  const url = permalink();
+  const bib = `@misc{${key},\n  title = {Zeitreise Schweiz: 3D-Ansicht ${tex(placeName)}, ${present ? 'heute' : 'Kartenstand ' + tex(yr)}},\n` +
+    `  howpublished = {\\url{${url}}},\n  url = {${url}},\n  urldate = {${today()}},\n  note = {${tex(note)}},\n  language = {german}\n}\n`;
+  try { await navigator.clipboard.writeText(bib); toast('BibTeX kopiert'); }
+  catch (e) { window.prompt('BibTeX:', bib.replace(/\n/g, ' ')); }
 });
 /* ---------- Geschichten an Orten: stories/<ort>.json, Marker im 3D-Bild ---------- */
 const stories = [];
