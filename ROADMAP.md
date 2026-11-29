@@ -368,3 +368,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Forschung: Gebäudeliste (CSV), GeoJSON und Statistik-CSV mit Spalte `ansicht_link` (Link auf die Ansicht beim Export); in der Methodik erklärt.
 - [x] Forschung: Zeitraffer – Liste der Stände (CSV) mit Spalte `ansicht_link`; in der Methodik erklärt.
 - [x] Schulen: Unterrichtsseite – Auftrag mit dem Zeitraffer nennt «Zitiervorschlag kopieren» als Quellenbeleg für die Bildreihe.
+
+## 60. Arbeitsblatt nach Mass, 2D-Karte zugänglich und fingerfreundlich
+- [ ] Schulen: «Arbeitsblatt drucken» mit Auswahl der Aufträge (Häkchen pro Auftrag), damit die Lehrperson nur die passenden Aufträge druckt.
+- [ ] Barrierefreiheit: 2D-Karte mit Sprunglink «Zur Steuerung» und benanntem Kartenbereich, wie die übrigen Seiten.
+- [ ] Handy: 2D-Karte – kleine Tasten und Links (Sprungziele, Links in Geschichten) auf Touch-Geräten mindestens 44 px hoch.
