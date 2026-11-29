@@ -378,3 +378,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Schulen: Auswahl der Aufträge im Link merken (`unterricht.html?auftraege=1,3,5`) und Knopf «Link zu dieser Auswahl kopieren», damit Lehrpersonen ihr Arbeitsblatt im Kollegium teilen.
 - [x] Handy: Zeitraffer von oben – kleine Tasten und Links auf Touch-Geräten mindestens 44 px hoch, wie in der 2D-Karte.
 - [x] README und Unterrichtsseite nachführen: Auswahl der Aufträge beim Drucken, Sprunglink der 2D-Karte.
+
+## 62. Zugänglich und fingerfreundlich überall
+- [ ] Barrierefreiheit: 3D-Flug mit Sprunglink «Zum Menü» als erstes Tab-Ziel (nicht im Einbettungs- und Kiosk-Modus).
+- [ ] Produktseite: Abschnitt für Schulen nennt das Arbeitsblatt nach Mass (Aufträge ankreuzen, als Link teilen).
+- [ ] Handy: Story-Werkstatt – kleine Tasten und Links auf Touch-Geräten mindestens 44 px hoch.
