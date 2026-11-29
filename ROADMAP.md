@@ -483,5 +483,6 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 
 ## 82. Wie eine App, auffindbar, Vollbild
 - [x] Handy und Ausstellungen: Web-App-Manifest mit Symbol, damit «Zeitreise Schweiz» vom Startbildschirm ohne Adresszeile startet (Kurzbefehle 3D-Flug, 2D-Karte, Zeitraffer); auf allen Seiten verlinkt.
-- [ ] Gemeinden und Schulen: auffindbar in Suchmaschinen – `sitemap.xml`, `robots.txt` und strukturierte Daten (schema.org) auf Produkt- und Unterrichtsseite.
+- [x] Gemeinden und Schulen: auffindbar in Suchmaschinen – `sitemap.xml`, `robots.txt` und strukturierte Daten (schema.org) auf Produkt- und Unterrichtsseite. – `robots.txt` wirkt erst mit eigener Domain (sie muss im Hauptverzeichnis liegen); bis dahin die Sitemap in der Google Search Console einreichen.
+- [ ] (Manuel) Sitemap `https://manudbtri-arch.github.io/winterthur-zeitreise/sitemap.xml` in der Google Search Console (und Bing Webmaster Tools) einreichen; nach dem Umzug auf eine eigene Domain Adressen in `sitemap.xml`, `robots.txt` und `canonical` anpassen.
 - [ ] Handy und Museen: 2D-Karte und Zeitraffer – Knopf «Vollbild» wie im 3D-Flug (wo der Browser es kann).

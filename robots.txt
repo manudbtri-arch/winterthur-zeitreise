@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://manudbtri-arch.github.io/winterthur-zeitreise/sitemap.xml
