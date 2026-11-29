@@ -470,4 +470,5 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Barrierefreiheit: 3D-Flug – kurze Meldungen («Link kopiert», «RIS-Datei gespeichert», Fluggeschwindigkeit) über einen dauerhaft vorhandenen Statusbereich, damit Bildschirmleser sie zuverlässig ansagen.
 
 ## 80. Videos zum Teilen
+- [x] Gemeinden, Museen und Schulen: Rundblick 360° – Kamera kreist einmal ganz um den Ort, die Jahre laufen von 1880 bis heute und die Häuser erscheinen nach Baujahr; live im Reiter «Zeit» und als Video (ersetzt den Rundflug mit fünf Kartenständen).
 - [x] Gemeinden, Museen und Schulen: 3D-Flug – Video «Rundflug durch die Jahre» im Reiter «Export»: Kamera kreist um den Ort in der Bildmitte, Kartenstände 1880–1940 und heute, mit Jahr, Ort und Quelle im Bild; Hochformat 9:16 (soziale Medien) oder Querformat 16:9; auf dem Handy direkt teilen.
