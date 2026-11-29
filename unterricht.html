@@ -79,6 +79,8 @@ main:focus{outline:none}
   body.ws .task.nows{display:none}
   body.ws .wsfoot{display:block;margin:18px 0 0;font-size:9pt;color:#444;overflow-wrap:anywhere}
 }
+/* Touch-Geräte: Links in Navigation, Inhaltsverzeichnis und Fusszeile mindestens 44 px hoch (Fingerbreite) */
+@media screen and (pointer:coarse){nav a,footer a,.toc a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
 </head>
 <body>

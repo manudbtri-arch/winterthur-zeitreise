@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Produktseite, Methodik und Unterrichtsseite (Handy): Links in Navigation, Inhaltsverzeichnis und Fusszeile sind auf Touch-Geräten mindestens 44 px hoch.
 - Unterrichtsseite: Das gedruckte Arbeitsblatt nennt am Ende Datenquellen, Druckdatum und den Link zur gewählten Auswahl der Aufträge.
 - Unterrichtsseite: Knöpfe «Alle» und «Keine» für die Auswahl der Aufträge.
 - Story-Werkstatt (Handy): Knöpfe in der Liste der Geschichten, Links oben und Suchtreffer sind auf Touch-Geräten mindestens 44 px hoch.

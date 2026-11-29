@@ -117,6 +117,8 @@ main:focus{outline:none}
   .printurl{display:block!important;font-size:10pt;margin:0 0 10pt}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play{transition:none}}
+/* Touch-Geräte: Links in Navigation, Inhaltsverzeichnis und Fusszeile mindestens 44 px hoch (Fingerbreite) */
+@media screen and (pointer:coarse){nav .links a,footer a,footer .printbtn{display:inline-flex;align-items:center;min-height:44px}}
 </style>
 </head>
 <body>
