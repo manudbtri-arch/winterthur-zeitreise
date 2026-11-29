@@ -385,6 +385,6 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Handy: Story-Werkstatt – kleine Tasten und Links auf Touch-Geräten mindestens 44 px hoch.
 
 ## 63. Arbeitsblatt fertig, Fingerbreite auf den Textseiten
-- [ ] Schulen: Auswahl der Aufträge mit Knöpfen «Alle» und «Keine».
+- [x] Schulen: Auswahl der Aufträge mit Knöpfen «Alle» und «Keine».
 - [ ] Schulen: Gedrucktes Arbeitsblatt nennt am Ende Datenquellen und den Link zur Auswahl, damit Kopien nachvollziehbar bleiben.
 - [ ] Handy: Produktseite, Methodik und Unterrichtsseite – Links in Navigation und Fusszeile auf Touch-Geräten mindestens 44 px hoch.
