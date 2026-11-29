@@ -377,4 +377,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 61. Arbeitsblatt teilen, Zeitraffer fingerfreundlich
 - [x] Schulen: Auswahl der Aufträge im Link merken (`unterricht.html?auftraege=1,3,5`) und Knopf «Link zu dieser Auswahl kopieren», damit Lehrpersonen ihr Arbeitsblatt im Kollegium teilen.
 - [x] Handy: Zeitraffer von oben – kleine Tasten und Links auf Touch-Geräten mindestens 44 px hoch, wie in der 2D-Karte.
-- [ ] README und Unterrichtsseite nachführen: Auswahl der Aufträge beim Drucken, Sprunglink der 2D-Karte.
+- [x] README und Unterrichtsseite nachführen: Auswahl der Aufträge beim Drucken, Sprunglink der 2D-Karte.
