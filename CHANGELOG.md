@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 2D-Karte: `year=` im Link (z. B. vom Feld «Ihr Ort») zeigt die Siegfriedkarte in diesem Jahr, wenn keine Quelle und kein Jahr (`t`, `y`) angegeben sind; Methodik nachgeführt.
 - Unterrichtsseite: Mit «Ort der Klasse» trägt das gedruckte Arbeitsblatt oben einen QR-Code zum 3D-Flug an diesem Ort, mit dem Link als Text.
 - Produktseite: Feld «Ihr Ort» mit Jahr öffnet 3D-Flug, 2D-Karte oder Zeitraffer direkt an der eigenen Gemeinde oder Adresse.
 - 3D-Flug, 2D-Karte und Zeitraffer: Hinweis, wenn das Gerät keine Internetverbindung hat (Geladenes bleibt sichtbar), und Meldung, sobald sie zurück ist.

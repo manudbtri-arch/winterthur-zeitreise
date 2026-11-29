@@ -974,6 +974,8 @@ const Q = new URLSearchParams(location.search), qn = k => (Q.get(k) !== null && 
   }
   if (tKeys.includes(Q.get('t'))) { $('tSrc').value = Q.get('t'); setRange($('tYear'), Q.get('t'), qn('y')); }
   else if (Number.isFinite(qn('y'))) setRange($('tYear'), $('tSrc').value, qn('y'));
+  /* year= wie im 3D-Flug (z. B. vom Feld «Ihr Ort» der Produktseite): Siegfriedkarte in diesem Jahr */
+  else if (qn('year') >= 1870 && qn('year') <= 1949) { $('tSrc').value = 'sieg'; setRange($('tYear'), 'sieg', Math.round(qn('year'))); }
   if (qn('op') >= 0 && qn('op') <= 100) { $('tOp').value = Math.round(qn('op')); $('opV').textContent = $('tOp').value + ' %'; }
   for (const sd of ['l', 'r']) {
     if (cKeys.includes(Q.get(sd))) $(sd + 'Src').value = Q.get(sd);
