@@ -433,3 +433,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Gemeinden und Museen: Zeitraffer einbettbar – Knopf «Einbetten (Code für Website)» kopiert einen iframe-Code mit `?embed=1`; eingebettet nur Bühne, Abspielen, Darstellung und Epochen-Streifen, mit Link «In voller Grösse öffnen».
 - [x] Produktseite, README und Methodik: Einbetten des Zeitraffers beschreiben.
 - [x] Schulen: Unterrichtsseite – kurzer Hinweis, wie 2D-Karte und Zeitraffer mit dem iframe-Code in eine Lernplattform eingebunden werden.
+
+## 73. Ausstellung ohne Unterbruch, Kiosk-Link zum Mitnehmen
+- [ ] Museen: Kiosk-Modus von 3D-Flug, 2D-Karte und Zeitraffer hält den Bildschirm wach (Screen Wake Lock, wo der Browser es unterstützt), damit ein Tablet in der Ausstellung nicht dunkel wird.
+- [ ] Museen und Gemeinden: Einbetten-Fenster des 3D-Flugs zeigt zusätzlich den Kiosk-Link für den gezeigten Ort (`?kiosk=1&lon=…&lat=…`) mit Knopf «Kiosk-Link kopieren».
+- [ ] Produktseite, README und Methodik: wach gehaltenen Bildschirm im Kiosk und Kiosk-Link aus dem Einbetten-Fenster beschreiben.
