@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Zeitraffer von oben (Handy): Sprungziele, Knöpfe, Reiter, Auswahlfelder, Häkchen, Zoomknöpfe und Links sind auf Touch-Geräten mindestens 44 px hoch.
 - Unterrichtsseite: «Link zu dieser Auswahl kopieren» gibt einen Link mit den angekreuzten Aufträgen (`?auftraege=1,6,8`), der die Seite mit derselben Auswahl öffnet.
 - 2D-Karte (Handy): Sprungziele, Häkchen, Links in Geschichten, «Orte mit Geschichten» und Suchtreffer sind auf Touch-Geräten mindestens 44 px hoch.
 - 2D-Karte: Sprunglink «Zur Steuerung» als erstes Tab-Ziel und benannter Kartenbereich (Pfeiltasten verschieben, + und − zoomen) für Tastatur und Bildschirmleser.

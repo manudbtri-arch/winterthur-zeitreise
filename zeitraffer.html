@@ -147,6 +147,10 @@ main:focus{outline:none}
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 [hidden]{display:none!important}
 @media(max-width:600px){nav .wrap{gap:0 18px;padding-right:0;padding-top:6px}nav .links{flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:0 16px 8px 0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}nav .links::-webkit-scrollbar{display:none}nav .links a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:20px;background:var(--card);white-space:nowrap}.stage-card{padding:10px}.ztools{top:56px;right:8px}.ztools button{width:32px;height:32px;font-size:16px}}
+/* Touch-Geräte: Tasten, Auswahl und Links mindestens 44 px hoch (Fingerbreite), wie in der 2D-Karte */
+@media(pointer:coarse){.spot,.btn,.seg button,.tabs button,select,.chk,nav .links a{min-height:44px}
+  .towns a,.rail .src a{display:inline-flex;align-items:center;min-height:44px;padding:0}
+  .ztools button{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
