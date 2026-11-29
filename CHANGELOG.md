@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 3D-Flug, 2D-Karte und Zeitraffer im Kiosk-Modus halten den Bildschirm wach (Screen Wake Lock, wo der Browser es unterstützt), damit ein Ausstellungs-Tablet nicht dunkel wird.
 - Unterrichtsseite: Hinweis «Lernplattform» – 2D-Karte und Zeitraffer mit dem iframe-Code einbinden.
 - Produktseite, README und Methodik: Einbetten des Zeitraffers beschrieben.
 - Zeitraffer von oben: Knopf «Einbetten (Code für Website)» kopiert einen iframe-Code; eingebettet (`?embed=1`) erscheinen nur Bühne, Abspielen, Darstellung und Epochen-Streifen, dazu «In voller Grösse öffnen».

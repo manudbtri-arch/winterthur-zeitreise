@@ -216,6 +216,12 @@ if (KIOSK) {
   const idle = () => { clearTimeout(idleT); idleT = setTimeout(() => location.replace(location.href), 120000); };
   ['pointerdown', 'keydown', 'wheel'].forEach(ev => addEventListener(ev, idle, {passive: true}));
   addEventListener('contextmenu', e => e.preventDefault());
+  /* Bildschirm wach halten (Screen Wake Lock), wo der Browser es kann; nach Rückkehr ins Fenster neu anfordern */
+  if ('wakeLock' in navigator) {
+    let wl = null;
+    const awake = () => { if (document.visibilityState !== 'visible' || (wl && !wl.released)) return; navigator.wakeLock.request('screen').then(s => { wl = s; }).catch(() => {}); };
+    awake(); document.addEventListener('visibilitychange', awake); addEventListener('pointerdown', awake, {passive: true});
+  }
 }
 
 const map = L.map('map',{zoomControl:true,minZoom:12,maxZoom:19}).setView(PLACES[0][1],15);
