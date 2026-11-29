@@ -437,4 +437,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 73. Ausstellung ohne Unterbruch, Kiosk-Link zum Mitnehmen
 - [x] Museen: Kiosk-Modus von 3D-Flug, 2D-Karte und Zeitraffer hält den Bildschirm wach (Screen Wake Lock, wo der Browser es unterstützt), damit ein Tablet in der Ausstellung nicht dunkel wird.
 - [x] Museen und Gemeinden: Einbetten-Fenster des 3D-Flugs zeigt zusätzlich den Kiosk-Link für den gezeigten Ort (`?kiosk=1&lon=…&lat=…`) mit Knopf «Kiosk-Link kopieren».
-- [ ] Produktseite, README und Methodik: wach gehaltenen Bildschirm im Kiosk und Kiosk-Link aus dem Einbetten-Fenster beschreiben.
+- [x] Produktseite, README und Methodik: wach gehaltenen Bildschirm im Kiosk und Kiosk-Link aus dem Einbetten-Fenster beschreiben.
