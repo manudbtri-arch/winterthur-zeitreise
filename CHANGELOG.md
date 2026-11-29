@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 2D-Karte: Knopf «Einbetten (Code für Website)» kopiert einen iframe-Code mit der gezeigten Ansicht; eingebettet (`?embed=1`) ist die Steuerung eingeklappt, ohne Navigation, mit Link «In voller Grösse öffnen», und das Mausrad zoomt erst nach einem Klick in die Karte.
 - Produktseite, README und Methodik: Kiosk-Modus der 2D-Karte beschrieben; die Produktseite verlinkt ihn bei den Museen.
 - 2D-Karte (Handy im Querformat): Steuerung schmaler und kompakter, mit «Karte ganz zeigen» einklappbar; beim Messen klappt sie wie im Hochformat ein.
 - 2D-Karte: Kiosk-Modus für Ausstellungen (`karte-2d.html?kiosk=1`) ohne Navigation, Export und Links nach aussen, mit grösseren Knöpfen; nach zwei Minuten ohne Berührung beginnt die Seite wieder im Ausgangszustand.

@@ -90,6 +90,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .kiosk .btn,.kiosk .tabs button,.kiosk select,.kiosk .chk{min-height:52px;font-size:16px}
 .kiosk .places .btn{min-height:52px;font-size:15px}
 .kiosk body{user-select:none;-webkit-user-select:none}
+/* Einbettung (?embed=1) auf einer fremden Website: ohne Navigation, Steuerung zu Beginn eingeklappt, Link «In voller Grösse öffnen» */
+.embed #navLinks,.embed #storyTowns,.embed #geoMe,.embed #embedBtn,.kiosk #embedBtn,.kiosk #fullLink{display:none!important}
+.embed .ptog{display:block;width:100%;margin:0 0 10px}
+.embed .panel.min{padding:8px}.embed .panel.min > :not(.ptog){display:none!important}.embed .panel.min .ptog{margin:0}
+@media(min-width:601px){.embed .panel.min{bottom:auto}}
+.full{position:absolute;z-index:1000;top:12px;right:12px;background:var(--panel);color:var(--blue);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 /* Druck (Ctrl+P): nur die Karte, unten Kartenwerk, Jahr, Ort, Mitte LV95, Link, Druckdatum und Quelle */
 .printcap{display:none}
 @media print{
@@ -106,6 +112,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 <div id="divider" hidden><span>⇔</span></div>
 <div id="tagL" class="tag" hidden></div><div id="tagR" class="tag" hidden></div>
 <p id="printCap" class="printcap"></p>
+<a class="full" id="fullLink" href="karte-2d.html" target="_blank" rel="noopener" hidden>In voller Grösse öffnen ↗</a>
 
 <aside class="panel" id="panel" aria-label="Steuerung" tabindex="-1">
   <button class="btn ptog" id="pTog" type="button" aria-expanded="true" aria-controls="panel">Karte ganz zeigen ▾</button>
@@ -163,6 +170,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   <button class="btn" id="qrBtn" style="width:100%;margin-top:8px" title="Link als QR-Code zum Aushängen oder Ausdrucken">QR-Code zu dieser Ansicht</button>
   <button class="btn" id="pngBtn" type="button" style="width:100%;margin-top:8px" title="Kartenausschnitt als Bild mit Karte, Jahr, Lage, Quelle und Abrufdatum – fürs Arbeitsblatt oder den Bericht">Bild speichern (PNG)</button>
   <button class="btn" id="citeBtn" type="button" style="width:100%;margin-top:8px" title="Zitiervorschlag mit Karte, Jahr bzw. Blatt, Ort, Link und Abrufdatum für Bericht oder Arbeit">Zitiervorschlag kopieren</button>
+  <button class="btn" id="embedBtn" type="button" style="width:100%;margin-top:8px" title="iframe-Code für die Website der Gemeinde, des Museums oder der Schule – zeigt genau diese Ansicht">Einbetten (Code für Website)</button>
   <p class="sub" id="linkMsg" aria-live="polite" style="margin:6px 0 0"></p>
 
   <p class="note">Luftbilder gibt es nicht für jedes Jahr: Ist die Karte leer, wurde der Ort in diesem Jahr nicht beflogen. Die Zeitreihe zeigt jeweils den Kartenstand am 31. Dezember. Bei der Siegfriedkarte steht das Blatt am Kartenmittelpunkt mit seinem tatsächlichen Kartenstand dabei. Rechtsklick, Alt-Klick oder langes Drücken in die Karte (oder «Lage der Kartenmitte») zeigt die Lage in Landeskoordinaten (LV95); «Messen» gibt die waagrechte Distanz zwischen zwei Punkten.<br>Daten: © <a href="https://www.swisstopo.admin.ch">swisstopo</a></p>
@@ -199,6 +207,8 @@ const $ = id => document.getElementById(id);
    nach zwei Minuten ohne Berührung beginnt die Seite wieder im Ausgangszustand, wie der Zeitraffer */
 /* kleine Bildschirme: Handy hoch oder quer – dort klappt die Steuerung zum Messen ein */
 const SMALL = '(max-width:600px), (orientation:landscape) and (max-height:500px)';
+const EMBED = new URLSearchParams(location.search).get('embed') === '1';
+if (EMBED) document.documentElement.classList.add('embed');
 const KIOSK = new URLSearchParams(location.search).get('kiosk') === '1';
 if (KIOSK) {
   document.documentElement.classList.add('kiosk');
@@ -920,6 +930,25 @@ const Q = new URLSearchParams(location.search), qn = k => (Q.get(k) !== null && 
 }
 if (Q.get('mode') === 'cmp') mode(true); else showTime();
 if (measPending) { setMeasure(true); measureAt(measPending[0]); measureAt(measPending[1]); }
+/* Einbetten: iframe-Code mit genau dieser Ansicht (Werte aus permalink(), als Attribut maskiert) */
+$('embedBtn').addEventListener('click', async () => {
+  const esc = t => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const src = permalink().replace('?', '?embed=1&');
+  const title = 'Zeitreise Schweiz – 2D-Karte' + ($('pCmp').hidden ? ' ' + $('yBig').textContent : '');
+  const code = `<iframe src="${esc(src)}" title="${esc(title)}" width="100%" height="520" style="border:0;max-width:100%" loading="lazy" allow="fullscreen"></iframe>`;
+  try { await navigator.clipboard.writeText(code); $('linkMsg').textContent = 'Code kopiert – auf der Website als HTML einfügen. Karten © swisstopo bleiben sichtbar.'; }
+  catch (e) { window.prompt('Code für die Website:', code); }
+});
+/* eingebettet: Steuerung eingeklappt, Mausrad erst nach Klick in die Karte (die fremde Seite soll scrollen), Link zur vollen Ansicht */
+if (EMBED && !KIOSK) {
+  $('pTog').click();
+  map.scrollWheelZoom.disable();
+  map.on('click focus', () => map.scrollWheelZoom.enable());
+  map.on('mouseout', () => map.scrollWheelZoom.disable());
+  const fl = $('fullLink'); fl.hidden = false;
+  const upd = () => { fl.href = permalink(); };
+  map.on('moveend', upd); fl.addEventListener('pointerdown', upd); fl.addEventListener('focus', upd); upd();
+}
 }
 </script>
 </body>
