@@ -56,9 +56,14 @@ main:focus{outline:none}
 .ans,.sheethead{display:none}
 .printbtn{font:600 16px Archivo,sans-serif;border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:8px;padding:10px 18px;min-height:44px;cursor:pointer;margin:16px 0 0}
 .printbtn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.pick{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 18px 12px;margin:14px 0 0}
+.pick legend{font-weight:600;font-size:15px;padding:0 6px}
+.pick label{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px;cursor:pointer}
+.pick input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.pick p{font-size:14px;color:var(--mute);margin:4px 0 0}
 @media print{
   :root{color-scheme:light}
-  nav,footer,.printbtn,.toc{display:none}
+  nav,footer,.printbtn,.toc,.pick{display:none}
   body{background:#fff;color:#000;font-size:12pt}
   a{color:#000;text-decoration:none}
   .task{break-inside:avoid;border:1px solid #999;background:#fff}
@@ -68,6 +73,7 @@ main:focus{outline:none}
   .sheethead{display:flex;gap:24px;margin:0 0 12px;font-size:11pt}
   .sheethead span{flex:1;border-bottom:1px solid #888;padding-bottom:18px}
   body.ws .lponly{display:none}
+  body.ws .task.nows{display:none}
 }
 </style>
 </head>
@@ -100,6 +106,11 @@ main:focus{outline:none}
       <li><a href="#lp">Hinweise für Lehrpersonen</a></li>
     </ol>
   </div>
+  <fieldset class="pick" id="wsPick">
+    <legend>Aufträge fürs Arbeitsblatt</legend>
+    <div id="wsList"></div>
+    <p id="wsMsg" aria-live="polite"></p>
+  </fieldset>
   <button class="printbtn" id="printWs" type="button">Arbeitsblatt drucken</button>
 </header>
 
@@ -245,7 +256,7 @@ main:focus{outline:none}
   <li><b>Anmeldung:</b> Keine nötig.</li>
   <li><b>Quellen angeben:</b> Gespeicherte Bilder tragen die Quellenangabe bereits. Ein Zitiervorschlag steht auf der <a href="methodik.html#zitieren">Methodik-Seite</a>; ausgefüllt mit Ort, Jahr, Link und Abrufdatum liefert ihn der Knopf «Zitiervorschlag kopieren» (3D-Flug: Reiter «Export»; 2D-Karte: unter den Links; auf Tablet und Handy «teilen»).</li>
 </ul>
-<p>Diese Seite lässt sich ausdrucken; Navigation und Fusszeile werden dabei weggelassen, unter jedem Auftrag stehen Linien für die Antworten. Der Knopf «Arbeitsblatt drucken» lässt zusätzlich Lernziele und diese Hinweise weg und ergänzt Felder für Name, Klasse und Datum.</p>
+<p>Diese Seite lässt sich ausdrucken; Navigation und Fusszeile werden dabei weggelassen, unter jedem Auftrag stehen Linien für die Antworten. Der Knopf «Arbeitsblatt drucken» lässt zusätzlich Lernziele und diese Hinweise weg, druckt nur die oben unter «Aufträge fürs Arbeitsblatt» angekreuzten Aufträge und ergänzt Felder für Name, Klasse und Datum.</p>
 </div>
 </main>
 
@@ -253,7 +264,23 @@ main:focus{outline:none}
   <div class="wrap">Zeitreise Schweiz · Daten © swisstopo, BFS Gebäuderegister · <a href="./">Übersicht</a> · <a href="methodik.html">Methodik</a></div>
 </footer>
 <script>
+/* Auswahl der Aufträge fürs Arbeitsblatt: ein Häkchen pro Auftrag, nicht angekreuzte werden beim Drucken weggelassen */
+const tasks = [...document.querySelectorAll('.task')], wsList = document.getElementById('wsList'), wsMsg = document.getElementById('wsMsg');
+for (const t of tasks) {
+  const l = document.createElement('label'), c = document.createElement('input');
+  c.type = 'checkbox'; c.checked = true; c.dataset.task = t.id;
+  l.append(c, document.createTextNode(t.querySelector('h3').textContent));
+  wsList.append(l);
+}
+const picked = () => [...wsList.querySelectorAll('input')].filter(c => c.checked).map(c => c.dataset.task);
+wsList.addEventListener('change', () => {
+  const n = picked().length;
+  wsMsg.textContent = n === tasks.length ? '' : n ? `${n} von ${tasks.length} Aufträgen werden gedruckt.` : 'Kein Auftrag angekreuzt.';
+});
 document.getElementById('printWs').addEventListener('click', () => {
+  const sel = picked();
+  if (!sel.length) { wsMsg.textContent = 'Bitte mindestens einen Auftrag ankreuzen.'; return; }
+  for (const t of tasks) t.classList.toggle('nows', !sel.includes(t.id));
   document.body.classList.add('ws');
   window.print();
 });
