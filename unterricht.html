@@ -100,6 +100,8 @@ main:focus{outline:none}
 .linkbtn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .picktools{display:flex;gap:8px;margin:0 0 4px}.picktools .linkbtn{margin:4px 0 0;padding:6px 14px}
 .pick p{font-size:14px;color:var(--mute);margin:4px 0 0}
+.pick .ortlbl{display:block;min-height:0;font-weight:600;margin:12px 0 4px}
+.pick .ortin{width:100%;height:auto;min-height:44px;font:16px Archivo,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 @media print{
   :root{color-scheme:light}
   nav,footer,.printbtn,.toc,.pick{display:none}
@@ -152,6 +154,9 @@ main:focus{outline:none}
     <legend>Aufträge fürs Arbeitsblatt</legend>
     <div class="picktools"><button class="linkbtn" id="wsAll" type="button">Alle</button> <button class="linkbtn" id="wsNone" type="button">Keine</button></div>
     <div id="wsList"></div>
+    <label class="ortlbl" for="wsOrt">Ort der Klasse (freiwillig)</label>
+    <input class="ortin" id="wsOrt" type="text" maxlength="80" autocomplete="off" placeholder="z. B. Uster" aria-describedby="wsOrtHint">
+    <p id="wsOrtHint">Mit einem Ort öffnen alle Links der Aufträge (3D-Flug, 2D-Karte, Zeitraffer) direkt dort; der Ort steht auch im Link zur Auswahl.</p>
     <button class="linkbtn" id="wsLink" type="button">Link zu dieser Auswahl kopieren</button>
     <p id="wsMsg" aria-live="polite"></p>
   </fieldset>
@@ -302,7 +307,7 @@ main:focus{outline:none}
   <li><b>Anmeldung:</b> Keine nötig.</li>
   <li><b>Quellen angeben:</b> Gespeicherte Bilder tragen die Quellenangabe bereits. Ein Zitiervorschlag steht auf der <a href="methodik.html#zitieren">Methodik-Seite</a>; ausgefüllt mit Ort, Jahr, Link und Abrufdatum liefert ihn der Knopf «Zitiervorschlag kopieren» (3D-Flug: Reiter «Export»; 2D-Karte: unter den Links; auf Tablet und Handy «teilen»). Für Maturaarbeiten mit Literaturverwaltung (Zotero, Citavi) gibt es auf der Methodik-Seite und in allen drei Ansichten (3D-Flug, 2D-Karte, Zeitraffer) auch «BibTeX kopieren» und «RIS herunterladen».</li>
 </ul>
-<p>Diese Seite lässt sich ausdrucken; Navigation und Fusszeile werden dabei weggelassen, unter jedem Auftrag stehen Linien für die Antworten. Der Knopf «Arbeitsblatt drucken» lässt zusätzlich Lernziele und diese Hinweise weg, druckt nur die oben unter «Aufträge fürs Arbeitsblatt» angekreuzten Aufträge und ergänzt Felder für Name, Klasse und Datum; am Ende stehen Datenquellen, Druckdatum und der Link zur Auswahl (beim gewöhnlichen Druck die Adresse der Seite). «Link zu dieser Auswahl kopieren» gibt einen Link, der die Seite mit denselben Häkchen öffnet (z. B. <code>unterricht.html?auftraege=1,6,8</code>) – zum Teilen im Kollegium.</p>
+<p>Diese Seite lässt sich ausdrucken; Navigation und Fusszeile werden dabei weggelassen, unter jedem Auftrag stehen Linien für die Antworten. Der Knopf «Arbeitsblatt drucken» lässt zusätzlich Lernziele und diese Hinweise weg, druckt nur die oben unter «Aufträge fürs Arbeitsblatt» angekreuzten Aufträge und ergänzt Felder für Name, Klasse und Datum; am Ende stehen Datenquellen, Druckdatum und der Link zur Auswahl (beim gewöhnlichen Druck die Adresse der Seite). «Link zu dieser Auswahl kopieren» gibt einen Link, der die Seite mit denselben Häkchen öffnet (z. B. <code>unterricht.html?auftraege=1,6,8</code>) – zum Teilen im Kollegium. Steht unter «Ort der Klasse» ein Ort, öffnen die Links der Aufträge 3D-Flug, 2D-Karte und Zeitraffer direkt dort, der Link zur Auswahl enthält den Ort (<code>&amp;ort=Uster</code>) und das gedruckte Arbeitsblatt nennt am Ende den Startlink zum Ort.</p>
 </div>
 <p class="wsfoot" id="wsFoot"></p>
 </main>
@@ -331,9 +336,20 @@ document.getElementById('wsNone').addEventListener('click', () => setAll(false))
 /* Auswahl aus dem Link übernehmen: ?auftraege=1,3,5 (Nummern der Aufträge) */
 const want = (new URLSearchParams(location.search).get('auftraege') || '').split(',').map(x => 'a' + x.trim()).filter(id => tasks.some(t => t.id === id));
 if (want.length) { for (const c of wsList.querySelectorAll('input')) c.checked = want.includes(c.dataset.task); showCount(); }
+/* Ort der Klasse (?ort=Uster): Links der Aufträge auf 3D-Flug, 2D-Karte und Zeitraffer öffnen mit ?suche= direkt dort */
+const ortIn = document.getElementById('wsOrt'), ort = () => ortIn.value.trim().slice(0, 80);
+const appLinks = [...document.querySelectorAll('.task a[href], .lponly a[href]')].filter(a => /^(flug-3d|karte-2d|zeitraffer)\.html$/.test(a.getAttribute('href')));
+const setOrtLinks = () => {
+  const o = ort();
+  for (const a of appLinks) { a.dataset.base = a.dataset.base || a.getAttribute('href'); a.href = o ? a.dataset.base + '?suche=' + encodeURIComponent(o) : a.dataset.base; }
+};
+ortIn.value = (new URLSearchParams(location.search).get('ort') || '').trim().slice(0, 80);
+setOrtLinks();
+ortIn.addEventListener('input', setOrtLinks);
 const selUrl = sel => {
   const u = new URL(location.href); u.hash = '';
   if (sel.length === tasks.length) u.searchParams.delete('auftraege'); else u.searchParams.set('auftraege', sel.map(id => id.slice(1)).join(','));
+  if (ort()) u.searchParams.set('ort', ort()); else u.searchParams.delete('ort');
   return u.toString().replace(/%2C/g, ',');
 };
 document.getElementById('wsLink').addEventListener('click', async () => {
@@ -348,7 +364,9 @@ document.getElementById('printWs').addEventListener('click', () => {
   if (!sel.length) { wsMsg.textContent = 'Bitte mindestens einen Auftrag ankreuzen.'; return; }
   for (const t of tasks) t.classList.toggle('nows', !sel.includes(t.id));
   /* Fusszeile des Arbeitsblatts: Quelle, Link zu dieser Auswahl, Datenquellen, Druckdatum */
-  document.getElementById('wsFoot').textContent = `Aus: Zeitreise Schweiz – Unterrichtsvorschlag, ${selUrl(sel)} (gedruckt am ${new Date().toLocaleDateString('de-CH')}). Daten: © swisstopo, BFS Gebäuderegister (GWR).`;
+  const base = location.href.split(/[?#]/)[0].replace(/[^/]*$/, '');
+  const start = ort() ? `Ort: ${ort()} – 3D-Flug: ${base}flug-3d.html?suche=${encodeURIComponent(ort())}. ` : '';
+  document.getElementById('wsFoot').textContent = `${start}Aus: Zeitreise Schweiz – Unterrichtsvorschlag, ${selUrl(sel)} (gedruckt am ${new Date().toLocaleDateString('de-CH')}). Daten: © swisstopo, BFS Gebäuderegister (GWR).`;
   document.body.classList.add('ws');
   window.print();
 });
