@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 3D-Flug: Das Einbetten-Fenster zeigt zusätzlich den Kiosk-Link für den Ort in der Bildmitte (mit Ort und Geschichten) und den Knopf «Kiosk-Link kopieren» (auf dem Handy «teilen»).
 - 3D-Flug, 2D-Karte und Zeitraffer im Kiosk-Modus halten den Bildschirm wach (Screen Wake Lock, wo der Browser es unterstützt), damit ein Ausstellungs-Tablet nicht dunkel wird.
 - Unterrichtsseite: Hinweis «Lernplattform» – 2D-Karte und Zeitraffer mit dem iframe-Code einbinden.
 - Produktseite, README und Methodik: Einbetten des Zeitraffers beschrieben.
