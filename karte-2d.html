@@ -825,6 +825,13 @@ $('qrSave').addEventListener('click', () => {
 $('qrClose').addEventListener('click', () => { $('qrDlg').hidden = true; $('qrBtn').focus(); });
 $('qrDlg').addEventListener('click', e => { if (e.target === $('qrDlg')) $('qrDlg').hidden = true; });
 $('qrDlg').addEventListener('keydown', e => { if (e.key === 'Escape') $('qrDlg').hidden = true; });
+/* Zurück-Taste (Handy, Browser): schliesst zuerst das offene QR-Fenster, statt die Seite zu verlassen */
+new MutationObserver(() => {
+  const mine = history.state && history.state.zrDlg === 'qrDlg';
+  if (!$('qrDlg').hidden && !mine) { try { history.pushState({zrDlg: 'qrDlg'}, ''); } catch (e) {} }
+  else if ($('qrDlg').hidden && mine) history.back();
+}).observe($('qrDlg'), {attributes: true, attributeFilter: ['hidden']});
+addEventListener('popstate', () => { if (!$('qrDlg').hidden) $('qrDlg').hidden = true; });
 /* ---------- Bild speichern: sichtbare Kacheln auf ein Canvas, darunter Karte, Jahr, Lage (LV95), Quelle und Abrufdatum ---------- */
 function mapPng(){
   const box = map.getContainer().getBoundingClientRect(), w = Math.round(box.width), h = Math.round(box.height);

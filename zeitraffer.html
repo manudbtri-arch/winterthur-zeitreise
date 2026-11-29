@@ -1824,6 +1824,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && (i === f.length - 1 || i < 0)) { e.preventDefault(); f[0].focus(); }
   });
+  /* Zurück-Taste (Handy, Browser): schliesst zuerst das offene QR-Fenster, statt die Seite zu verlassen */
+  new MutationObserver(() => {
+    const mine = history.state && history.state.zrDlg === 'qrDlg';
+    if (!$('qrDlg').hidden && !mine) { try { history.pushState({zrDlg: 'qrDlg'}, ''); } catch (e) {} }
+    else if ($('qrDlg').hidden && mine) history.back();
+  }).observe($('qrDlg'), {attributes: true, attributeFilter: ['hidden']});
+  addEventListener('popstate', () => { if (!$('qrDlg').hidden) $('qrDlg').hidden = true; });
 
   /* URL-Parameter auslesen & initial starten */
   const Q = new URLSearchParams(location.search);
