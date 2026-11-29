@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 2D-Karte: Kiosk-Modus für Ausstellungen (`karte-2d.html?kiosk=1`) ohne Navigation, Export und Links nach aussen, mit grösseren Knöpfen; nach zwei Minuten ohne Berührung beginnt die Seite wieder im Ausgangszustand.
 - Zeitraffer von oben (Handy im Querformat): Kopfzeile und Ortsleiste schmaler, die Bühne passt ganz in die Bildschirmhöhe.
 - Produktseite, README und Methodik: Kiosk-Modus des Zeitraffers beschrieben; die Produktseite verweist bei der Schule auf den Abschnitt «Barrierefreiheit».
 - Zeitraffer von oben: Kiosk-Modus für Ausstellungen (`?kiosk=1`) ohne Navigation, Export und Links nach aussen; der Zeitraffer läuft in Schleife, nach zwei Minuten ohne Berührung beginnt die Seite wieder im Ausgangszustand.
