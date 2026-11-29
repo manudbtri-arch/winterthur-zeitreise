@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 2D-Karte: Beim Drucken (Ctrl+P) erscheint nur die Karte im Querformat, unten mit Kartenwerk, Jahr bzw. Vergleich, Ort, Mitte LV95, Link, Druckdatum und Quelle swisstopo.
 - Story-Werkstatt: Das QR-Blatt für Tafeln nennt neben den Datenquellen auch das Druckdatum.
 - Unterrichtsseite: Auch der gewöhnliche Druck (ohne «Arbeitsblatt drucken») nennt am Ende Adresse, Druckdatum und Datenquellen.
 - Produktseite: Das gedruckte Infoblatt nennt neben der Adresse auch das Druckdatum.

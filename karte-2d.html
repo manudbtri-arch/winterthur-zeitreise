@@ -77,6 +77,14 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   .story a,#storyTowns a,.panel .sub a{display:inline-flex;align-items:center;min-height:44px}
   .search li{padding:12px 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Druck (Ctrl+P): nur die Karte, unten Kartenwerk, Jahr, Ort, Mitte LV95, Link, Druckdatum und Quelle */
+.printcap{display:none}
+@media print{
+  @page{size:landscape;margin:1cm}
+  body{background:#fff}
+  .panel,.skip,.leaflet-control-container,#divider span{display:none!important}
+  .printcap{display:block;position:absolute;z-index:2000;left:0;right:0;bottom:0;margin:0;padding:6pt 8pt;background:#fff;color:#000;font:9pt/1.4 Archivo,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid #999}
+}
 </style>
 </head>
 <body>
@@ -84,6 +92,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 <div id="map" role="region" aria-label="Karte (Pfeiltasten verschieben, + und − zoomen)"></div>
 <div id="divider" hidden><span>⇔</span></div>
 <div id="tagL" class="tag" hidden></div><div id="tagR" class="tag" hidden></div>
+<p id="printCap" class="printcap"></p>
 
 <aside class="panel" id="panel" aria-label="Steuerung" tabindex="-1">
   <button class="btn ptog" id="pTog" type="button" aria-expanded="true" aria-controls="panel">Karte ganz zeigen ▾</button>
@@ -673,6 +682,7 @@ function citeText(){
     'Karten und Luftbilder: © swisstopo (Bundesamt für Landestopografie), über wmts.geo.admin.ch.';
 }
 if (SHARE) $('citeBtn').textContent = 'Zitiervorschlag teilen';
+window.addEventListener('beforeprint', () => { $('printCap').textContent = citeText() + '\nGedruckt am ' + new Date().toLocaleDateString('de-CH') + '.'; });
 $('citeBtn').addEventListener('click', async () => {
   const t = citeText();
   if (SHARE) {
