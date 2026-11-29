@@ -132,6 +132,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   <button class="btn" id="linkBtn" style="width:100%;margin-top:8px">Link zu dieser Ansicht kopieren</button>
   <button class="btn" id="qrBtn" style="width:100%;margin-top:8px" title="Link als QR-Code zum Aushängen oder Ausdrucken">QR-Code zu dieser Ansicht</button>
   <button class="btn" id="pngBtn" type="button" style="width:100%;margin-top:8px" title="Kartenausschnitt als Bild mit Karte, Jahr, Lage, Quelle und Abrufdatum – fürs Arbeitsblatt oder den Bericht">Bild speichern (PNG)</button>
+  <button class="btn" id="citeBtn" type="button" style="width:100%;margin-top:8px" title="Zitiervorschlag mit Karte, Jahr bzw. Blatt, Ort, Link und Abrufdatum für Bericht oder Arbeit">Zitiervorschlag kopieren</button>
   <p class="sub" id="linkMsg" aria-live="polite" style="margin:6px 0 0"></p>
 
   <p class="note">Luftbilder gibt es nicht für jedes Jahr: Ist die Karte leer, wurde der Ort in diesem Jahr nicht beflogen. Die Zeitreihe zeigt jeweils den Kartenstand am 31. Dezember. Bei der Siegfriedkarte steht das Blatt am Kartenmittelpunkt mit seinem tatsächlichen Kartenstand dabei. Rechtsklick, Alt-Klick oder langes Drücken in die Karte (oder «Lage der Kartenmitte») zeigt die Lage in Landeskoordinaten (LV95); «Messen» gibt die waagrechte Distanz zwischen zwei Punkten.<br>Daten: © <a href="https://www.swisstopo.admin.ch">swisstopo</a></p>
@@ -654,6 +655,24 @@ $('linkBtn').addEventListener('click', async () => {
   }
   try { await navigator.clipboard.writeText(url); $('linkMsg').textContent = 'Link kopiert.'; }
   catch (e) { window.prompt('Link zu dieser Ansicht:', url); }
+});
+/* Zitiervorschlag dieser Ansicht (wie in methodik.html#zitieren): Karte, Jahr bzw. Blatt, Ort, Mitte LV95, Link, Abrufdatum */
+function citeText(){
+  const cmp = !$('pCmp').hidden, c = map.getCenter(), [E, N] = toLV95(c.lng, c.lat).map(Math.round);
+  const what = cmp ? 'Vergleich ' + $('tagL').textContent + ' / ' + $('tagR').textContent : $('yLbl').textContent + ', ' + $('yBig').textContent;
+  const nm = $('q').value.trim(), day = new Date().toISOString().slice(0, 10);
+  return `Zeitreise Schweiz: 2D-Karte ${nm ? nm + ', ' : ''}${what} (Mitte LV95 E ${E}, N ${N}).\n${permalink()} (abgerufen am ${day}).\n` +
+    'Karten und Luftbilder: © swisstopo (Bundesamt für Landestopografie), über wmts.geo.admin.ch.';
+}
+if (SHARE) $('citeBtn').textContent = 'Zitiervorschlag teilen';
+$('citeBtn').addEventListener('click', async () => {
+  const t = citeText();
+  if (SHARE) {
+    try { await navigator.share({title: 'Zeitreise Schweiz – Zitiervorschlag', text: t}); $('linkMsg').textContent = ''; return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(t); $('linkMsg').textContent = 'Zitiervorschlag kopiert.'; }
+  catch (e) { window.prompt('Zitiervorschlag:', t.replace(/\n/g, ' ')); }
 });
 /* «Mein Standort»: nur auf Knopfdruck, nur innerhalb der Schweiz; nichts wird gespeichert oder übermittelt */
 let meDot = null;

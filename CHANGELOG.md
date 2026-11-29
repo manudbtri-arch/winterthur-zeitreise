@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 2D-Karte: Knopf «Zitiervorschlag kopieren» (auf dem Handy «teilen») mit Karte, Jahr bzw. Vergleich, Ort, Mitte in LV95, Link auf die Ansicht, Abrufdatum und Quelle swisstopo.
 - 3D-Flug: Knopf «Zitiervorschlag kopieren» im Reiter «Export» (auf dem Handy «teilen») mit Ort, Jahr, Kartenstand und Blatt, Link auf die Ansicht, Abrufdatum und Datenquellen wie in der Methodik.
 
 ## 2026-11-28
