@@ -358,3 +358,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Forschung und Schulen: 3D-Flug – Knopf «Zitiervorschlag kopieren» im Reiter «Export» (auf dem Handy «teilen»): Ort, Jahr, Kartenstand mit Blatt, Link auf die Ansicht, Abrufdatum und Datenquellen wie in der Methodik.
 - [x] Forschung und Schulen: 2D-Karte – Knopf «Zitiervorschlag kopieren» mit Karte, Jahr bzw. Blatt, Ort, Link auf die Ansicht, Abrufdatum und Quelle.
 - [x] Methodik, Unterrichtsseite und README: «Zitiervorschlag kopieren» in 3D-Flug und 2D-Karte erklären.
+
+## 58. Zitieren überall
+- [x] Forschung: Zeitraffer von oben – Knopf «Zitiervorschlag kopieren» (Ort, erster bis letzter Stand, Mitte LV95, Ebenen, Link, Abrufdatum).
+- [ ] Produktseite: Funktion «Export und Zitieren» und Abschnitt Forschung nennen «Zitiervorschlag kopieren» (3D-Flug, 2D-Karte, Zeitraffer); Methodik ergänzt den Zeitraffer.
+- [ ] Bedienung: Übersicht «Tasten und Gesten» im 3D-Flug nennt «Zitiervorschlag kopieren» im Reiter «Export».

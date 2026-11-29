@@ -289,6 +289,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
           <button class="btn primary" id="pngBtn" type="button">Epochen-Streifen als Bild (PNG)</button>
           <button class="btn" id="vidBtn" type="button">Zeitraffer als Video (WebM)</button>
           <button class="btn" id="csvBtn" type="button" title="Jahr, Quelle, Ebene und Zeitstand jedes gezeigten Bilds – zum Zitieren">Liste der Stände (CSV)</button>
+          <button class="btn" id="citeBtn" type="button" title="Zitiervorschlag mit Ort, Ständen, Ebenen, Link und Abrufdatum für Bericht oder Arbeit">Zitiervorschlag kopieren</button>
           <div class="two-col">
             <button class="btn" id="linkBtn" type="button">Link kopieren</button>
             <button class="btn" id="qrBtn" type="button">QR-Code</button>
@@ -1651,6 +1652,23 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     }
     try { await navigator.clipboard.writeText(url); $('status').textContent = 'Link zu diesem Zeitraffer kopiert.'; }
     catch (e) { window.prompt('Link zu diesem Zeitraffer:', url); }
+  });
+
+  /* Zitiervorschlag der Bildreihe (wie in methodik.html#zitieren): Ort, erster bis letzter Stand, Mitte LV95, Ebenen, Link, Abrufdatum */
+  if (CAN_SHARE) $('citeBtn').textContent = 'Zitiervorschlag teilen';
+  $('citeBtn').addEventListener('click', async () => {
+    if (!st.frames.length) { $('status').textContent = 'Noch keine Stände geladen.'; return; }
+    const d = new Date(), day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const [E, N] = toLV95(st.lon, st.lat), f0 = st.frames[0].label, f1 = st.frames[st.frames.length - 1].label;
+    const layers = [...new Set(st.frames.map(fr => fr.layer).filter(Boolean))].join(', ');
+    const t = `Zeitreise Schweiz: Zeitraffer von oben, ${st.title}, Stände ${f0 === f1 ? f0 : f0 + '–' + f1} (Mitte LV95 E ${Math.round(E)}, N ${Math.round(N)}).\n` +
+      `${permalink()} (abgerufen am ${day}).\nDaten: © swisstopo (${layers || 'geo.admin.ch'}).`;
+    if (CAN_SHARE) {
+      try { await navigator.share({title: 'Zeitraffer von oben – Zitiervorschlag', text: t}); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(t); $('status').textContent = 'Zitiervorschlag kopiert.'; }
+    catch (e) { window.prompt('Zitiervorschlag:', t.replace(/\n/g, ' ')); }
   });
 
   let qrLib = null, qrFile = '';

@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Zeitraffer von oben: Knopf «Zitiervorschlag kopieren» (auf dem Handy «teilen») mit Ort, erstem bis letztem Stand, Mitte in LV95, den Ebenen von swisstopo, Link und Abrufdatum.
 - Methodik, Unterrichtsseite und README: «Zitiervorschlag kopieren» in 3D-Flug und 2D-Karte erklärt (was der Knopf einsetzt und wo er steht).
 - 2D-Karte: Knopf «Zitiervorschlag kopieren» (auf dem Handy «teilen») mit Karte, Jahr bzw. Vergleich, Ort, Mitte in LV95, Link auf die Ansicht, Abrufdatum und Quelle swisstopo.
 - 3D-Flug: Knopf «Zitiervorschlag kopieren» im Reiter «Export» (auf dem Handy «teilen») mit Ort, Jahr, Kartenstand und Blatt, Link auf die Ansicht, Abrufdatum und Datenquellen wie in der Methodik.
