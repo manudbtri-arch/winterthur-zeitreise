@@ -66,7 +66,9 @@ main:focus{outline:none}
   code{background:#eee}
   main a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;overflow-wrap:anywhere}
   footer{margin-top:20pt;padding:10pt 0 0}
+  .printfoot{display:block;margin:16pt 0 0;padding-top:6pt;border-top:1px solid #bbb;font-size:9pt;color:#333;overflow-wrap:anywhere}
 }
+@media screen{.printfoot{display:none}}
 /* Touch-Geräte: Links in Navigation, Inhaltsverzeichnis und Fusszeile mindestens 44 px hoch (Fingerbreite) */
 @media screen and (pointer:coarse){nav a,footer a,.toc a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
@@ -235,12 +237,27 @@ Daten: © swisstopo (SWISSIMAGE Zeitreise, ch.swisstopo.swissimage-product; Land
 https://manudbtri-arch.github.io/winterthur-zeitreise/karte-2d.html (abgerufen am [Datum]).
 Daten: © swisstopo (Landeskarte-Zeitreihe, ch.swisstopo.zeitreihen; Siegfriedkarte, ch.swisstopo.hiks-siegfried; SWISSIMAGE Zeitreise, ch.swisstopo.swissimage-product).</div>
 <p>Den genauen Ausschnitt hält «Link zu dieser Ansicht kopieren» fest; der Link gehört mit dem Bild in den Anhang.</p>
-<p>Diese Seite lässt sich als Beilage drucken oder als PDF speichern (Drucken im Browser): Die Druckansicht lässt die Navigation weg und schreibt bei Links die Adresse aus.</p>
+<p>Diese Seite lässt sich als Beilage drucken oder als PDF speichern (Drucken im Browser): Die Druckansicht lässt die Navigation weg, schreibt bei Links die Adresse aus und nennt am Ende Adresse und Druckdatum dieser Seite.</p>
 <p>Änderungen am Verfahren stehen im <a href="https://github.com/manudbtri-arch/winterthur-zeitreise/blob/main/CHANGELOG.md">Änderungsprotokoll</a>; der Quelltext ist auf <a href="https://github.com/manudbtri-arch/winterthur-zeitreise">GitHub</a> einsehbar.</p>
+<p class="printfoot" id="printFoot"></p>
 </main>
 
 <footer>
   <div class="wrap">Zeitreise Schweiz · Daten © swisstopo, BFS Gebäuderegister · <a href="./">Übersicht</a> · <a href="flug-3d.html">3D-Flug</a></div>
 </footer>
+<script>
+/* Druckfusszeile: Adresse und Druckdatum, damit eine beigelegte PDF nachvollziehbar bleibt */
+(function () {
+  const foot = document.getElementById('printFoot');
+  function fill() {
+    const d = new Date();
+    const datum = String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear();
+    const url = location.href.split('#')[0];
+    foot.textContent = 'Zeitreise Schweiz – Methodik und Grenzen. ' + url + ' (gedruckt am ' + datum + '). Daten: © swisstopo; Bundesamt für Statistik, Eidg. Gebäude- und Wohnungsregister (GWR).';
+  }
+  fill();
+  window.addEventListener('beforeprint', fill);
+})();
+</script>
 </body>
 </html>

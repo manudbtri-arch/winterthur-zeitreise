@@ -391,5 +391,5 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 
 ## 64. Fingerbreite im 3D-Flug, Methodik zitierfähig gedruckt
 - [x] Handy: 3D-Flug – Suchtreffer, Aufklapper und Knöpfe der Kartenansicht auf Touch-Geräten mindestens 44 px hoch, wie auf den übrigen Seiten.
-- [ ] Forschung: Methodik im Druck mit Fusszeile (Link der Seite und Druckdatum), damit eine beigelegte PDF nachvollziehbar bleibt.
+- [x] Forschung: Methodik im Druck mit Fusszeile (Link der Seite und Druckdatum), damit eine beigelegte PDF nachvollziehbar bleibt.
 - [ ] Barrierefreiheit: 3D-Flug, Methodik und Unterrichtsseite – sichtbarer Fokusrahmen auch für Links bzw. Knöpfe (Tastaturbedienung).
