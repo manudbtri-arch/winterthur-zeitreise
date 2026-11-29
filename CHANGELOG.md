@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Produktseite, README und Methodik: Kiosk-Modus der 2D-Karte beschrieben; die Produktseite verlinkt ihn bei den Museen.
 - 2D-Karte (Handy im Querformat): Steuerung schmaler und kompakter, mit «Karte ganz zeigen» einklappbar; beim Messen klappt sie wie im Hochformat ein.
 - 2D-Karte: Kiosk-Modus für Ausstellungen (`karte-2d.html?kiosk=1`) ohne Navigation, Export und Links nach aussen, mit grösseren Knöpfen; nach zwei Minuten ohne Berührung beginnt die Seite wieder im Ausgangszustand.
 - Zeitraffer von oben (Handy im Querformat): Kopfzeile und Ortsleiste schmaler, die Bühne passt ganz in die Bildschirmhöhe.
