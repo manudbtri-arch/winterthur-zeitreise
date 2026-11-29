@@ -1127,11 +1127,12 @@ $('epochCsv').addEventListener('click', () => {
   if (!stats || !gwr.info || !world.focus) { toast('Zuerst ein Gebiet bauen'); return; }
   const yr = present ? 'heute' : gwr.year, [E, N] = toLV95(world.focus[0], world.focus[1]);
   const esc = v => { const t = String(v ?? ''); return /[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+  const link = permalink();   /* Link auf die Ansicht beim Export, zum Nachvollziehen */
   const pct = v => stats.total ? (v / stats.total * 100).toFixed(1) : '0.0';
-  const lines = [['auswertung', 'kategorie', 'anzahl', 'anteil_prozent', 'stand_jahr', 'ort', 'mitte_e_lv95', 'mitte_n_lv95', 'gebiet', 'quelle', 'siegfried_blatt', 'abgerufen_am'].join(';'),
+  const lines = [['auswertung', 'kategorie', 'anzahl', 'anteil_prozent', 'stand_jahr', 'ort', 'mitte_e_lv95', 'mitte_n_lv95', 'gebiet', 'quelle', 'siegfried_blatt', 'abgerufen_am', 'ansicht_link'].join(';'),
     ...stats.rows.map(r => [stats.kind, r.label, r.n, pct(r.n), yr, placeName, Math.round(E), Math.round(N), 'geladene Kacheln um den Standort',
-      'Gebäuderegister GWR (BFS), nur heute noch stehende Gebäude; Bauperiode «vor 1919» ohne genaues Jahr', sheetTxt(), today()].map(esc).join(';')),
-    ['summe', 'alle belegten Gebäude', stats.total, '100.0', yr, placeName, Math.round(E), Math.round(N), '', '', sheetTxt(), today()].map(esc).join(';')];
+      'Gebäuderegister GWR (BFS), nur heute noch stehende Gebäude; Bauperiode «vor 1919» ohne genaues Jahr', sheetTxt(), today(), link].map(esc).join(';')),
+    ['summe', 'alle belegten Gebäude', stats.total, '100.0', yr, placeName, Math.round(E), Math.round(N), '', '', sheetTxt(), today(), link].map(esc).join(';')];
   download(`bauepochen-${fileSlug()}-${yr}.csv`, '\ufeff' + lines.join('\r\n'), 'text/csv;charset=utf-8');
   toast('Statistik gespeichert');
 });
@@ -2635,16 +2636,16 @@ async function sharePng(name, blob, title){
 const fileSlug = () => placeName.toLowerCase().replace(/[^a-z0-9äöü]+/g, '-').replace(/^-|-$/g, '') || 'ort';
 $('csvBtn').addEventListener('click', () => {
   const x = exportRows(); if (!x) { toast('Zuerst ein Gebiet bauen'); return; }
-  const cols = Object.keys(x.rows[0] || {status: ''});
+  const cols = [...Object.keys(x.rows[0] || {status: ''}), 'ansicht_link'], link = permalink();   /* Link auf die Ansicht beim Export */
   const esc = v => { const t = String(v ?? ''); return /[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
-  const csv = '\ufeff' + [cols.join(';'), ...x.rows.map(r => cols.map(k => esc(r[k])).join(';'))].join('\r\n');
+  const csv = '\ufeff' + [cols.join(';'), ...x.rows.map(r => cols.map(k => esc(k === 'ansicht_link' ? link : r[k])).join(';'))].join('\r\n');
   download(`gebaeude-${fileSlug()}-${x.year}.csv`, csv, 'text/csv;charset=utf-8');
   toast(`${x.rows.length} Gebäude exportiert`);
 });
 $('geoBtn').addEventListener('click', () => {
   const x = exportRows(); if (!x) { toast('Zuerst ein Gebiet bauen'); return; }
   const gj = {type: 'FeatureCollection', name: `Zeitreise Schweiz – ${placeName} ${x.year}`,
-    quelle: 'Daten: © swisstopo (Siegfriedkarte, swissBUILDINGS3D), BFS Gebäuderegister GWR; Methodik: methodik.html', abgerufen_am: today(), siegfried_blatt: sheetTxt(),
+    quelle: 'Daten: © swisstopo (Siegfriedkarte, swissBUILDINGS3D), BFS Gebäuderegister GWR; Methodik: methodik.html', abgerufen_am: today(), siegfried_blatt: sheetTxt(), ansicht_link: permalink(),
     features: x.rows.map(r => { const {lon, lat, ...props} = r; return {type: 'Feature', geometry: {type: 'Point', coordinates: [lon, lat]}, properties: props}; })};
   download(`gebaeude-${fileSlug()}-${x.year}.geojson`, JSON.stringify(gj, null, 1), 'application/geo+json');
   toast(`${x.rows.length} Gebäude exportiert`);

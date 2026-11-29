@@ -363,3 +363,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Forschung: Zeitraffer von oben – Knopf «Zitiervorschlag kopieren» (Ort, erster bis letzter Stand, Mitte LV95, Ebenen, Link, Abrufdatum).
 - [x] Produktseite: Funktion «Export und Zitieren» und Abschnitt Forschung nennen «Zitiervorschlag kopieren» (3D-Flug, 2D-Karte, Zeitraffer); Methodik ergänzt den Zeitraffer.
 - [x] Bedienung: Übersicht «Tasten und Gesten» im 3D-Flug nennt «Zitiervorschlag kopieren» im Reiter «Export».
+
+## 59. Exporte nachvollziehbar
+- [x] Forschung: Gebäudeliste (CSV), GeoJSON und Statistik-CSV mit Spalte `ansicht_link` (Link auf die Ansicht beim Export); in der Methodik erklärt.
+- [ ] Forschung: Zeitraffer – Liste der Stände (CSV) mit Spalte `ansicht_link`; in der Methodik erklärt.
+- [ ] Schulen: Unterrichtsseite – Auftrag mit dem Zeitraffer nennt «Zitiervorschlag kopieren» als Quellenbeleg für die Bildreihe.

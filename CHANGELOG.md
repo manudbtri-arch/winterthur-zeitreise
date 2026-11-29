@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 3D-Flug: Gebäudeliste (CSV), GeoJSON und Statistik-CSV enthalten die Spalte `ansicht_link` mit dem Link auf die Ansicht beim Export; in der Methodik erklärt.
 - 3D-Flug: Die Übersicht «Tasten und Gesten» nennt «Zitiervorschlag kopieren» (Handy: «teilen») im Reiter «Export».
 - Produktseite und Methodik: «Zitiervorschlag kopieren» in 3D-Flug, 2D-Karte und Zeitraffer aufgeführt; die Methodik erklärt den Knopf beim Zeitraffer.
 - Zeitraffer von oben: Knopf «Zitiervorschlag kopieren» (auf dem Handy «teilen») mit Ort, erstem bis letztem Stand, Mitte in LV95, den Ebenen von swisstopo, Link und Abrufdatum.
