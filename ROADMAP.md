@@ -367,4 +367,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 59. Exporte nachvollziehbar
 - [x] Forschung: Gebäudeliste (CSV), GeoJSON und Statistik-CSV mit Spalte `ansicht_link` (Link auf die Ansicht beim Export); in der Methodik erklärt.
 - [x] Forschung: Zeitraffer – Liste der Stände (CSV) mit Spalte `ansicht_link`; in der Methodik erklärt.
-- [ ] Schulen: Unterrichtsseite – Auftrag mit dem Zeitraffer nennt «Zitiervorschlag kopieren» als Quellenbeleg für die Bildreihe.
+- [x] Schulen: Unterrichtsseite – Auftrag mit dem Zeitraffer nennt «Zitiervorschlag kopieren» als Quellenbeleg für die Bildreihe.
