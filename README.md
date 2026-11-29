@@ -10,6 +10,7 @@ Die Schweiz zwischen 1844 und heute: historische Karten und Luftbilder von swiss
 - `unterricht.html` – Unterrichtsvorschlag mit acht Aufträgen für Schulen, druckbar als Arbeitsblatt mit Auswahl der Aufträge (Häkchen; als Link teilbar mit `?auftraege=1,6,8`); jeder Druck nennt am Ende Adresse, Druckdatum und Datenquellen
 - `.github/workflows/rundblick-videos.yml` mit `tools/rundblick-video.mjs`, `tools/video-orte.json`, `tools/youtube-upload.mjs`, `tools/youtube-token.mjs` – Rundblick 1880 bis heute automatisch als MP4 erzeugen (quer, hoch, 360°-Video) und auf Wunsch auf YouTube hochladen; Einrichtung in `YOUTUBE.md`
 - `stories/` – Belegte Geschichten an Orten (`winterthur.json`, `basel.json`, `grindelwald.json`), Partner-Anleitung (`README.md`) und Browser-Editor (`werkstatt.html`, Import und Export als JSON oder Tabelle, Beispiel-Dateien als Vorlage, QR-Blatt für Tafeln mit Druckdatum)
+- `manifest.webmanifest` mit `assets/icon-*.png` – Web-App-Manifest: auf Handy und Tablet «Zum Home-Bildschirm», Start ohne Adresszeile, Kurzbefehle zu 3D-Flug, 2D-Karte und Zeitraffer
 - `fonts/` – Selbst gehostete Schriftart Archivo (WOFF2, SIL OFL 1.1), ohne Abruf bei Google Fonts
 - `tests/bildtest.mjs` – Automatischer Bildtest über GitHub Actions (`.github/workflows/bildtest.yml`)
 

@@ -1,0 +1,24 @@
+{
+  "name": "Zeitreise Schweiz",
+  "short_name": "Zeitreise",
+  "description": "Schweizer Orte von 1844 bis heute: historische Karten von swisstopo als 3D-Welt, 2D-Karte und Zeitraffer.",
+  "lang": "de-CH",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfaf7",
+  "theme_color": "#9a4a2c",
+  "categories": ["education", "travel", "navigation"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "3D-Flug", "short_name": "3D-Flug", "description": "Durch Orte in früheren Jahren gehen", "url": "./flug-3d.html", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "2D-Karte", "short_name": "2D-Karte", "description": "Karten der Jahre vergleichen", "url": "./karte-2d.html", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Zeitraffer von oben", "short_name": "Zeitraffer", "description": "Luftbilder und Karten im Zeitraffer", "url": "./zeitraffer.html", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

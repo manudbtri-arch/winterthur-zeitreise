@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zeitreise Schweiz</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='6' fill='%239a4a2c'/%3E%3Cpath d='M7 20h16v3H7zM9 13l4-4 4 4v7H9zM17 15l3-3 3 3v5h-6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#9a4a2c">
 <meta name="description" content="Erleben Sie Schweizer Orte in 3D, wie sie um 1880 bis 1940 aussahen – auf Grundlage offener Daten von swisstopo und dem Gebäuderegister.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_CH">
@@ -234,6 +237,7 @@ main:focus{outline:none}
       <div class="card">
         <h3>Im Museum</h3>
         <p>Kiosk-Modus für Touchscreens: Rundflug im Leerlauf, Neustart nach zwei Minuten, grosse Knöpfe, keine Links nach aussen. Für Ihren Ort: im 3D-Flug im Reiter «Export» auf «Einbetten» tippen und «Kiosk-Link kopieren» wählen (oder an einen kopierten Link <code>&amp;kiosk=1</code> anhängen) – der Rundflug kreist dann um diesen Ort. Mit eigener Story-Datei (<code>flug-3d.html?kiosk=1&amp;stories=&lt;name&gt;</code>) zeigt der Kiosk im Leerlauf stattdessen einen Rundgang: alle 24 Sekunden die nächste Geschichte mit Infokarte, im passenden Jahr. Für Ausstellungstexte und Exponate: im Reiter «Export» den Knopf «QR-Code» wählen – Besucherinnen und Besucher öffnen die Ansicht dann auf dem eigenen Handy. Ohne 3D-Grafik läuft der Zeitraffer als Kiosk (<code>zeitraffer.html?kiosk=1</code>; für einen eigenen Ausschnitt im Zeitraffer «Kiosk-Link kopieren» wählen): Luftbilder in Schleife, ohne Export und Links nach aussen, nach zwei Minuten ohne Berührung wieder von vorn. Ebenso die 2D-Karte (<code>karte-2d.html?kiosk=1</code>; für die gezeigte Ansicht «Kiosk-Link kopieren»): im Leerlauf läuft der Zeitregler in Schleife; Zeitregler und Vergleich mit Siegfriedkarte und Luftbildern, Geschichten an Orten, ohne Export und Links nach aussen. In allen drei Kiosken bleibt der Bildschirm wach, wo der Browser das unterstützt (z. B. Chrome, Edge, Safari ab iOS 16.4).</p>
+        <p style="margin-top:10px">Auf Tablet oder Handy lässt sich Zeitreise Schweiz über «Zum Home-Bildschirm» (Safari: Teilen-Menü; Chrome: Menü «⋮») wie eine App ablegen: Sie startet dann ohne Adresszeile, gedrückt halten zeigt 3D-Flug, 2D-Karte und Zeitraffer als Kurzbefehle (Android).</p>
         <p style="margin-top:10px"><a href="flug-3d.html?kiosk=1">Kiosk-Modus</a> · <a href="flug-3d.html?kiosk=1&amp;stories=winterthur">Rundgang Winterthur</a> · <a href="flug-3d.html?kiosk=1&amp;stories=basel">Basel</a> · <a href="flug-3d.html?kiosk=1&amp;stories=grindelwald">Grindelwald</a> · <a href="zeitraffer.html?kiosk=1">Zeitraffer-Kiosk</a> · <a href="karte-2d.html?kiosk=1">2D-Karte-Kiosk</a></p>
       </div>
       <div class="card">
