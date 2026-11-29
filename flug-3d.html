@@ -72,6 +72,14 @@
       <button class="btn" id="shotBtn">Bild (P)</button>
     </div>
     <button class="btn" id="cmpBtn" title="Gleicher Blick im gewählten Jahr und heute nebeneinander">Vorher-Nachher-Bild</button>
+    <div id="vidBox">
+      <p class="sub" style="margin:10px 0 0"><b>Video: Rundflug durch die Jahre</b></p>
+      <div class="row2">
+        <button class="btn" id="vidHoch" title="Hochformat 9:16 – für Instagram, TikTok, YouTube Shorts und WhatsApp-Status">Hochformat</button>
+        <button class="btn" id="vidQuer" title="Querformat 16:9 – für Website, Präsentation und YouTube">Querformat</button>
+      </div>
+      <p class="note" id="vidNote">Die Kamera kreist um den Ort in der Bildmitte; von der ältesten Karte bis heute, etwa 25 Sekunden, mit Jahr, Ort und Quelle im Bild (WebM).</p>
+    </div>
     <button class="btn" id="citeBtn" title="Zitiervorschlag mit Ort, Jahr, Kartenstand, Link und Abrufdatum für Bericht oder Arbeit">Zitiervorschlag kopieren</button>
     <div class="row2">
       <button class="btn" id="bibBtn" title="Eintrag dieser Ansicht für Zotero, Citavi, EndNote oder LaTeX">BibTeX kopieren</button>
@@ -2666,6 +2674,119 @@ async function saveCompare(){
   } finally { cmpBusy = false; $('cmpBtn').disabled = false; }
 }
 $('cmpBtn').addEventListener('click', saveCompare);
+
+/* ---------- Video: Rundflug durch die Jahre (Kartenstände der Siegfriedkarte, dann heute), mit Jahr, Ort und Quelle im Bild ----------
+   Die Kamera kreist um den Punkt in der Bildmitte. Während eine neue Karte lädt, ist die Aufnahme pausiert, damit keine halb geladenen Bilder ins Video kommen. */
+const vid = {rec: null, cancel: false, ctr: null, h0: 0, pitch: 0, r: 0, t: 0, last: 0, on: false, out: null, fmt: ''};
+const CAN_VIDEO = typeof MediaRecorder !== 'undefined' && typeof HTMLCanvasElement.prototype.captureStream === 'function';
+if (!CAN_VIDEO) { $('vidHoch').disabled = $('vidQuer').disabled = true; $('vidNote').textContent = 'Dieser Browser kann keine Videos aufnehmen (z. B. ältere Safari-Versionen); bitte Chrome, Edge oder Firefox verwenden.'; }
+const VID_STAGE = 4500;                 /* ms je Kartenstand */
+const VID_TURN = REDUCE ? 0.08 : 0.22;  /* Drehung in Radiant pro Sekunde */
+function vidCenter(){
+  /* Punkt in der Bildmitte; fehlt er (Blick in den Himmel) oder ist er zu weit weg, der Boden unter der Kamera */
+  const cv = viewer.canvas, ray = camera.getPickRay(new C.Cartesian2(cv.clientWidth / 2, cv.clientHeight / 2));
+  let p = ray && globe.pick(ray, scene), r = p ? C.Cartesian3.distance(p, camera.position) : 0;
+  let pitch = C.Math.clamp(C.Math.toDegrees(camera.pitch), -60, -20);
+  if (!p || r < 150 || r > 6000) {
+    const c = C.Cartographic.fromCartesian(camera.position);
+    c.height = globe.getHeight(c) ?? 450;
+    p = C.Cartographic.toCartesian(c); r = 700; pitch = -30;
+  }
+  return {enu: C.Transforms.eastNorthUpToFixedFrame(p), r: Math.min(r, 2500), pitch};
+}
+scene.preRender.addEventListener(() => {
+  if (!vid.on) return;
+  const now = performance.now();
+  if (vid.rec && vid.rec.state === 'recording') vid.t += now - vid.last;
+  vid.last = now;
+  const h = vid.h0 + VID_TURN * vid.t / 1000, p = C.Math.toRadians(vid.pitch), r = vid.r;
+  const local = new C.Cartesian3(-Math.sin(h) * Math.cos(p) * r, -Math.cos(h) * Math.cos(p) * r, -Math.sin(p) * r);
+  camera.setView({destination: C.Matrix4.multiplyByPoint(vid.ctr, local, new C.Cartesian3()), orientation: {heading: h, pitch: p, roll: 0}});
+});
+/* jedes gerenderte Bild in die Videoleinwand kopieren (Ausschnitt im gewählten Format) und beschriften */
+scene.postRender.addEventListener(() => {
+  if (!vid.on || !vid.out) return;
+  const src = viewer.canvas, out = vid.out, g = out.getContext('2d'), W = out.width, H = out.height;
+  const a = W / H, sw = Math.min(src.width, src.height * a), sh = sw / a;
+  g.drawImage(src, (src.width - sw) / 2, (src.height - sh) / 2, sw, sh, 0, 0, W, H);
+  const u = Math.min(W, H) / 720, pad = Math.round(36 * u), band = Math.round((vid.fmt === 'hoch' ? 300 : 190) * u);
+  const gr = g.createLinearGradient(0, H - band, 0, H);
+  gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.72)');
+  g.fillStyle = gr; g.fillRect(0, H - band, W, band);
+  g.textBaseline = 'alphabetic'; g.fillStyle = '#fff';
+  g.font = `800 ${Math.round(84 * u)}px Archivo, system-ui, sans-serif`;
+  g.fillText(present ? 'Heute' : $('yBig').textContent, pad, H - Math.round(96 * u));
+  g.font = `600 ${Math.round(30 * u)}px Archivo, system-ui, sans-serif`;
+  g.fillText(placeName, pad, H - Math.round(56 * u), W - 2 * pad);
+  g.fillStyle = 'rgba(255,255,255,.85)'; g.font = `400 ${Math.round(17 * u)}px Archivo, system-ui, sans-serif`;
+  const note = !present && $('genOn').checked ? ', abgerissene Häuser rekonstruiert' : '';
+  g.fillText(`${present ? 'Luftbild' : 'Siegfriedkarte'}${note} · © swisstopo, BFS GWR · ${location.host}${location.pathname.replace(/[^/]*$/, '')}`, pad, H - Math.round(26 * u), W - 2 * pad);
+});
+function vidStageYear(y){
+  if (y === 'heute') { if (!present) setPresent(true); return; }
+  if (present) setPresent(false);
+  $('src').value = 'sieg'; $('yr').value = y; $('yBig').textContent = y; applyYear(y); showLayer();
+}
+async function recordTour(fmt){
+  if (vid.on) { vid.cancel = true; return; }
+  if (!CAN_VIDEO || cmpBusy) return;
+  const btn = $(fmt === 'hoch' ? 'vidHoch' : 'vidQuer'), other = $(fmt === 'hoch' ? 'vidQuer' : 'vidHoch'), label = btn.textContent;
+  const keep = ['bld', 'genOn', 'groundOn', 'veg'].map(id => [id, $(id).checked]);
+  const was = {present, year: +$('yr').value || 1880, src: $('src').value, walk,
+    pos: C.Cartesian3.clone(camera.position), hdg: camera.heading, pitch: camera.pitch, roll: camera.roll};
+  if (document.pointerLockElement) document.exitPointerLock();
+  if (walk) setMode(false);
+  const c = vidCenter();
+  Object.assign(vid, {ctr: c.enu, r: c.r, pitch: c.pitch, h0: camera.heading, t: 0, last: performance.now(), cancel: false, fmt});
+  vid.out = document.createElement('canvas');
+  [vid.out.width, vid.out.height] = fmt === 'hoch' ? [720, 1280] : [1280, 720];
+  const mime = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'].find(m => MediaRecorder.isTypeSupported(m)) || '';
+  let rec;
+  try {
+    const stream = vid.out.captureStream(30);
+    rec = mime ? new MediaRecorder(stream, {mimeType: mime, videoBitsPerSecond: 5000000}) : new MediaRecorder(stream);
+  } catch (e) { toast('Video-Aufnahme wird von diesem Browser nicht unterstützt', 4000); vid.out = null; return; }
+  const chunks = [];
+  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  const stopped = new Promise(res => { rec.onstop = res; });
+  vid.rec = rec; vid.on = true; ctl.enableInputs = false;
+  btn.textContent = 'Abbrechen'; other.disabled = true; $('cmpBtn').disabled = true;
+  const stages = [...EDITIONS, 'heute'];
+  try {
+    for (let i = 0; i < stages.length && !vid.cancel; i++) {
+      toast(`Video: lade ${stages[i] === 'heute' ? 'heute' : stages[i]} (${i + 1}/${stages.length}) …`, 20000);
+      if (rec.state === 'recording') rec.pause();
+      vidStageYear(stages[i]);
+      await settle();
+      if (vid.cancel) break;
+      if (rec.state === 'inactive') rec.start(500); else rec.resume();
+      toast(`Video: nehme ${stages[i] === 'heute' ? 'heute' : stages[i]} auf (${i + 1}/${stages.length})`, VID_STAGE);
+      const t0 = vid.t; while (vid.t - t0 < VID_STAGE && !vid.cancel) await new Promise(r => setTimeout(r, 100));
+    }
+  } catch (e) { console.error(e); vid.cancel = true; }
+  if (rec.state !== 'inactive') { rec.stop(); await stopped; }
+  vid.on = false; vid.out = null; ctl.enableInputs = !locked;
+  btn.textContent = label; other.disabled = false; $('cmpBtn').disabled = false;
+  /* Ausgangslage wiederherstellen: Jahr bzw. heute, Ebenen, Blick und Modus */
+  if (was.present) { if (!present) setPresent(true); }
+  else { if (present) setPresent(false); $('src').value = was.src; $('yr').value = was.year; $('yBig').textContent = was.year; applyYear(was.year); showLayer(); }
+  for (const [id, v] of keep) if ($(id).checked !== v) { $(id).checked = v; $(id).dispatchEvent(new Event('change')); }
+  camera.setView({destination: was.pos, orientation: {heading: was.hdg, pitch: was.pitch, roll: was.roll}});
+  if (was.walk) setMode(true);
+  if (vid.cancel || !chunks.length) { toast('Video abgebrochen'); return; }
+  const type = (mime || 'video/webm').split(';')[0], ext = type === 'video/mp4' ? 'mp4' : 'webm';
+  const name = `zeitreise-${fileSlug()}-rundflug-${fmt === 'hoch' ? '9x16' : '16x9'}.${ext}`, blob = new Blob(chunks, {type});
+  /* Handy: über das System-Teilen direkt an Nachricht oder soziale Medien; sonst speichern */
+  if (matchMedia('(pointer:coarse)').matches && navigator.share && navigator.canShare && window.File) {
+    try {
+      const f = new File([blob], name, {type});
+      if (navigator.canShare({files: [f]})) { await navigator.share({files: [f], title: `Zeitreise Schweiz – ${placeName}`}); toast('Video geteilt'); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  download(name, blob, type); toast('Video gespeichert');
+}
+$('vidHoch').addEventListener('click', () => recordTour('hoch'));
+$('vidQuer').addEventListener('click', () => recordTour('quer'));
 
 /* ---------- Gebäude-Export: belegte und rekonstruierte Häuser des gebauten Gebiets zum gewählten Jahr ---------- */
 const SRC_OLD = 'swissBUILDINGS3D (swisstopo), Gebäuderegister GWR (BFS)';

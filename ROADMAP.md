@@ -468,3 +468,6 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Produktseite und Unterrichtsseite: BibTeX und RIS in allen drei Ansichten (3D-Flug, 2D-Karte, Zeitraffer) nennen.
 - [x] Handy: 3D-Flug und Zeitraffer – Knöpfe in Zweierreihen (z. B. «BibTeX kopieren» / «RIS herunterladen») brechen auf schmalen Bildschirmen sauber um, statt über den Rand zu laufen. – geprüft mit Playwright bei 320, 360 und 1280 px: kein Knopf läuft über, der Text bricht innerhalb des Knopfs um; keine Änderung nötig.
 - [x] Barrierefreiheit: 3D-Flug – kurze Meldungen («Link kopiert», «RIS-Datei gespeichert», Fluggeschwindigkeit) über einen dauerhaft vorhandenen Statusbereich, damit Bildschirmleser sie zuverlässig ansagen.
+
+## 80. Videos zum Teilen
+- [x] Gemeinden, Museen und Schulen: 3D-Flug – Video «Rundflug durch die Jahre» im Reiter «Export»: Kamera kreist um den Ort in der Bildmitte, Kartenstände 1880–1940 und heute, mit Jahr, Ort und Quelle im Bild; Hochformat 9:16 (soziale Medien) oder Querformat 16:9; auf dem Handy direkt teilen.
