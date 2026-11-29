@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- Unterrichtsseite: Hinweis «Lernplattform» – 2D-Karte und Zeitraffer mit dem iframe-Code einbinden.
 - Produktseite, README und Methodik: Einbetten des Zeitraffers beschrieben.
 - Zeitraffer von oben: Knopf «Einbetten (Code für Website)» kopiert einen iframe-Code; eingebettet (`?embed=1`) erscheinen nur Bühne, Abspielen, Darstellung und Epochen-Streifen, dazu «In voller Grösse öffnen».
 - Produktseite, README und Methodik: Einbetten der 2D-Karte auf Websites und Leerlauf des 2D-Kiosks beschrieben.
