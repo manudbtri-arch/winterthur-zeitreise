@@ -382,4 +382,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 62. Zugänglich und fingerfreundlich überall
 - [ ] Barrierefreiheit: 3D-Flug mit Sprunglink «Zum Menü» als erstes Tab-Ziel (nicht im Einbettungs- und Kiosk-Modus). – zurückgestellt: Die Tab-Taste öffnet und schliesst im 3D-Flug das Menü und bewegt den Fokus nicht; ein Sprunglink wäre so nicht erreichbar. Braucht zuerst einen Entscheid, ob Tab im Menü den Fokus weitergeben soll.
 - [x] Produktseite: Abschnitt für Schulen nennt das Arbeitsblatt nach Mass (Aufträge ankreuzen, als Link teilen).
-- [ ] Handy: Story-Werkstatt – kleine Tasten und Links auf Touch-Geräten mindestens 44 px hoch.
+- [x] Handy: Story-Werkstatt – kleine Tasten und Links auf Touch-Geräten mindestens 44 px hoch.

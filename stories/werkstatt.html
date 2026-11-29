@@ -59,6 +59,10 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:
 .skip:focus{top:12px}
 main:focus{outline:none}
 @media print{.skip{display:none}}
+/* Touch-Geräte: Tasten, Links und Suchtreffer mindestens 44 px hoch (Fingerbreite), wie in 2D-Karte und Zeitraffer */
+@media(pointer:coarse){.list .btn{min-height:44px}
+  header .sub a{display:inline-flex;align-items:center;min-height:44px}
+  .search li{padding:12px 10px}}
 #qrSheet{max-width:1000px;margin:0 auto;padding:16px}
 .qrgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:12px}
 .qrgrid figure{margin:0;border:1px solid #ccc;border-radius:8px;padding:12px;text-align:center;break-inside:avoid;background:#fff;color:#151515}
