@@ -463,3 +463,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Forschung: 3D-Flug – Knopf «RIS herunterladen» neben «BibTeX kopieren» (für Citavi und EndNote), mit Ort, Jahr, Kartenstand, Link auf die Ansicht und Abrufdatum.
 - [x] Forschung: 2D-Karte und Zeitraffer – Knopf «RIS herunterladen» neben «BibTeX kopieren», mit den gleichen Angaben wie der BibTeX-Eintrag.
 - [x] Barrierefreiheit: 2D-Karte im Kiosk – der Leerlauf spielt den Zeitregler nicht ab, wenn das Gerät «Bewegung reduzieren» verlangt (wie der Zeitraffer); Methodik nachführen.
+
+## 79. Zitieren überall bekannt, Knöpfe lesbar, Meldungen hörbar
+- [ ] Produktseite und Unterrichtsseite: BibTeX und RIS in allen drei Ansichten (3D-Flug, 2D-Karte, Zeitraffer) nennen.
+- [ ] Handy: 3D-Flug und Zeitraffer – Knöpfe in Zweierreihen (z. B. «BibTeX kopieren» / «RIS herunterladen») brechen auf schmalen Bildschirmen sauber um, statt über den Rand zu laufen.
+- [ ] Barrierefreiheit: 3D-Flug – kurze Meldungen («Link kopiert», «RIS-Datei gespeichert», Fluggeschwindigkeit) über einen dauerhaft vorhandenen Statusbereich, damit Bildschirmleser sie zuverlässig ansagen.
