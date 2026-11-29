@@ -981,6 +981,21 @@ const Q = new URLSearchParams(location.search), qn = k => (Q.get(k) !== null && 
   }
 }
 if (Q.get('mode') === 'cmp') mode(true); else showTime();
+/* Ort per Name aus dem Link (?suche=Uster): nur ohne Koordinaten, Punkt, Messung und eigene Geschichten; erster Treffer der Ortssuche (Gemeinde zuerst), Name nur als Text */
+{
+  const t = (Q.get('suche') || '').trim().slice(0, 80);
+  if (t && !Q.has('lat') && !Q.has('lon') && !Q.get('pin') && !Q.get('mess') && !STORY_NAME) {
+    $('q').value = t;
+    fetch(`https://api3.geo.admin.ch/rest/services/api/SearchServer?searchText=${encodeURIComponent(t)}&type=locations&sr=4326&limit=5`)
+      .then(r => r.json()).then(j => {
+        const rs = (j.results || []).filter(r => r.attrs && Number.isFinite(+r.attrs.lon) && Number.isFinite(+r.attrs.lat));
+        const r = rs.find(r => r.attrs.origin === 'gg25') || rs[0];
+        if (!r) { $('linkMsg').textContent = `«${t}» nicht gefunden – bitte oben suchen.`; return; }
+        $('q').value = String(r.attrs.label || '').replace(/<[^>]+>/g, '').trim();
+        map.setView([+r.attrs.lat, +r.attrs.lon], r.attrs.origin === 'address' ? 18 : r.attrs.origin === 'kantone' ? 12 : 15);
+      }).catch(() => { $('linkMsg').textContent = 'Ortssuche nicht erreichbar – bitte oben suchen.'; });
+  }
+}
 if (measPending) { setMeasure(true); measureAt(measPending[0]); measureAt(measPending[1]); }
 /* Kiosk im Leerlauf: nach 30 Sekunden ohne Berührung spielt der Zeitregler in Schleife; jede Berührung hält an.
    Verlangt das Gerät «Bewegung reduzieren», bleibt das Bild stehen (wie im Zeitraffer). */

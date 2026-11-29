@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 2D-Karte und Zeitraffer: Link mit Ortsnamen (`?suche=Uster`) zeigt den Ort ohne Koordinaten (Ortssuche von geo.admin.ch, Gemeinde zuerst); in der 2D-Karte mit `y=` für das Jahr kombinierbar.
 - 3D-Flug: Link mit Ortsnamen statt Koordinaten (`?suche=Uster`, optional `&year=1900`) – sucht den Ort bei geo.admin.ch (Gemeinde zuerst) und fliegt hin; Produktseite und README nachgeführt.
 - 2D-Karte und Zeitraffer: Knopf «Vollbild» (auch im Kiosk, nicht eingebettet), wo der Browser es unterstützt; erneut tippen oder Esc beendet es.
 - Auffindbar in Suchmaschinen: `sitemap.xml`, `robots.txt`, kanonische Adresse und strukturierte Daten (schema.org: Web-Anwendung mit Zielgruppen und Datenquellen; Unterrichtsvorschlag mit Zyklus 2 und 3 des Lehrplans 21) auf Produkt- und Unterrichtsseite.

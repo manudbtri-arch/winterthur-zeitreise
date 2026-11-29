@@ -1916,7 +1916,24 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   $('zoomSel').value = String(st.z);
   updateSpotButtons();
   setMode(['luft','karte','cmp'].includes(qMode) ? qMode : 'luft', false);
-  loadArea(st.mode !== 'cmp');
+  /* Ort per Name aus dem Link (?suche=Uster): nur ohne Beispielort und Koordinaten; erster Treffer der Ortssuche (Gemeinde zuerst), Name nur als Text */
+  const qSuche = (Q.get('suche') || '').trim().slice(0, 80);
+  if (qSuche && !qSpot && !Q.has('lat') && !Q.has('lon')) {
+    fetch(`https://api3.geo.admin.ch/rest/services/api/SearchServer?searchText=${encodeURIComponent(qSuche)}&type=locations&sr=4326&limit=5`)
+      .then(r => r.json()).then(j => {
+        const rs = (j.results || []).filter(r => r.attrs && Number.isFinite(+r.attrs.lon) && Number.isFinite(+r.attrs.lat));
+        const r = rs.find(r => r.attrs.origin === 'gg25') || rs[0];
+        if (!r) { $('status').textContent = `«${qSuche}» nicht gefunden – bitte oben suchen.`; return; }
+        const name = String(r.attrs.label || '').replace(/<[^>]+>/g, '').trim().slice(0, 70);
+        st.spotId = ''; st.title = name;
+        st.desc = `Gewählter Ausschnitt rund um ${name}. Ziehen Sie die Karte, um den Kernbereich fein auszurichten.`;
+        st.lat = +r.attrs.lat; st.lon = +r.attrs.lon;
+        if (!(Number.isFinite(qZ) && qZ >= 13 && qZ <= 17)) st.z = r.attrs.origin === 'address' ? 16 : r.attrs.origin === 'kantone' ? 13 : 15;
+        $('zoomSel').value = String(st.z);
+        updateSpotButtons();
+      }).catch(() => { $('status').textContent = 'Ortssuche nicht erreichbar – bitte oben suchen.'; })
+      .finally(() => loadArea(st.mode !== 'cmp'));
+  } else loadArea(st.mode !== 'cmp');
 })();
 </script>
 </body>

@@ -489,5 +489,5 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 
 ## 83. Einfache Links, Ortsname überall
 - [x] Gemeinden: 3D-Flug – Link mit Ortsnamen statt Koordinaten (`flug-3d.html?suche=Uster`, optional `&year=1900`), auf der Produktseite erklärt.
-- [ ] Gemeinden und Schulen: 2D-Karte und Zeitraffer – derselbe Link mit Ortsnamen (`?suche=`).
+- [x] Gemeinden und Schulen: 2D-Karte und Zeitraffer – derselbe Link mit Ortsnamen (`?suche=`).
 - [ ] Museen: Kiosk-Rundflug auch mit Ortsnamen (`?kiosk=1&suche=…`).
