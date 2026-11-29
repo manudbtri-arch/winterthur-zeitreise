@@ -178,6 +178,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .kiosk nav,.kiosk footer,.kiosk .lead,.kiosk .skip,.kiosk .search,.kiosk #geoMe,.kiosk .towns,.kiosk #placeSrc,.kiosk #placeMeta,.kiosk #saveGrp,.kiosk #optGrp{display:none!important}
 .kiosk .spot,.kiosk .btn,.kiosk .tabs button{min-height:52px;font-size:16px}
 .kiosk body{user-select:none;-webkit-user-select:none}
+/* Einbettung (?embed=1) auf einer fremden Website: nur Bühne, Abspielen, Darstellung und Epochen-Streifen, Link «In voller Grösse öffnen» */
+.embed nav,.embed footer,.embed .skip,.embed .kicker,.embed .lead,.embed .search,.embed #geoMe,.embed .towns,.embed #spots,.embed #optGrp,.embed #saveGrp,.kiosk #embedBtn,.kiosk #fullLink{display:none!important}
+.embed h1{font-size:20px}.embed .head{margin:10px 0}
 </style>
 </head>
 <body>
@@ -212,6 +215,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       <input id="q" type="search" placeholder="Beliebigen Ort in der Schweiz suchen …" autocomplete="off" aria-label="Ort in der Schweiz suchen" role="combobox" aria-controls="qres" aria-expanded="false">
       <ul id="qres" role="listbox" hidden></ul>
     </div>
+    <a class="btn" id="fullLink" href="zeitraffer.html" target="_blank" rel="noopener" hidden>In voller Grösse öffnen ↗</a>
     <button class="btn" id="geoMe" type="button" hidden title="Ihren Standort nur für diesen Ausschnitt abfragen; er wird nicht gespeichert">Mein Standort</button>
     </div>
   </header>
@@ -324,6 +328,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
             <button class="btn" id="linkBtn" type="button">Link kopieren</button>
             <button class="btn" id="qrBtn" type="button">QR-Code</button>
           </div>
+          <button class="btn" id="embedBtn" type="button" title="iframe-Code für die Website der Gemeinde, des Museums oder der Schule – zeigt diesen Ausschnitt">Einbetten (Code für Website)</button>
           <div class="two-col">
             <button class="btn" id="to3d" type="button">Im 3D-Flug</button>
             <a class="btn" id="to2d" href="karte-2d.html">In 2D-Karte</a>
@@ -372,6 +377,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   /* Kiosk für Ausstellungen (?kiosk=1): ohne Navigation, Export und Links nach aussen; der Zeitraffer läuft in Schleife,
      nach zwei Minuten ohne Berührung beginnt die Seite wieder im Ausgangszustand */
   const KIOSK = new URLSearchParams(location.search).get('kiosk') === '1';
+  const EMBED = new URLSearchParams(location.search).get('embed') === '1' && !KIOSK;
+  if (EMBED) document.documentElement.classList.add('embed');
   if (KIOSK) {
     document.documentElement.classList.add('kiosk');
     let touched = false, idleT = 0;
@@ -1704,6 +1711,22 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     try { await navigator.clipboard.writeText(url); $('status').textContent = 'Link zu diesem Zeitraffer kopiert.'; }
     catch (e) { window.prompt('Link zu diesem Zeitraffer:', url); }
   });
+
+  /* Einbetten: iframe-Code mit diesem Ausschnitt (Werte aus permalink(), als Attribut maskiert) */
+  $('embedBtn').addEventListener('click', async () => {
+    const esc = t => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    const src = permalink().replace('?', '?embed=1&');
+    const code = `<iframe src="${esc(src)}" title="${esc('Zeitraffer von oben – ' + st.title)}" width="100%" height="720" style="border:0;max-width:100%" loading="lazy" allow="fullscreen"></iframe>`;
+    try { await navigator.clipboard.writeText(code); $('status').textContent = 'Code kopiert – auf der Website als HTML einfügen. Die Quelle © swisstopo bleibt sichtbar.'; }
+    catch (e) { window.prompt('Code für die Website:', code); }
+  });
+  /* eingebettet: Link zur vollen Ansicht mit dem aktuellen Ausschnitt */
+  if (EMBED) {
+    const fl = $('fullLink'); fl.hidden = false;
+    const upd = () => { fl.href = permalink(); };
+    fl.addEventListener('pointerdown', upd); fl.addEventListener('focus', upd);
+    setTimeout(upd, 0);
+  }
 
   /* Zitiervorschlag der Bildreihe (wie in methodik.html#zitieren): Ort, erster bis letzter Stand, Mitte LV95, Ebenen, Link, Abrufdatum */
   if (CAN_SHARE) $('citeBtn').textContent = 'Zitiervorschlag teilen';

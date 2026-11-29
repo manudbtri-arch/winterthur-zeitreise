@@ -428,3 +428,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Gemeinden: 2D-Karte einbettbar – Knopf «Einbetten (Code für Website)» kopiert einen iframe-Code mit `?embed=1`; eingebettet ist die Steuerung eingeklappt, ohne Navigation, mit Link «In voller Grösse öffnen», und das Mausrad zoomt erst nach einem Klick in die Karte.
 - [x] Museen: 2D-Karte im Kiosk – nach 30 Sekunden ohne Berührung spielt der Zeitregler in Schleife ab, damit die Station von sich aus zeigt, was sie kann.
 - [x] Produktseite, README und Methodik: Einbetten der 2D-Karte beschreiben.
+
+## 72. Zeitraffer auf Websites und Lernplattformen
+- [x] Gemeinden und Museen: Zeitraffer einbettbar – Knopf «Einbetten (Code für Website)» kopiert einen iframe-Code mit `?embed=1`; eingebettet nur Bühne, Abspielen, Darstellung und Epochen-Streifen, mit Link «In voller Grösse öffnen».
+- [ ] Produktseite, README und Methodik: Einbetten des Zeitraffers beschreiben.
+- [ ] Schulen: Unterrichtsseite – kurzer Hinweis, wie 2D-Karte und Zeitraffer mit dem iframe-Code in eine Lernplattform eingebunden werden.
