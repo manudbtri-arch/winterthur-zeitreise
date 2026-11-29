@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-29
+- 3D-Flug: Sprunglink «Zum Menü» als erstes Tab-Ziel (nicht eingebettet und nicht im Kiosk); Tab gibt den Fokus durch das Menü weiter, bei geschlossenem Menü öffnet es die erste Tab-Taste, Esc schliesst es; beim Gehen mit gefangener Maus schaltet Tab das Menü wie bisher um. Methodik und Unterrichtsseite nachgeführt.
 - 3D-Flug: Kurze Meldungen («kopiert», «gespeichert», Fluggeschwindigkeit) gehen zusätzlich an einen dauerhaft vorhandenen Statusbereich, damit Bildschirmleser sie zuverlässig ansagen; Methodik nachgeführt.
 - Produktseite und Unterrichtsseite: BibTeX und RIS-Datei für die Literaturverwaltung in allen drei Ansichten erwähnt.
 - 2D-Karte im Kiosk: Verlangt das Gerät «Bewegung reduzieren», spielt der Zeitregler im Leerlauf nicht von selbst ab; Methodik und README nennen dies und «RIS herunterladen» in allen Ansichten.

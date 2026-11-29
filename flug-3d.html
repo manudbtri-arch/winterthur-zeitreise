@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="flug-3d.css">
 </head>
 <body class="intro-on">
+<a class="skip" id="skipMenu" href="#panel">Zum Menü</a>
 <div id="scene" role="region" aria-label="3D-Ansicht"></div>
 <div id="cross" hidden></div>
 <div class="hud" id="hud">Lädt …</div>
@@ -1610,6 +1611,7 @@ const closeIntro = () => { $('intro').classList.add('off'); document.body.classL
 
 /* Einbettungsmodus (?embed=1): ohne Startbildschirm, Menü eingeklappt, Knopf für das Vollbild */
 if (new URLSearchParams(location.search).get('embed') === '1') {
+  $('skipMenu').hidden = true;
   closeIntro();
   setPanel(false);
   $('openFull').hidden = false;
@@ -1890,6 +1892,19 @@ function setPanel(show){
   $('pill').hidden = show;
 }
 $('pill').addEventListener('click', () => setPanel(true));
+/* Tastatur: Menü öffnen und Fokus auf das Suchfeld bzw. das erste Bedienelement */
+function focusMenu(){
+  closeIntro(); setPanel(true);
+  const f = $('q').offsetParent !== null ? $('q') : [...$('panel').querySelectorAll('input, button, select, a[href], summary')].find(el => !el.disabled && el.tabIndex >= 0 && el.offsetParent !== null);
+  if (f) f.focus({preventScroll: true});
+}
+$('skipMenu').addEventListener('click', e => { e.preventDefault(); focusMenu(); });
+/* Fokus landet im geschlossenen Menü (Tab von aussen): Menü öffnen; Esc im Menü schliesst es wieder */
+$('panel').addEventListener('focusin', () => { if ($('panel').classList.contains('off')) setPanel(true); });
+$('panel').addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  setPanel(false); if (document.activeElement) document.activeElement.blur();
+});
 /* Handy: Seitenleiste als unteres Blatt, halb oder ganz offen */
 $('sheetSize').addEventListener('click', () => {
   const full = $('panel').classList.toggle('full');
@@ -1933,7 +1948,15 @@ document.addEventListener('mousemove', e => {
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
   if (e.key === 'Escape' && !$('info').hidden) { $('info').hidden = true; }
-  if (e.code === 'Tab') { e.preventDefault(); setPanel($('panel').classList.contains('off')); return; }
+  /* Tab: beim Gehen mit gefangener Maus Menü ein/aus; sonst gewöhnliche Tastaturbedienung (Fokus weitergeben),
+     bei geschlossenem Menü öffnet die erste Tab-Taste das Menü und setzt den Fokus hinein */
+  if (e.code === 'Tab') {
+    if (locked) { e.preventDefault(); setPanel($('panel').classList.contains('off')); return; }
+    const a = document.activeElement;
+    const free = !a || a === document.body || a === canvas || $('scene').contains(a);
+    if (free && $('panel').classList.contains('off') && !document.body.classList.contains('intro-on')) { e.preventDefault(); focusMenu(); }
+    return;
+  }
   keys[e.code] = true;
   if (e.code === 'KeyF') setMode(!walk);
   if (e.code === 'KeyI') { speedIdx = Math.min(SPEEDS.length - 1, speedIdx + 1); toast(`Fluggeschwindigkeit ${SPEEDS[speedIdx]}×`); }
@@ -2875,6 +2898,7 @@ function kioskStop(){
 }
 if (KIOSK) {
   document.body.classList.add('kiosk');
+  $('skipMenu').hidden = true;
   closeIntro();
   /* Bildschirm wach halten (Screen Wake Lock), wo der Browser es kann; nach Rückkehr ins Fenster neu anfordern */
   if ('wakeLock' in navigator) {
