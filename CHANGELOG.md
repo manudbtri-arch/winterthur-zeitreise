@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- Zeitraffer am Computer: Tasten + / − sowie Ctrl + Mausrad bzw. die Zwei-Finger-Geste auf dem Trackpad über dem Bild ändern den Ausschnitt um eine Stufe; das normale Mausrad scrollt weiter die Seite.
 - Unterrichtsseite (Auftrag 8) und Methodik (Zeitraffer): Einzelbild «Dieses Bild speichern (PNG)» und Zoom mit zwei Fingern beschrieben.
 - Zeitraffer auf dem Handy: Zwei Finger auseinander- bzw. zusammenziehen holt den Ausschnitt näher heran bzw. zeigt mehr Umgebung (wie + / −); Ziehen mit einem Finger verschiebt ihn wie bisher.
 - Zeitraffer: Neuer Knopf «Dieses Bild speichern (PNG)» speichert den gezeigten Stand bzw. den Vorher/Jetzt-Vergleich mit Jahr, Massstab, Nordpfeil, Mitte in LV95, Quelle und Abrufdatum (auf dem Handy über Teilen).

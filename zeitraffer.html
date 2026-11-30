@@ -1603,7 +1603,23 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     if (e.code === 'Space' && st.mode !== 'cmp') { e.preventDefault(); if (st.playing) pause(); else play(); }
     if (e.key === 'ArrowLeft' && st.mode !== 'cmp') { e.preventDefault(); $('prevBtn').click(); }
     if (e.key === 'ArrowRight' && st.mode !== 'cmp') { e.preventDefault(); $('nextBtn').click(); }
+    /* + / −: Ausschnitt näher heran bzw. weiter weg (wie die Knöpfe im Bild) */
+    if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key === '+' || e.key === '-' || e.key === '−')) { e.preventDefault(); changeZoom(st.z + (e.key === '+' ? 1 : -1)); }
   });
+  /* Ctrl + Mausrad bzw. Zwei-Finger-Geste auf dem Trackpad über dem Bild: zoomen, höchstens eine Stufe pro Geste;
+     ohne Ctrl scrollt das Mausrad wie gewohnt die Seite */
+  let wheelSum = 0, wheelLock = 0;
+  stageCv.addEventListener('wheel', e => {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    const now = performance.now();
+    if (now < wheelLock) return;
+    wheelSum += e.deltaY;
+    if (Math.abs(wheelSum) >= 40) {
+      changeZoom(st.z + (wheelSum < 0 ? 1 : -1));
+      wheelSum = 0; wheelLock = now + 450;
+    }
+  }, {passive: false});
 
   /* Export: Liste der gezeigten Stände als CSV (zum Zitieren der Bildreihe) */
   $('csvBtn').addEventListener('click', () => {

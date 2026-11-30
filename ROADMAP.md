@@ -562,6 +562,6 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Schulen und Forschung: Unterrichtsseite (Auftrag «Der Ort aus der Luft») und Methodik – Einzelbild und Zoom mit zwei Fingern im Zeitraffer nennen.
 
 ## 97. Zeitraffer: zoomen wie in einer Karten-App
-- [ ] Computer: Zeitraffer – Tasten + / − sowie Ctrl + Mausrad bzw. Zwei-Finger-Geste auf dem Trackpad über dem Bild vergrössern bzw. verkleinern den Ausschnitt; normales Mausrad scrollt weiter die Seite.
+- [x] Computer: Zeitraffer – Tasten + / − sowie Ctrl + Mausrad bzw. Zwei-Finger-Geste auf dem Trackpad über dem Bild vergrössern bzw. verkleinern den Ausschnitt; normales Mausrad scrollt weiter die Seite.
 - [ ] Handy und Computer: Zeitraffer – Doppeltippen bzw. Doppelklick ins Bild rückt diese Stelle in die Mitte und holt sie eine Stufe näher.
 - [ ] Statuszeile, Methodik und Unterrichtsseite: Zoom-Tasten und Doppeltippen im Zeitraffer nennen.
