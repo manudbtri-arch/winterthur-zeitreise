@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- 2D-Karte auf dem Handy: Wischen über Jahreszahl oder Kartenname geht im Zeitregler ein Jahr vor (nach links) bzw. zurück (nach rechts).
 - 3D-Flug auf dem Handy: Wischen über Jahreszahl oder Kartenname wechselt zur nächsten (nach links) bzw. vorherigen Kartenausgabe (nach rechts), nach 1940 zu «Heute».
 - 3D-Flug: Bild auf / Bild ab (Präsentations-Fernbedienung) springen zur vorherigen bzw. nächsten Kartenausgabe und nach 1940 zu «Heute»; in Hilfe, Methodik und Unterrichtsseite beschrieben.
 - Rundblick-Videos: Quer, Hochformat und 360°-Video für Winterthur erfolgreich erzeugt; die Quellenzeile im Bild nennt jetzt die öffentliche Adresse statt «localhost».

@@ -527,4 +527,6 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 90. Fernbedienung im 3D-Flug, Handy, Forschung
 - [x] Museen und Schulen: 3D-Flug – Bild auf / Bild ab (Präsentations-Fernbedienung) springen zur vorherigen bzw. nächsten Kartenausgabe, nach 1940 zu «Heute»; Hilfe, Methodik und Unterrichtsseite nachgeführt.
 - [x] Handy: 3D-Flug – Wischen nach links/rechts über Jahreszahl oder Kartenname wechselt zur nächsten bzw. vorherigen Kartenausgabe (nach 1940 «Heute»); in der Gestenübersicht erklärt.
-- [ ] Forschung: Methodik – Abschnitt «Grenzen der Daten» (Baujahr im GWR teils geschätzt oder Periode, Siegfriedkarte generalisiert, Nachbauten vereinfacht) mit Quellen.
+- [x] Forschung: Methodik – Abschnitt «Grenzen der Daten». – war bereits vorhanden (Abschnitte 4 «Genauigkeit» und 5 «Bekannte Grenzen»: Bauperiode, Kartenstand, Fehlklötze, geschätzte Höhen); nichts ergänzt.
+- [x] Handy: 2D-Karte – Wischen über Jahreszahl oder Kartenname geht ein Jahr vor (nach links) bzw. zurück (nach rechts).
+- [ ] Schulen und Methodik: Wischgesten über die Jahreszahl (3D-Flug, 2D-Karte) auf Unterrichtsseite und in der Methodik nennen.

@@ -723,6 +723,18 @@ document.addEventListener('keydown', e => {
   e.preventDefault();
   $(e.key === 'PageUp' ? 'prev' : 'next').click();
 });
+/* Handy: über Jahreszahl oder Kartenname wischen – nach links ein Jahr vor, nach rechts ein Jahr zurück */
+for (const id of ['yBig', 'yLbl']) {
+  const el = $(id), sw = {id: null, x: 0, y: 0};
+  el.style.touchAction = 'pan-y'; el.style.userSelect = 'none';
+  el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { sw.id = e.pointerId; sw.x = e.clientX; sw.y = e.clientY; } });
+  el.addEventListener('pointerup', e => {
+    if (e.pointerId !== sw.id) return; sw.id = null;
+    const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > 1.5 * Math.abs(dy) && !$('tYear').disabled) $(dx < 0 ? 'next' : 'prev').click();
+  });
+  el.addEventListener('pointercancel', () => { sw.id = null; });
+}
 /* Blick von Süden auf einen Punkt (Kartenmitte oder Punkt aus dem Lage-Fenster) im 3D-Flug */
 async function go3d(c, btn, pin){
   const [E, N] = toLV95(c.lng, c.lat);
