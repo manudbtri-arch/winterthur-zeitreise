@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- Methodik: Abschnitt «Im Browser gespeichert» nennt, von welchen Diensten Karten, Suche und Daten (geo.admin.ch) sowie die Bibliotheken (jsDelivr, unpkg) geladen werden.
 - Produktseite: Die «Häufigen Fragen» stehen zusätzlich als strukturierte Daten (schema.org FAQPage) im Kopf der Seite.
 - Unterrichtsseite: Hinweis «Anmeldung und Datenschutz» – woher Karten und Daten geladen werden, was im Browser bleibt und wo steht, wie man es auf geteilten Schulgeräten löscht.
 - Unterrichtsseite: «Vorführen am Beamer» nennt Pos1 / Ende in 3D-Flug, 2D-Karte und Zeitraffer.
