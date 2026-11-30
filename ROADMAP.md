@@ -545,3 +545,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Gemeinden und Museen: Produktseite – Abschnitt «Häufige Fragen» (aufklappbar) zu Installation, Handy, Datenquellen und Grenzen, Einbetten und Kiosk, mit Links auf die Methodik.
 - [x] Museen und Schulen: Zeitraffer – Pos1 / Ende zeigen den ersten bzw. letzten Stand (wie Bild auf / Bild ab); in der Methodik nennen.
 - [x] Schulen: 2D-Karte – Pos1 / Ende setzen den Zeitregler auf das früheste bzw. späteste Jahr (wie Bild auf / Bild ab); in der Methodik nennen.
+
+## 94. Anfang und Ende im 3D-Flug, Fragen der Lehrpersonen
+- [x] Museen und Schulen: 3D-Flug – Pos1 / Ende springen zur ersten Kartenausgabe bzw. zu «Heute» (wie Bild auf / Bild ab); Hilfe, Tastenstreifen und Methodik nachführen.
+- [ ] Schulen: Unterrichtsseite – «Vorführen am Beamer» um Pos1 / Ende ergänzen.
+- [ ] Schulen: Unterrichtsseite – kurze «Häufige Fragen» für Lehrpersonen (Geräte, Anmeldung, Datenschutz, Drucken), aufklappbar und im Druck offen.

@@ -205,7 +205,7 @@
   <div><b>I</b>/<b>U</b> Flugtempo 1–100× · <b>J</b> Fernsicht</div>
   <div><b>M</b> Karte · <b>F3</b> Koordinaten · <b>B</b> Look · <b>N</b> Norden</div>
   <div><b>P</b> Bild mit Quellenangabe speichern · <b>L</b> Messen</div>
-  <div><b>Bild ↑</b>/<b>Bild ↓</b> Kartenausgabe zurück/vor</div>
+  <div><b>Bild ↑</b>/<b>Bild ↓</b> Kartenausgabe zurück/vor · <b>Pos1</b>/<b>Ende</b> erste/Heute</div>
   <div><b>Klick</b> auf ein Haus oder einen Marker: Infos</div>
   <div><b>Tab</b> Menü · <b>Esc</b> Maus freigeben · <b>H</b> alle Tasten</div>
 </div>
@@ -2042,12 +2042,14 @@ function stepEdition(dir){
   tl.addEventListener('pointercancel', () => { sw.id = null; });
 }
 document.addEventListener('keydown', e => {
-  if ((e.key !== 'PageUp' && e.key !== 'PageDown') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if ((e.key !== 'PageUp' && e.key !== 'PageDown' && e.key !== 'Home' && e.key !== 'End') || e.altKey || e.ctrlKey || e.metaKey) return;   /* Pos1 / Ende: erste Kartenausgabe bzw. «Heute» */
   const a = e.target;
+  if ((e.key === 'Home' || e.key === 'End') && a === $('yr')) return;   /* im Zeitregler wie gewohnt: frühestes bzw. spätestes Jahr */
   if (a && a !== $('yr') && (a.tagName === 'INPUT' || a.tagName === 'SELECT' || a.tagName === 'TEXTAREA' || a.isContentEditable)) return;
   if (a && ($('panel').contains(a) || $('info').contains(a))) return;   /* im Menü und in der Infokarte blättern sie wie gewohnt */
   if (!$('mapov').hidden || !$('helpDlg').hidden || !$('embedDlg').hidden || !$('qrDlg').hidden) return;
-  if (stepEdition(e.key === 'PageDown' ? 1 : -1)) e.preventDefault();
+  const dir = e.key === 'PageDown' ? 1 : e.key === 'PageUp' ? -1 : e.key === 'End' ? 99 : -99;
+  if (stepEdition(dir)) e.preventDefault();
 });
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
@@ -2144,7 +2146,7 @@ const HELP = COARSE ? [
   ['Shift', 'rennen'], ['F', 'Fliegen oder Gehen'], ['I / U', 'Flugtempo schneller / langsamer (1–100×)'],
   ['J', 'Fernsicht an/aus'], ['M', 'grosse Karte mit Teleport'], ['N', 'Blick nach Norden'],
   ['L', 'Messen (zwei Punkte anklicken)'], ['P', 'Bild mit Quellenangabe speichern'], ['B', 'Minecraft-Look'],
-  ['F3', 'Koordinaten'], ['Bild auf / Bild ab', 'vorherige / nächste Kartenausgabe, nach 1940 «Heute» (Präsentations-Fernbedienung)'], ['Klick auf Haus oder Marker', 'Infokarte, mit Lage in LV95 zum Kopieren · «Angaben kopieren»: Adresse, Baujahr, Quelle bzw. bei einer Geschichte Zeitraum, Quelle, Direktlink'], ['Orte mit Geschichten', 'Reiter «Ort»: Winterthur, Basel oder Grindelwald mit Rundgang'], ['Blaue Markierung', 'Punkt aus dem Link (pin=), Klick zeigt die Lage'], ['Mein Standort', 'Knopf im Reiter «Ort»: an den eigenen Standort springen'], ['Reiter «Export»', '«Zitiervorschlag kopieren»: Ort, Jahr, Kartenstand, Link und Abrufdatum für Bericht oder Arbeit'], ['Tab', 'Menü ein/aus'],
+  ['F3', 'Koordinaten'], ['Bild auf / Bild ab', 'vorherige / nächste Kartenausgabe, nach 1940 «Heute» (Präsentations-Fernbedienung)'], ['Pos1 / Ende', 'erste Kartenausgabe (1880) / «Heute»'], ['Klick auf Haus oder Marker', 'Infokarte, mit Lage in LV95 zum Kopieren · «Angaben kopieren»: Adresse, Baujahr, Quelle bzw. bei einer Geschichte Zeitraum, Quelle, Direktlink'], ['Orte mit Geschichten', 'Reiter «Ort»: Winterthur, Basel oder Grindelwald mit Rundgang'], ['Blaue Markierung', 'Punkt aus dem Link (pin=), Klick zeigt die Lage'], ['Mein Standort', 'Knopf im Reiter «Ort»: an den eigenen Standort springen'], ['Reiter «Export»', '«Zitiervorschlag kopieren»: Ort, Jahr, Kartenstand, Link und Abrufdatum für Bericht oder Arbeit'], ['Tab', 'Menü ein/aus'],
   ['Esc', 'Maus freigeben, Infokarte oder Fenster schliessen'], ['H', 'diese Übersicht']
 ];
 function showHelp(){
