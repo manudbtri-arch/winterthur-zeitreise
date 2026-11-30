@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- Zeitraffer: Neuer Knopf «Dieses Bild speichern (PNG)» speichert den gezeigten Stand bzw. den Vorher/Jetzt-Vergleich mit Jahr, Massstab, Nordpfeil, Mitte in LV95, Quelle und Abrufdatum (auf dem Handy über Teilen).
 - Zeitraffer: Die Statuszeile nennt neben der Leertaste auch Pfeiltasten und Pos1 / Ende.
 - Methodik: Abschnitt «Im Browser gespeichert» nennt, von welchen Diensten Karten, Suche und Daten (geo.admin.ch) sowie die Bibliotheken (jsDelivr, unpkg) geladen werden.
 - Produktseite: Die «Häufigen Fragen» stehen zusätzlich als strukturierte Daten (schema.org FAQPage) im Kopf der Seite.

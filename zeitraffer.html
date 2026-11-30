@@ -326,6 +326,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
         <p class="grp-title">Speichern &amp; Weiterführen</p>
         <div class="stack">
           <button class="btn primary" id="pngBtn" type="button">Epochen-Streifen als Bild (PNG)</button>
+          <button class="btn" id="shotBtn" type="button" title="Das gezeigte Bild (bzw. den Vorher/Jetzt-Vergleich) mit Jahr, Massstab, Nordpfeil, Quelle und Abrufdatum – fürs Arbeitsblatt oder den Bericht">Dieses Bild speichern (PNG)</button>
           <button class="btn" id="vidBtn" type="button">Zeitraffer als Video (WebM)</button>
           <button class="btn" id="csvBtn" type="button" title="Jahr, Quelle, Ebene und Zeitstand jedes gezeigten Bilds – zum Zitieren">Liste der Stände (CSV)</button>
           <button class="btn" id="citeBtn" type="button" title="Zitiervorschlag mit Ort, Ständen, Ebenen, Link und Abrufdatum für Bericht oder Arbeit">Zitiervorschlag kopieren</button>
@@ -1653,6 +1654,48 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
         .then(() => { $('status').textContent = 'Epochen-Streifen geteilt.'; })
         .catch(e => { if (!(e && e.name === 'AbortError')) save(); });
     }, 'image/png');
+  });
+
+  /* Export 1b: gezeigtes Bild (bzw. Vorher/Jetzt-Vergleich) als PNG, mit Jahr, Massstab, Nordpfeil (aus der Bühne) und Quellenzeile darunter */
+  $('shotBtn').addEventListener('click', () => {
+    const fr = st.mode === 'cmp' ? st.frames[st.cmpL] : st.frames[st.activeIdx || 0];
+    const fr2 = st.mode === 'cmp' ? st.frames[st.cmpR] : null;
+    if (!fr || !fr.ready || (st.mode === 'cmp' && !(fr2 && fr2.ready))) { $('status').textContent = 'Bitte warten, bis das Bild geladen ist.'; return; }
+    drawStage();
+    const foot = 52, out = document.createElement('canvas');
+    out.width = W; out.height = H + foot;
+    const g = out.getContext('2d');
+    g.fillStyle = '#fbfaf7'; g.fillRect(0, 0, out.width, out.height);
+    g.drawImage(stageCv, 0, 0);
+    const [E0, N0] = toLV95(st.lon, st.lat), d0 = new Date();
+    const abg = `${d0.getDate()}.${d0.getMonth() + 1}.${d0.getFullYear()}`;
+    const stand = st.mode === 'cmp' ? `Vorher ${fr.label} (${fr.sub}) · Nachher ${fr2.label} (${fr2.sub})` : `Stand ${fr.label} (${fr.sub})`;
+    g.fillStyle = '#16161a'; g.font = '700 14px Archivo, system-ui, sans-serif';
+    g.fillText(`${st.title} · ${stand}`, 14, H + 21, W - 28);
+    g.fillStyle = '#5a5a5f'; g.font = '400 12px Archivo, system-ui, sans-serif';
+    g.fillText(`Daten: © swisstopo (SWISSIMAGE Zeitreise / Landeskarte-Zeitreihe) · Mitte LV95 ${Math.round(E0)} / ${Math.round(N0)} · Zeitreise Schweiz, abgerufen am ${abg}`, 14, H + 41, W - 28);
+    try {
+      out.toBlob(blob => {
+        if (!blob) { $('status').textContent = 'Bild konnte nicht erstellt werden.'; return; }
+        const slug = (st.spotId && !st.spotId.startsWith('s:') ? st.spotId : st.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const yrs = (st.mode === 'cmp' ? fr.label + '-' + fr2.label : fr.label).replace(/[^0-9a-z-]+/gi, '');
+        const name = `zeitraffer-${slug || 'schweiz'}-${yrs || 'bild'}.png`;
+        const save = () => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob); a.download = name;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+          $('status').textContent = 'Bild als PNG gespeichert (mit Quelle und Abrufdatum).';
+        };
+        /* Handy: über das System-Teilen, wenn der Browser Dateien teilen kann; sonst speichern */
+        let f = null;
+        try { if (matchMedia('(pointer:coarse)').matches && navigator.share && navigator.canShare && window.File) { f = new File([blob], name, {type: 'image/png'}); if (!navigator.canShare({files: [f]})) f = null; } } catch (e) { f = null; }
+        if (!f) { save(); return; }
+        navigator.share({files: [f], title: 'Zeitraffer von oben – ' + st.title})
+          .then(() => { $('status').textContent = 'Bild geteilt.'; })
+          .catch(e => { if (!(e && e.name === 'AbortError')) save(); });
+      }, 'image/png');
+    } catch (e) { $('status').textContent = 'Bild konnte nicht erstellt werden – der Kartendienst hat das Zeichnen nicht erlaubt.'; }
   });
 
   /* Export 2: Zeitraffer direkt als WebM-Video aufnehmen */
