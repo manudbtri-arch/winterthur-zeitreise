@@ -544,4 +544,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 93. Häufige Fragen, Anfang und Ende per Taste
 - [x] Gemeinden und Museen: Produktseite – Abschnitt «Häufige Fragen» (aufklappbar) zu Installation, Handy, Datenquellen und Grenzen, Einbetten und Kiosk, mit Links auf die Methodik.
 - [x] Museen und Schulen: Zeitraffer – Pos1 / Ende zeigen den ersten bzw. letzten Stand (wie Bild auf / Bild ab); in der Methodik nennen.
-- [ ] Schulen: 2D-Karte – Pos1 / Ende setzen den Zeitregler auf das früheste bzw. späteste Jahr (wie Bild auf / Bild ab); in der Methodik nennen.
+- [x] Schulen: 2D-Karte – Pos1 / Ende setzen den Zeitregler auf das früheste bzw. späteste Jahr (wie Bild auf / Bild ab); in der Methodik nennen.

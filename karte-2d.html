@@ -725,6 +725,13 @@ document.addEventListener('keydown', e => {
   e.preventDefault();
   $(e.key === 'PageUp' ? 'prev' : 'next').click();
 });
+/* Pos1 / Ende: Zeitregler auf das früheste bzw. späteste Jahr – unter denselben Bedingungen wie Bild auf / Bild ab, nicht beim Tippen */
+document.addEventListener('keydown', e => {
+  if ((e.key !== 'Home' && e.key !== 'End') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (!$('qrDlg').hidden || $('pTime').hidden || $('tYear').disabled || (e.target.closest && e.target.closest('#panel') && !e.target.closest('#pTime')) || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA' || (e.target.tagName === 'INPUT' && e.target.id !== 'tYear') || e.target.isContentEditable) return;
+  e.preventDefault();
+  if (step(e.key === 'Home' ? -1e4 : 1e4)) showTime();
+});
 /* Handy: über Jahreszahl oder Kartenname wischen – nach links ein Jahr vor, nach rechts ein Jahr zurück */
 for (const id of ['yBig', 'yLbl']) {
   const el = $(id), sw = {id: null, x: 0, y: 0};
