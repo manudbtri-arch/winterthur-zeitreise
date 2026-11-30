@@ -549,4 +549,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 94. Anfang und Ende im 3D-Flug, Fragen der Lehrpersonen
 - [x] Museen und Schulen: 3D-Flug – Pos1 / Ende springen zur ersten Kartenausgabe bzw. zu «Heute» (wie Bild auf / Bild ab); Hilfe, Tastenstreifen und Methodik nachführen.
 - [x] Schulen: Unterrichtsseite – «Vorführen am Beamer» um Pos1 / Ende ergänzen.
-- [ ] Schulen: Unterrichtsseite – kurze «Häufige Fragen» für Lehrpersonen (Geräte, Anmeldung, Datenschutz, Drucken), aufklappbar und im Druck offen.
+- [x] Schulen: Unterrichtsseite – Fragen der Lehrpersonen zu Anmeldung und Datenschutz beantworten. – Geräte und Drucken stehen schon in den «Hinweisen für Lehrpersonen»; statt eines doppelten Frageteils den Punkt «Anmeldung» zu «Anmeldung und Datenschutz» erweitert (Datenquellen, Gespeichertes, Löschen auf geteilten Geräten).

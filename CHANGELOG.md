@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- Unterrichtsseite: Hinweis «Anmeldung und Datenschutz» – woher Karten und Daten geladen werden, was im Browser bleibt und wo steht, wie man es auf geteilten Schulgeräten löscht.
 - Unterrichtsseite: «Vorführen am Beamer» nennt Pos1 / Ende in 3D-Flug, 2D-Karte und Zeitraffer.
 - 3D-Flug: Pos1 / Ende springen zur ersten Kartenausgabe (1880) bzw. zu «Heute»; im Zeitregler selbst gehen sie wie gewohnt zum frühesten bzw. spätesten Jahr; Tastenstreifen, Hilfe und Methodik nachgeführt.
 - 2D-Karte: Pos1 / Ende setzen den Zeitregler auf das früheste bzw. späteste Jahr des Kartenwerks (nicht in der übrigen Seitenleiste und nicht beim Tippen); in der Methodik beschrieben.
