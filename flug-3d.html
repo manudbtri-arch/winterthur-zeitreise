@@ -2766,7 +2766,8 @@ scene.preRender.addEventListener(() => {
   const local = new C.Cartesian3(-Math.sin(h) * Math.cos(p) * r, -Math.cos(h) * Math.cos(p) * r, -Math.sin(p) * r);
   camera.setView({destination: C.Matrix4.multiplyByPoint(vid.ctr, local, new C.Cartesian3()), orientation: {heading: h, pitch: p, roll: 0}});
 });
-const tourCredit = () => `${vid.label} · © swisstopo, BFS GWR · ${location.host}${location.pathname.replace(/[^/]*$/, '')}`;
+/* Adresse der Seite; im Render-Modus die öffentliche Adresse (die Aufnahme läuft lokal) */
+const tourCredit = () => `${vid.label} · © swisstopo, BFS GWR · ${vid.render && vid.render.site ? vid.render.site.replace(/^https?:\/\//, '') : location.host + location.pathname.replace(/[^/]*$/, '')}`;
 /* Video: jedes gerenderte Bild in die Videoleinwand kopieren (Ausschnitt im gewählten Format) und beschriften */
 scene.postRender.addEventListener(() => {
   if (!vid.on || !vid.out || vid.fmt === '360') return;

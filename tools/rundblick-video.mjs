@@ -15,6 +15,7 @@ if (!ort || !['quer', 'hoch', '360'].includes(fmt)) { console.error('Aufruf: nod
 const SITE = process.env.SITE || 'https://manudbtri-arch.github.io/winterthur-zeitreise/';
 /* wait: wie oft je Bild auf fehlende Kacheln gewartet wird (je 150 ms + neues Rendern); mehr = schärfer, aber langsamer */
 const OPT = fmt === '360' ? { fps: 4, scale: 2, face: 1024, width360: 3840, height360: 120, wait: 1 } : { fps: 24, scale: 1, wait: 2 };
+OPT.site = SITE;
 const VIEW = fmt === '360' ? { width: 1024, height: 1024 } : fmt === 'hoch' ? { width: 720, height: 1280 } : { width: 1280, height: 720 };
 const base = `${ort.id}-rundblick-${fmt === '360' ? '360-vr' : fmt === 'hoch' ? '9x16' : '16x9'}`;
 const frameDir = path.join(outDir, base + '-bilder');

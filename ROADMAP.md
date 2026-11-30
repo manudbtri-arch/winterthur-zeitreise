@@ -479,7 +479,7 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Echtes 360°-Video (VR): sechs Würfelseiten je Bild, umgerechnet in ein Rundumbild 3840×1920, mit 360°-Angaben (google/spatial-media).
 - [x] Testlauf Winterthur quer: erfolgreich, 552 Bilder in 78 Minuten.
 - [ ] (Manuel) Testvideo Winterthur quer im Artefakt anschauen (Lauf 46321460616) und Qualität beurteilen.
-- [ ] 360°-Video testen (Winterthur, Format `360`) und Vorschau im Zweig «rundblick-vorschau» prüfen.
+- [x] 360°-Video getestet (Winterthur): Rundumbild ohne sichtbare Nähte, Horizont durchgehend; Vorschau im Zweig «rundblick-vorschau».
 - [ ] (Manuel) YouTube-Zugang nach `YOUTUBE.md` einrichten (Google-Cloud-Projekt, OAuth-Client, drei Secrets) und einen Upload mit `private` prüfen.
 - [ ] (Manuel) Entscheiden, ob monatlich automatisch hochgeladen wird (Variable `YOUTUBE_STATUS`), und ob die Prüfung durch Google für öffentliche Uploads beantragt wird.
 

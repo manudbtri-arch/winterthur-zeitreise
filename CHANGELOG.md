@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- Rundblick-Videos: Quer, Hochformat und 360°-Video für Winterthur erfolgreich erzeugt; die Quellenzeile im Bild nennt jetzt die öffentliche Adresse statt «localhost».
 - Unterrichtsseite: Hinweis «Vorführen am Beamer» (Fernbedienung, Massstabsleiste); Methodik nennt Bild auf / Bild ab in 2D-Karte und Zeitraffer.
 - Zeitraffer: Bild auf / Bild ab (Präsentations-Fernbedienung) zeigen den vorherigen bzw. nächsten Stand – im Kiosk, im Vollbild oder wenn Bild oder Abspielleiste den Fokus haben.
 - 2D-Karte: Bild auf / Bild ab (Präsentations-Fernbedienung) gehen im Zeitregler ein Jahr zurück bzw. vor; in der übrigen Seitenleiste blättern sie wie gewohnt.
