@@ -626,6 +626,24 @@ function showLV(ll){
   g3.addEventListener('click', () => go3d(ll, g3, true));
   box.append(b, p, q, c, document.createElement('br'), lk, document.createElement('br'), g3);
   const pop = L.popup({maxWidth: 300}).setLatLng(ll).setContent(box).openOn(map);
+  /* Gemeinde am Punkt (swissBOUNDARIES3D, heutiger Stand; im Januar ersatzweise Vorjahr), kommt nach, wenn verfügbar; Name nur als Text */
+  (async () => {
+    const env = [E - 500, N - 500, E + 500, N + 500].join(','), yr = new Date().getFullYear();
+    for (const y of [yr, yr - 1]) {
+      const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 5000);
+      try {
+        const u = `https://api3.geo.admin.ch/rest/services/api/MapServer/identify?geometry=${E},${N}&geometryType=esriGeometryPoint&sr=2056`
+          + `&layers=all:ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill&tolerance=0&mapExtent=${env}&imageDisplay=1000,1000,96&returnGeometry=false&lang=de&timeInstant=${y}`;
+        const r = ((await (await fetch(u, {signal: ac.signal})).json()).results || [])[0];
+        const nm = r && r.attributes && r.attributes.gemname;
+        if (typeof nm === 'string' && nm.trim()) {
+          const gm = document.createElement('small'); gm.textContent = `Gemeinde: ${nm.trim()} (swissBOUNDARIES3D, Stand ${y})`;
+          q.before(gm); return;
+        }
+        if (r) return;
+      } catch (e) { return; } finally { clearTimeout(tm); }
+    }
+  })();
   /* Geländehöhe über Meer (Höhendienst geo.admin.ch, swissALTI3D), kommt nach, wenn verfügbar */
   (async () => {
     const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 4000);

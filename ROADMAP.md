@@ -511,3 +511,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Schulen: 2D-Karte – «Bild speichern (PNG)» zeichnet einen Massstabsbalken (runde Länge in m/km) unten rechts ins Kartenbild.
 - [x] Handy: 2D-Karte und Zeitraffer – leeres Suchfeld zeigt die zuletzt gewählten Orte, gemeinsam mit dem 3D-Flug (nur im Browser, «Liste löschen», nicht im Kiosk).
 - [x] Methodik und README: Massstabsbalken im Kartenbild und gemeinsame Ortsliste nachführen.
+
+## 88. Gemeinde am Punkt, Suche hörbar
+- [x] Forschung und Gemeinden: 2D-Karte – das Lage-Fenster (Rechtsklick, «Lage der Kartenmitte») nennt die Gemeinde am Punkt (swissBOUNDARIES3D, heutiger Stand).
+- [ ] Barrierefreiheit: Ortssuche in 3D-Flug, 2D-Karte und Zeitraffer sagt die Anzahl Treffer bzw. «keine Treffer» an (Bildschirmleser).
+- [ ] Methodik: Gemeinde im Lage-Fenster und angesagte Suchtreffer beschreiben.

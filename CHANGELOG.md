@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- 2D-Karte: Das Lage-Fenster (Rechtsklick, langes Drücken, «Lage der Kartenmitte») nennt die Gemeinde am Punkt nach swissBOUNDARIES3D mit Stand.
 - Methodik und README: Massstabsbalken im Kartenbild der 2D-Karte und gemeinsame Liste der zuletzt gesuchten Orte beschrieben.
 - 2D-Karte und Zeitraffer: Das leere Suchfeld zeigt die zuletzt gewählten Orte, gemeinsam mit dem 3D-Flug (mit Art des Treffers, «Liste löschen», nicht im Kiosk); Hilfsdatei `t.js` aus dem Repository entfernt.
 - 2D-Karte: «Bild speichern (PNG)» zeichnet einen Massstabsbalken mit runder Länge (m/km) unten rechts ins Kartenbild.
