@@ -1384,8 +1384,31 @@ $('build').addEventListener('click', () => { buildToken++; for (const [k, c] of 
 
 /* ---------- Ortssuche ganze Schweiz (geo.admin.ch) ---------- */
 const plain = t => String(t || '').replace(/<[^>]+>/g, '').replace(/^[a-z_]+_\s*/, '').trim();
+/* Zuletzt gewählte Orte (bis fünf): nur Name und Lage, nur in diesem Browser gespeichert; im Kiosk nichts */
+const RECENT_K = 'zr-orte';
+function loadRecent(){
+  if (KIOSK) return [];
+  try {
+    const a = JSON.parse(localStorage.getItem(RECENT_K) || '[]');
+    return (Array.isArray(a) ? a : []).filter(it => it && typeof it.name === 'string' && it.name.trim() && it.lon > 5.5 && it.lon < 11 && it.lat > 45.5 && it.lat < 48)
+      .slice(0, 5).map(it => ({name: it.name.slice(0, 120), kind: 'Zuletzt gesucht', lon: +it.lon, lat: +it.lat}));
+  } catch (e) { return []; }
+}
+function saveRecent(it){
+  if (KIOSK || it.clear) return;
+  try {
+    const a = [{name: it.name, lon: it.lon, lat: it.lat}, ...loadRecent().filter(x => x.name !== it.name).map(x => ({name: x.name, lon: x.lon, lat: x.lat}))];
+    localStorage.setItem(RECENT_K, JSON.stringify(a.slice(0, 5)));
+  } catch (e) {}
+}
 function attachSearch(inp, list, onPick){
-  let timer, items = [], sel = -1;
+  let timer, items = [], sel = -1, recent = false;
+  /* leeres Suchfeld: zuletzt gewählte Orte und «Liste löschen» */
+  const showRecent = () => {
+    const r = loadRecent();
+    items = r.length ? [...r, {clear: true, name: 'Liste löschen', kind: 'Zuletzt gesuchte Orte von diesem Gerät entfernen'}] : [];
+    recent = true; sel = -1; render();
+  };
   const render = () => {
     list.innerHTML = '';
     items.forEach((it, i) => {
@@ -1398,27 +1421,34 @@ function attachSearch(inp, list, onPick){
     });
     list.hidden = !items.length;
   };
-  const pick = i => { const it = items[i]; if (!it) return; list.hidden = true; inp.value = it.name; inp.blur(); onPick(it); };
+  const pick = i => {
+    const it = items[i]; if (!it) return;
+    if (it.clear) { try { localStorage.removeItem(RECENT_K); } catch (e) {} items = []; render(); toast('Zuletzt gesuchte Orte gelöscht'); return; }
+    list.hidden = true; inp.value = it.name; inp.blur(); saveRecent(it); onPick(it);
+  };
+  inp.addEventListener('focus', () => { if (inp.value.trim().length < 2) showRecent(); });
   inp.addEventListener('input', () => {
     clearTimeout(timer);
     const q = inp.value.trim();
-    if (q.length < 2) { items = []; render(); return; }
+    if (q.length < 2) { showRecent(); return; }
+    recent = false;
     timer = setTimeout(async () => {
       try {
         const u = `https://api3.geo.admin.ch/rest/services/api/SearchServer?searchText=${encodeURIComponent(q)}&type=locations&sr=4326&limit=8`;
         const j = await (await fetch(u)).json();
         const KIND = {gg25: 'Gemeinde', address: 'Adresse', zipcode: 'Postleitzahl', sn25: 'Ort/Flurname', kantone: 'Kanton', district: 'Bezirk', parcel: 'Parzelle', gazetteer: 'Ort'};
-        items = (j.results || []).map(r => ({name: plain(r.attrs.label), kind: KIND[r.attrs.origin] || 'Ort', lon: +r.attrs.lon, lat: +r.attrs.lat}))
+        const found = (j.results || []).map(r => ({name: plain(r.attrs.label), kind: KIND[r.attrs.origin] || 'Ort', lon: +r.attrs.lon, lat: +r.attrs.lat}))
           .filter(it => Number.isFinite(it.lon) && Number.isFinite(it.lat));
-        sel = -1; render();
-      } catch (e) { items = []; render(); }
+        if (inp.value.trim().length < 2) return;   /* inzwischen geleert: zuletzt gesuchte Orte bleiben */
+        items = found; recent = false; sel = -1; render();
+      } catch (e) { if (inp.value.trim().length >= 2) { items = []; render(); } }
     }, 220);
   });
   inp.addEventListener('keydown', e => {
     e.stopPropagation();                        /* WASD beim Tippen nicht als Steuerung werten */
     if (e.key === 'ArrowDown') { sel = Math.min(items.length - 1, sel + 1); render(); e.preventDefault(); }
     if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); render(); e.preventDefault(); }
-    if (e.key === 'Enter') { pick(sel < 0 ? 0 : sel); e.preventDefault(); }
+    if (e.key === 'Enter') { if (!(recent && sel < 0)) pick(sel < 0 ? 0 : sel); e.preventDefault(); }
     if (e.key === 'Escape') { list.hidden = true; }
   });
   inp.addEventListener('blur', () => setTimeout(() => { list.hidden = true; }, 150));

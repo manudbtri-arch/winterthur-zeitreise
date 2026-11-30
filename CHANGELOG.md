@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- 3D-Flug: Das leere Suchfeld (im Menü und auf dem Startbildschirm) zeigt die bis zu fünf zuletzt gewählten Orte; gespeichert werden nur Name und Lage in diesem Browser, «Liste löschen» entfernt sie, im Kiosk wird nichts gespeichert.
 - 2D-Karte: Massstabsleiste in Metern und Kilometern unten rechts (auf dem Handy über der offenen Steuerung), beim Drucken oben rechts auf dem Blatt.
 
 ## 2026-11-29
