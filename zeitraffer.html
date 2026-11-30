@@ -1539,6 +1539,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 
   /* Tastaturkürzel */
   document.addEventListener('keydown', e => {
+    /* Bild auf / Bild ab (Präsentations-Fernbedienung): vorheriger bzw. nächster Stand – im Kiosk, im Vollbild oder wenn Bild bzw. Abspielleiste
+       den Fokus haben (z. B. nach Klick auf «Abspielen»); sonst blättern sie die Seite wie gewohnt */
+    if ((e.key === 'PageUp' || e.key === 'PageDown') && !e.altKey && !e.ctrlKey && !e.metaKey && st.mode !== 'cmp' && $('qrDlg').hidden
+      && (KIOSK || document.fullscreenElement || (e.target.closest && e.target.closest('#playerBox,.viewport')))
+      && !e.target.matches('select,textarea,input:not(#scrubber)')) {
+      e.preventDefault(); $(e.key === 'PageUp' ? 'prevBtn' : 'nextBtn').click(); return;
+    }
     if (e.target.matches('input,select,textarea,button') && e.target.id !== 'scrubber') return;
     if (!$('qrDlg').hidden) return;   /* offenes QR-Fenster: keine Wiedergabe-Tasten */
     if (e.code === 'Space' && st.mode !== 'cmp') { e.preventDefault(); if (st.playing) pause(); else play(); }
