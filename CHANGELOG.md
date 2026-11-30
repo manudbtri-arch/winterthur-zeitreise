@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- Unterrichtsseite (Auftrag 8) und Methodik (Zeitraffer): Einzelbild «Dieses Bild speichern (PNG)» und Zoom mit zwei Fingern beschrieben.
 - Zeitraffer auf dem Handy: Zwei Finger auseinander- bzw. zusammenziehen holt den Ausschnitt näher heran bzw. zeigt mehr Umgebung (wie + / −); Ziehen mit einem Finger verschiebt ihn wie bisher.
 - Zeitraffer: Neuer Knopf «Dieses Bild speichern (PNG)» speichert den gezeigten Stand bzw. den Vorher/Jetzt-Vergleich mit Jahr, Massstab, Nordpfeil, Mitte in LV95, Quelle und Abrufdatum (auf dem Handy über Teilen).
 - Zeitraffer: Die Statuszeile nennt neben der Leertaste auch Pfeiltasten und Pos1 / Ende.
