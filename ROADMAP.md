@@ -538,5 +538,5 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 
 ## 92. Zeitraffer hörbar, weitere Feinheiten
 - [x] Barrierefreiheit: Zeitraffer – die Abspielleiste sagt den gezeigten Stand an (Jahr und Kartenwerk) statt einer Zahl zwischen 0 und 1.
-- [ ] Barrierefreiheit: 3D-Flug – Kartenausgabe-Knöpfe am Zeitregler als Gruppe benennen («Kartenausgaben») und den gewählten Knopf beim Umschalten nachführen.
-- [ ] Forschung: Methodik – im Abschnitt «Links und Parameter» die Tasten Bild auf / Bild ab und die Wischgeste nicht nötig; stattdessen Hinweis, dass `year=` im 3D-Flug auf 1870–1949 begrenzt ist, prüfen und ergänzen.
+- [x] Barrierefreiheit: 3D-Flug – Kartenausgabe-Knöpfe am Zeitregler als Gruppe «Kartenausgaben» benannt (der gewählte Knopf wurde schon nachgeführt).
+- [ ] Forschung: Methodik – im Abschnitt «Links und Parameter» prüfen, ob der gültige Bereich von `year=` im 3D-Flug (1870–1949) genannt ist, sonst ergänzen.
