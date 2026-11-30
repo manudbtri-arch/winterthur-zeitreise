@@ -529,4 +529,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Handy: 3D-Flug – Wischen nach links/rechts über Jahreszahl oder Kartenname wechselt zur nächsten bzw. vorherigen Kartenausgabe (nach 1940 «Heute»); in der Gestenübersicht erklärt.
 - [x] Forschung: Methodik – Abschnitt «Grenzen der Daten». – war bereits vorhanden (Abschnitte 4 «Genauigkeit» und 5 «Bekannte Grenzen»: Bauperiode, Kartenstand, Fehlklötze, geschätzte Höhen); nichts ergänzt.
 - [x] Handy: 2D-Karte – Wischen über Jahreszahl oder Kartenname geht ein Jahr vor (nach links) bzw. zurück (nach rechts).
-- [ ] Schulen und Methodik: Wischgesten über die Jahreszahl (3D-Flug, 2D-Karte) auf Unterrichtsseite und in der Methodik nennen.
+- [x] Schulen und Methodik: Wischgesten über die Jahreszahl (3D-Flug, 2D-Karte) auf Unterrichtsseite und in der Methodik nennen.
