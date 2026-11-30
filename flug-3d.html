@@ -2964,7 +2964,6 @@ async function runTour(fmt, opt = {}){
   if (oldFov !== null) camera.frustum.fov = oldFov;
   vid.on = false; vid.out = null; vid.rec = null; vid.render = null; ctl.enableInputs = !locked;
   btn.textContent = label; for (const b of tourBtns()) b.disabled = (b !== $('rundBtn') && !CAN_VIDEO); $('cmpBtn').disabled = false;
-  const startLink = (() => { camera.setView({destination: was.pos, orientation: {heading: was.hdg, pitch: was.pitch, roll: was.roll}}); return permalink(); })();
   /* Ausgangslage wiederherstellen: Jahr bzw. heute, Kartengrund, Ebenen, Blick und Modus */
   if (was.present) { if (!present) setPresent(true); }
   else {
@@ -2974,7 +2973,9 @@ async function runTour(fmt, opt = {}){
     showLayer(); applyYear(was.year);
   }
   for (const [id, v] of keep) setChk(id, v);
+  camera.setView({destination: was.pos, orientation: {heading: was.hdg, pitch: was.pitch, roll: was.roll}});
   if (was.walk) setMode(true);
+  const startLink = permalink();   /* Link auf den Ausgangsblick (nach dem Wiederherstellen) */
   if (render) return {ok: !vid.cancel, frames, fps: render.fps || 24, ort: placeName, link: startLink, bis: NOW_Y};
   if (!fmt) { toast(vid.cancel ? 'Rundblick abgebrochen' : 'Rundblick fertig'); return; }
   if (vid.cancel || !chunks.length) { toast('Video abgebrochen'); return; }

@@ -60,6 +60,13 @@ if (fmt === '360') {
   if (r.status !== 0 || !fs.existsSync(mp4)) { console.log('Hinweis: 360°-Angaben nicht eingefügt; Datei bleibt ohne Angaben.'); fs.renameSync(raw, mp4); }
   else fs.rmSync(raw);
 }
+/* Vorschau: 8 Bilder gleichmässig über das Video verteilt, als ein Bild (4 × 2) */
+const all = fs.readdirSync(frameDir).filter(f => f.endsWith('.jpg')).sort();
+const pick = Array.from({ length: 8 }, (_, k) => path.join(frameDir, all[Math.min(all.length - 1, Math.round(k * (all.length - 1) / 7))]));
+const tw = fmt === 'hoch' ? 270 : fmt === '360' ? 640 : 480;
+spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...pick.flatMap(f => ['-i', f]),
+  '-filter_complex', pick.map((_, k) => `[${k}:v]scale=${tw}:-2[v${k}]`).join(';') + ';' + pick.map((_, k) => `[v${k}]`).join('') + 'xstack=inputs=8:layout=0_0|w0_0|w0+w1_0|w0+w1+w2_0|0_h0|w0_h0|w0+w1_h0|w0+w1+w2_h0',
+  '-q:v', '3', path.join(outDir, base + '-vorschau.jpg')], { stdio: 'inherit' });
 fs.rmSync(frameDir, { recursive: true, force: true });
 
 /* Titel und Beschreibung für YouTube (mit Quellen) */

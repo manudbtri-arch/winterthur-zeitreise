@@ -8,9 +8,9 @@ GitHub → **Actions** → **Rundblick-Videos** → **Run workflow**:
 - **Formate:** `quer` (16:9, Website, YouTube), `hoch` (9:16, Shorts, Reels, Status), `360` (360°-Video für YouTube VR).
 - **YouTube:** `nein`.
 
-Die fertigen Videos liegen danach unten auf der Seite des Laufs unter **Artifacts** (30 Tage), mit einer JSON-Datei mit Titel, Beschreibung und Quellen.
+Die fertigen Videos liegen danach unten auf der Seite des Laufs unter **Artifacts** (30 Tage), mit einer JSON-Datei mit Titel, Beschreibung und Quellen. Ein Vorschaubild je Video (8 Bilder aus dem Verlauf) steht im Zweig `rundblick-vorschau`.
 
-Dauer (Software-Grafik ohne Grafikkarte): quer oder hoch etwa 30–60 Minuten, 360° etwa 1–3 Stunden je Ort. Bis 4 Videos laufen gleichzeitig.
+Dauer (Software-Grafik ohne Grafikkarte): quer oder hoch etwa 80 Minuten (gemessen: Winterthur quer, 552 Bilder in 78 Minuten), 360° etwa 1–3 Stunden je Ort. Bis 4 Videos laufen gleichzeitig.
 
 ## 2. YouTube-Zugang einrichten (einmalig, nur der Kanalinhaber)
 

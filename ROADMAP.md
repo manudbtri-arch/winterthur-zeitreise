@@ -477,7 +477,9 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Rundblick-Videos automatisch erzeugen: GitHub Action «Rundblick-Videos» rendert den Rundblick mit echtem Cesium Bild für Bild (quer, hoch) und legt MP4 mit Titel, Beschreibung und Quellen als Artefakt ab; monatlich der nächste Ort aus `tools/video-orte.json`.
 - [x] Upload auf YouTube über die YouTube Data API (Secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`), Anleitung in `YOUTUBE.md`.
 - [x] Echtes 360°-Video (VR): sechs Würfelseiten je Bild, umgerechnet in ein Rundumbild 3840×1920, mit 360°-Angaben (google/spatial-media).
-- [ ] (Manuel) Action «Rundblick-Videos» einmal mit Winterthur, Format `quer`, YouTube `nein` starten und das Video im Artefakt anschauen; danach `360` testen.
+- [x] Testlauf Winterthur quer: erfolgreich, 552 Bilder in 78 Minuten.
+- [ ] (Manuel) Testvideo Winterthur quer im Artefakt anschauen (Lauf 46321460616) und Qualität beurteilen.
+- [ ] 360°-Video testen (Winterthur, Format `360`) und Vorschau im Zweig «rundblick-vorschau» prüfen.
 - [ ] (Manuel) YouTube-Zugang nach `YOUTUBE.md` einrichten (Google-Cloud-Projekt, OAuth-Client, drei Secrets) und einen Upload mit `private` prüfen.
 - [ ] (Manuel) Entscheiden, ob monatlich automatisch hochgeladen wird (Variable `YOUTUBE_STATUS`), und ob die Prüfung durch Google für öffentliche Uploads beantragt wird.
 

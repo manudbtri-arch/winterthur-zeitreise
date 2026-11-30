@@ -14,6 +14,9 @@
 - 3D-Flug: Das leere Suchfeld (im Menü und auf dem Startbildschirm) zeigt die bis zu fünf zuletzt gewählten Orte; gespeichert werden nur Name und Lage in diesem Browser, «Liste löschen» entfernt sie, im Kiosk wird nichts gespeichert.
 - 2D-Karte: Massstabsleiste in Metern und Kilometern unten rechts (auf dem Handy über der offenen Steuerung), beim Drucken oben rechts auf dem Blatt.
 
+## 2026-11-30
+- Rundblick-Videos: erster erfolgreicher Lauf (Winterthur quer, 552 Bilder in 78 Minuten); jede Ausführung legt ein Vorschaubild mit 8 Bildern im Zweig «rundblick-vorschau» ab; der Link «Selbst erkunden» in der Beschreibung zeigt wieder den Ausgangsblick.
+
 ## 2026-11-29
 - 2D-Karte: `year=` im Link (z. B. vom Feld «Ihr Ort») zeigt die Siegfriedkarte in diesem Jahr, wenn keine Quelle und kein Jahr (`t`, `y`) angegeben sind; Methodik nachgeführt.
 - Unterrichtsseite: Mit «Ort der Klasse» trägt das gedruckte Arbeitsblatt oben einen QR-Code zum 3D-Flug an diesem Ort, mit dem Link als Text.

@@ -90,3 +90,29 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
           for f in video-out/*.mp4; do node tools/youtube-upload.mjs "$f" "${f%.mp4}.json" "${{ matrix.youtube }}"; done
+  vorschau:
+    # Vorschaubilder (8 Bilder je Video) und Titel/Beschreibung in den Zweig «rundblick-vorschau» legen (ohne Verlauf, wie «bildtest»)
+    needs: video
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rundblick-*
+          path: art
+          merge-multiple: true
+      - name: Vorschau in den Zweig «rundblick-vorschau» legen
+        run: |
+          mkdir -p out
+          cp art/*-vorschau.jpg art/*.json out/ 2>/dev/null || true
+          ls out | grep -q . || { echo "Keine Vorschau vorhanden"; exit 0; }
+          cd out
+          { echo "# Rundblick-Videos: Vorschau"; echo; echo "Lauf: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} (Videos dort unter «Artifacts»)"; echo;
+            for f in *-vorschau.jpg; do echo "## ${f%-vorschau.jpg}"; echo; echo "![${f}](${f})"; echo; done; } > README.md
+          git init -q
+          git checkout -q -b rundblick-vorschau
+          git add -A
+          git -c user.name="Rundblick-Videos" -c user.email="actions@users.noreply.github.com" commit -qm "Vorschau ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" rundblick-vorschau
