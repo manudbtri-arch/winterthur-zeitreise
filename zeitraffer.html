@@ -1381,13 +1381,35 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     const KIND = {gg25:'Gemeinde', address:'Adresse', zipcode:'PLZ', sn25:'Ort/Flurname', kantone:'Kanton', district:'Bezirk', gazetteer:'Ort'};
     const plain = t => String(t || '').replace(/<[^>]+>/g, '').trim();
     let timer, items = [], sel = -1;
+    const RECENT_K = 'zr-orte';   /* zuletzt gewählte Orte, gemeinsam mit 3D-Flug und Zeitraffer bzw. 2D-Karte; nur Name, Art und Lage, nur in diesem Browser */
+    const loadRecent = () => {
+      if (KIOSK) return [];
+      try {
+        const a = JSON.parse(localStorage.getItem(RECENT_K) || '[]');
+        return (Array.isArray(a) ? a : []).filter(it => it && typeof it.name === 'string' && it.name.trim() && it.lon > 5.5 && it.lon < 11 && it.lat > 45.5 && it.lat < 48)
+          .slice(0, 5).map(it => { const kind = typeof it.kind === 'string' && it.kind ? it.kind.slice(0, 30) : 'Ort'; return {name: it.name.slice(0, 120), kind, sub: kind + ' · zuletzt gesucht', lon: +it.lon, lat: +it.lat}; });
+      } catch (e) { return []; }
+    };
+    const saveRecent = it => {
+      if (KIOSK || it.clear) return;
+      try {
+        const a = [it, ...loadRecent().filter(x => x.name !== it.name)].map(x => ({name: x.name, kind: x.kind, lon: x.lon, lat: x.lat}));
+        localStorage.setItem(RECENT_K, JSON.stringify(a.slice(0, 5)));
+      } catch (e) {}
+    };
+    let recent = false;
+    const showRecent = () => {
+      const r = loadRecent();
+      items = r.length ? [...r, {clear: true, name: 'Liste löschen', kind: '', sub: 'Zuletzt gesuchte Orte von diesem Gerät entfernen'}] : [];
+      recent = true; sel = -1; render();
+    };
     const render = () => {
       list.textContent = '';
       items.forEach((it, i) => {
         const li = document.createElement('li');
         li.setAttribute('role', 'option'); li.setAttribute('aria-selected', i === sel);
         li.textContent = it.name;
-        const sm = document.createElement('small'); sm.textContent = it.kind; li.appendChild(sm);
+        const sm = document.createElement('small'); sm.textContent = it.sub || it.kind; li.appendChild(sm);
         li.addEventListener('mousedown', e => { e.preventDefault(); pick(i); });
         list.appendChild(li);
       });
@@ -1395,6 +1417,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     };
     const pick = i => {
       const it = items[i]; if (!it) return;
+      if (it.clear) { try { localStorage.removeItem(RECENT_K); } catch (e) {} items = []; render(); $('status').textContent = 'Zuletzt gesuchte Orte gelöscht.'; return; }
+      saveRecent(it);
       list.hidden = true; inp.value = it.name; inp.blur();
       st.spotId = '';
       st.title = it.name;
@@ -1405,23 +1429,27 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       updateSpotButtons();
       loadArea(false);
     };
+    inp.addEventListener('focus', () => { if (inp.value.trim().length < 2) showRecent(); });
     inp.addEventListener('input', () => {
       clearTimeout(timer);
       const q = inp.value.trim();
-      if (q.length < 2) { items = []; render(); return; }
+      if (q.length < 2) { showRecent(); return; }
+      recent = false;
       timer = setTimeout(async () => {
         try {
           const j = await (await fetch(`https://api3.geo.admin.ch/rest/services/api/SearchServer?searchText=${encodeURIComponent(q)}&type=locations&sr=4326&limit=8`)).json();
-          items = (j.results || []).map(r => ({name: plain(r.attrs.label), kind: KIND[r.attrs.origin] || 'Ort', lon: +r.attrs.lon, lat: +r.attrs.lat}))
+          const found = (j.results || []).map(r => ({name: plain(r.attrs.label), kind: KIND[r.attrs.origin] || 'Ort', lon: +r.attrs.lon, lat: +r.attrs.lat}))
             .filter(it => Number.isFinite(it.lon) && Number.isFinite(it.lat));
-        } catch (e) { items = []; }
-        sel = -1; render();
+          if (inp.value.trim().length < 2) return;   /* inzwischen geleert: zuletzt gesuchte Orte bleiben */
+          items = found;
+        } catch (e) { if (inp.value.trim().length < 2) return; items = []; }
+        recent = false; sel = -1; render();
       }, 220);
     });
     inp.addEventListener('keydown', e => {
       if (e.key === 'ArrowDown') { sel = Math.min(items.length - 1, sel + 1); render(); e.preventDefault(); }
       if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); render(); e.preventDefault(); }
-      if (e.key === 'Enter') { pick(sel < 0 ? 0 : sel); e.preventDefault(); }
+      if (e.key === 'Enter') { if (!(recent && sel < 0)) pick(sel < 0 ? 0 : sel); e.preventDefault(); }
       if (e.key === 'Escape') { list.hidden = true; }
     });
     inp.addEventListener('blur', () => setTimeout(() => { list.hidden = true; }, 150));

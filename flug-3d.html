@@ -1391,13 +1391,13 @@ function loadRecent(){
   try {
     const a = JSON.parse(localStorage.getItem(RECENT_K) || '[]');
     return (Array.isArray(a) ? a : []).filter(it => it && typeof it.name === 'string' && it.name.trim() && it.lon > 5.5 && it.lon < 11 && it.lat > 45.5 && it.lat < 48)
-      .slice(0, 5).map(it => ({name: it.name.slice(0, 120), kind: 'Zuletzt gesucht', lon: +it.lon, lat: +it.lat}));
+      .slice(0, 5).map(it => { const kind = typeof it.kind === 'string' && it.kind ? it.kind.slice(0, 30) : 'Ort'; return {name: it.name.slice(0, 120), kind, sub: kind + ' · zuletzt gesucht', lon: +it.lon, lat: +it.lat}; });
   } catch (e) { return []; }
 }
 function saveRecent(it){
   if (KIOSK || it.clear) return;
   try {
-    const a = [{name: it.name, lon: it.lon, lat: it.lat}, ...loadRecent().filter(x => x.name !== it.name).map(x => ({name: x.name, lon: x.lon, lat: x.lat}))];
+    const a = [it, ...loadRecent().filter(x => x.name !== it.name)].map(x => ({name: x.name, kind: x.kind, lon: x.lon, lat: x.lat}));
     localStorage.setItem(RECENT_K, JSON.stringify(a.slice(0, 5)));
   } catch (e) {}
 }
@@ -1406,7 +1406,7 @@ function attachSearch(inp, list, onPick){
   /* leeres Suchfeld: zuletzt gewählte Orte und «Liste löschen» */
   const showRecent = () => {
     const r = loadRecent();
-    items = r.length ? [...r, {clear: true, name: 'Liste löschen', kind: 'Zuletzt gesuchte Orte von diesem Gerät entfernen'}] : [];
+    items = r.length ? [...r, {clear: true, name: 'Liste löschen', kind: '', sub: 'Zuletzt gesuchte Orte von diesem Gerät entfernen'}] : [];
     recent = true; sel = -1; render();
   };
   const render = () => {
@@ -1415,7 +1415,7 @@ function attachSearch(inp, list, onPick){
       const li = document.createElement('li');
       li.setAttribute('role', 'option'); li.setAttribute('aria-selected', i === sel);
       li.textContent = it.name;
-      const sm = document.createElement('small'); sm.textContent = it.kind; li.appendChild(sm);
+      const sm = document.createElement('small'); sm.textContent = it.sub || it.kind; li.appendChild(sm);
       li.addEventListener('mousedown', e => { e.preventDefault(); pick(i); });
       list.appendChild(li);
     });
