@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- 2D-Karte: Bild auf / Bild ab (Präsentations-Fernbedienung) gehen im Zeitregler ein Jahr zurück bzw. vor; in der übrigen Seitenleiste blättern sie wie gewohnt.
 - Methodik: Gemeinde im Lage-Fenster der 2D-Karte (heutige Grenzen) und angesagte Suchtreffer beschrieben.
 - 3D-Flug, 2D-Karte und Zeitraffer: Die Ortssuche sagt Bildschirmlesern die Anzahl Treffer, «Keine Treffer» bzw. die zuletzt gesuchten Orte an.
 - 2D-Karte: Das Lage-Fenster (Rechtsklick, langes Drücken, «Lage der Kartenmitte») nennt die Gemeinde am Punkt nach swissBOUNDARIES3D mit Stand.

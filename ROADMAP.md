@@ -516,3 +516,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Forschung und Gemeinden: 2D-Karte – das Lage-Fenster (Rechtsklick, «Lage der Kartenmitte») nennt die Gemeinde am Punkt (swissBOUNDARIES3D, heutiger Stand).
 - [x] Barrierefreiheit: Ortssuche in 3D-Flug, 2D-Karte und Zeitraffer sagt die Anzahl Treffer bzw. «keine Treffer» an (Bildschirmleser).
 - [x] Methodik: Gemeinde im Lage-Fenster und angesagte Suchtreffer beschreiben.
+
+## 89. Vorführen mit der Präsentations-Fernbedienung
+- [x] Museen und Schulen: 2D-Karte – Bild auf / Bild ab (so senden die meisten Präsentations-Fernbedienungen) gehen im Zeitregler ein Jahr zurück bzw. vor.
+- [ ] Museen und Schulen: Zeitraffer – Bild auf / Bild ab zeigen den vorherigen bzw. nächsten Stand, auch wenn ein Knopf den Fokus hat.
+- [ ] Unterrichtsseite und Methodik: Vorführen mit Fernbedienung bzw. Bild auf / Bild ab erwähnen.

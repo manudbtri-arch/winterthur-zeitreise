@@ -716,6 +716,13 @@ function measureAt(ll){
 }
 $('measBtn').addEventListener('click', () => setMeasure(!meas.on));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && meas.on && $('qrDlg').hidden) setMeasure(false); });
+/* Vorführen: Bild auf / Bild ab (Präsentations-Fernbedienung) – im Zeitregler ein Jahr zurück bzw. vor; nicht beim Tippen und nicht bei offenem QR-Fenster */
+document.addEventListener('keydown', e => {
+  if ((e.key !== 'PageUp' && e.key !== 'PageDown') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (!$('qrDlg').hidden || $('pTime').hidden || $('tYear').disabled || (e.target.closest && e.target.closest('#panel') && !e.target.closest('#pTime')) || e.target.tagName === 'SELECT') return;   /* in der Seitenleiste blättert Bild ab wie gewohnt, ausser beim Zeitregler */
+  e.preventDefault();
+  $(e.key === 'PageUp' ? 'prev' : 'next').click();
+});
 /* Blick von Süden auf einen Punkt (Kartenmitte oder Punkt aus dem Lage-Fenster) im 3D-Flug */
 async function go3d(c, btn, pin){
   const [E, N] = toLV95(c.lng, c.lat);
