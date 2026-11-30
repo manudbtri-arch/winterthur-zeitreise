@@ -98,13 +98,17 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .embed .ptog{display:block;width:100%;margin:0 0 10px}
 .embed .panel.min{padding:8px}.embed .panel.min > :not(.ptog){display:none!important}.embed .panel.min .ptog{margin:0}
 @media(min-width:601px){.embed .panel.min{bottom:auto}}
+/* Massstabsleiste: auf dem Handy über der offenen Steuerung, damit sie sichtbar bleibt */
+.leaflet-control-scale-line{font:600 12px Archivo,sans-serif}
+@media(max-width:600px){body:has(.panel:not(.min)) .leaflet-bottom.leaflet-right{bottom:calc(46vh + 12px)}}
 .full{position:absolute;z-index:1000;top:12px;right:12px;background:var(--panel);color:var(--blue);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 /* Druck (Ctrl+P): nur die Karte, unten Kartenwerk, Jahr, Ort, Mitte LV95, Link, Druckdatum und Quelle */
 .printcap{display:none}
 @media print{
   @page{size:landscape;margin:1cm}
   body{background:#fff}
-  .panel,.skip,.leaflet-control-container,#divider span{display:none!important}
+  .panel,.skip,.leaflet-top,.leaflet-control-attribution,#divider span{display:none!important}
+  .leaflet-bottom.leaflet-right{top:0;bottom:auto}
   .printcap{display:block;position:absolute;z-index:2000;left:0;right:0;bottom:0;margin:0;padding:6pt 8pt;background:#fff;color:#000;font:9pt/1.4 Archivo,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid #999}
 }
 </style>
@@ -232,6 +236,8 @@ if (KIOSK) {
 }
 
 const map = L.map('map',{zoomControl:true,minZoom:12,maxZoom:19}).setView(PLACES[0][1],15);
+/* Massstabsleiste in Metern und Kilometern (Leaflet), für Schule und Bericht; erscheint auch beim Drucken */
+L.control.scale({position: 'bottomright', metric: true, imperial: false, maxWidth: 140}).addTo(map);
 const mk = (key,year,pane) => {
   const s = SRC[key], t = s.fixed || s.ts(year);
   return L.tileLayer(`https://wmts.geo.admin.ch/1.0.0/${s.layer}/default/${t}/3857/{z}/{x}/{y}.${s.fmt}`,

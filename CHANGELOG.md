@@ -1,5 +1,8 @@
 # Änderungen
 
+## 2026-11-30
+- 2D-Karte: Massstabsleiste in Metern und Kilometern unten rechts (auf dem Handy über der offenen Steuerung), beim Drucken oben rechts auf dem Blatt.
+
 ## 2026-11-29
 - 2D-Karte: `year=` im Link (z. B. vom Feld «Ihr Ort») zeigt die Siegfriedkarte in diesem Jahr, wenn keine Quelle und kein Jahr (`t`, `y`) angegeben sind; Methodik nachgeführt.
 - Unterrichtsseite: Mit «Ort der Klasse» trägt das gedruckte Arbeitsblatt oben einen QR-Code zum 3D-Flug an diesem Ort, mit dem Link als Text.
