@@ -550,3 +550,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Museen und Schulen: 3D-Flug – Pos1 / Ende springen zur ersten Kartenausgabe bzw. zu «Heute» (wie Bild auf / Bild ab); Hilfe, Tastenstreifen und Methodik nachführen.
 - [x] Schulen: Unterrichtsseite – «Vorführen am Beamer» um Pos1 / Ende ergänzen.
 - [x] Schulen: Unterrichtsseite – Fragen der Lehrpersonen zu Anmeldung und Datenschutz beantworten. – Geräte und Drucken stehen schon in den «Hinweisen für Lehrpersonen»; statt eines doppelten Frageteils den Punkt «Anmeldung» zu «Anmeldung und Datenschutz» erweitert (Datenquellen, Gespeichertes, Löschen auf geteilten Geräten).
+
+## 95. Fragen auffindbar, Datenwege offen
+- [x] Gemeinden: Produktseite – die «Häufigen Fragen» zusätzlich als strukturierte Daten (schema.org FAQPage), damit Suchmaschinen sie zeigen können.
+- [ ] Forschung und Schulen: Methodik – Abschnitt «Im Browser gespeichert» nennt, von welchen Diensten Karten, Suche und Bibliotheken geladen werden (geo.admin.ch, jsDelivr, unpkg).
+- [ ] Zeitraffer: Statuszeile nennt neben der Leertaste auch Pfeiltasten und Pos1 / Ende.

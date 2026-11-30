@@ -67,6 +67,70 @@
  ]
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Muss man etwas installieren?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nein. Alles läuft im Webbrowser. Der 3D-Flug braucht 3D-Grafik (WebGL), wie sie heutige Computer, Tablets und Handys haben. Wer will, legt die Seite auf Tablet oder Handy über «Zum Home-Bildschirm» wie eine App ab."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Funktioniert es auf dem Handy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Der 3D-Flug lässt sich mit Fingergesten bedienen und zeigt auf dem Handy eine kleinere Sichtweite, damit er flüssig bleibt. Leichter für ältere Geräte sind die 2D-Karte und der Zeitraffer, beide ohne 3D-Grafik. Ohne Internetverbindung laden keine neuen Karten; die Seiten weisen darauf hin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Woher kommen die Daten, und wie genau sind sie?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aus offenen Behördendaten: Siegfriedkarte, Landeskarte, swissBUILDINGS3D, Geländemodell und Luftbilder von swisstopo, Baujahre aus dem Gebäuderegister des BFS. Belegte Häuser stehen heute noch und zeigen ihren heutigen Zustand; abgerissene Häuser sind aus der Karte nachgebaut, ihre Höhe ist geschätzt. Was das für die Genauigkeit heisst, steht in der Methodik unter «Genauigkeit» und «Bekannte Grenzen»."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kann ich es auf unserer Website zeigen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. 3D-Flug, 2D-Karte und Zeitraffer liefern im Bereich «Einbetten» einen Code für die eigene Website, mit genau der gewählten Ansicht. Ein einfacher Link mit dem Ortsnamen genügt auch: flug-3d.html?suche=Uster. Alle Link-Angaben stehen in der Methodik."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Eignet es sich für eine Ausstellung?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Alle drei Ansichten haben einen Kiosk-Modus (?kiosk=1): ohne Links nach aussen, mit Rundflug bzw. Schleife im Leerlauf. Für Führungen genügt eine Präsentations-Fernbedienung (Bild auf / Bild ab). Mehr unter So setzen Sie es ein."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Was wird über Besucherinnen und Besucher gespeichert?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Der Standort wird nur auf Knopfdruck abgefragt und nicht gespeichert. Im Browser bleiben einzig Einstellungen wie die zuletzt gesuchten Orte, der gewählte Reiter und gesehene Hinweise; wie man sie löscht, steht in der Methodik. Im Kiosk werden keine Orte gespeichert."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie zitiere ich eine Ansicht?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mit dem Knopf «Zitiervorschlag kopieren» in 3D-Flug, 2D-Karte oder Zeitraffer: Ort, Jahr, Kartenstand, Link auf genau diese Ansicht und Abrufdatum. Daneben gibt es BibTeX und RIS für Zotero, Citavi oder EndNote. Siehe Zitiervorschlag."
+   }
+  }
+ ]
+}
+</script>
 <link rel="stylesheet" href="fonts/archivo.css">
 <style>
 /* VOICE: ruhig, sachlich, mit Stolz auf die Karte – wie ein gutes Museumsplakat
@@ -349,6 +413,7 @@ main:focus{outline:none}
   </div>
 </section>
 
+<!-- Fragen geändert? Dann auch die strukturierten Daten (FAQPage) im Kopf nachführen. -->
 <section class="band" id="fragen">
   <div class="wrap">
     <h2>Häufige Fragen</h2>
