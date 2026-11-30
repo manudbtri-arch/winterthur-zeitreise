@@ -515,4 +515,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 88. Gemeinde am Punkt, Suche hörbar
 - [x] Forschung und Gemeinden: 2D-Karte – das Lage-Fenster (Rechtsklick, «Lage der Kartenmitte») nennt die Gemeinde am Punkt (swissBOUNDARIES3D, heutiger Stand).
 - [x] Barrierefreiheit: Ortssuche in 3D-Flug, 2D-Karte und Zeitraffer sagt die Anzahl Treffer bzw. «keine Treffer» an (Bildschirmleser).
-- [ ] Methodik: Gemeinde im Lage-Fenster und angesagte Suchtreffer beschreiben.
+- [x] Methodik: Gemeinde im Lage-Fenster und angesagte Suchtreffer beschreiben.

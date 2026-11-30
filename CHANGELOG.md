@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- Methodik: Gemeinde im Lage-Fenster der 2D-Karte (heutige Grenzen) und angesagte Suchtreffer beschrieben.
 - 3D-Flug, 2D-Karte und Zeitraffer: Die Ortssuche sagt Bildschirmlesern die Anzahl Treffer, «Keine Treffer» bzw. die zuletzt gesuchten Orte an.
 - 2D-Karte: Das Lage-Fenster (Rechtsklick, langes Drücken, «Lage der Kartenmitte») nennt die Gemeinde am Punkt nach swissBOUNDARIES3D mit Stand.
 - Methodik und README: Massstabsbalken im Kartenbild der 2D-Karte und gemeinsame Liste der zuletzt gesuchten Orte beschrieben.
