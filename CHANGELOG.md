@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- Zeitraffer: Pos1 / Ende zeigen den ersten bzw. letzten Stand (im Kiosk, im Vollbild oder mit Fokus auf Bild bzw. Abspielleiste); in der Methodik beschrieben.
 - Produktseite: neuer Abschnitt «Häufige Fragen» (aufklappbar, in der Navigation und im gedruckten Infoblatt) zu Installation, Handy, Daten und Genauigkeit, Einbetten, Ausstellung, Gespeichertem und Zitieren, mit Links auf die Methodik.
 - 3D-Flug: Die Knöpfe der Kartenausgaben am Zeitregler sind für Bildschirmleser als Gruppe «Kartenausgaben» benannt.
 - Zeitraffer: Die Abspielleiste sagt Bildschirmlesern den gezeigten Stand an statt einer Zahl zwischen 0 und 1.

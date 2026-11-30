@@ -1501,6 +1501,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     st.pos = frameToPos(Math.min(st.frames.length - 1, cur + 1));
     $('scrubber').value = st.pos; drawStage();
   });
+  /* Erster bzw. letzter Stand (Pos1 / Ende) */
+  const goEdge = last => {
+    if (!st.frames.length) return;
+    pause();
+    st.pos = frameToPos(last ? st.frames.length - 1 : 0);
+    $('scrubber').value = st.pos; drawStage();
+  };
   $('scrubber').addEventListener('input', e => { pause(); st.pos = Number(e.target.value); drawStage(); });
 
   const setSpeed = (id, ms) => {
@@ -1549,6 +1556,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       && (KIOSK || document.fullscreenElement || (e.target.closest && e.target.closest('#playerBox,.viewport')))
       && !e.target.matches('select,textarea,input:not(#scrubber)')) {
       e.preventDefault(); $(e.key === 'PageUp' ? 'prevBtn' : 'nextBtn').click(); return;
+    }
+    /* Pos1 / Ende: erster bzw. letzter Stand – unter denselben Bedingungen wie Bild auf / Bild ab */
+    if ((e.key === 'Home' || e.key === 'End') && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && st.mode !== 'cmp' && $('qrDlg').hidden
+      && (KIOSK || document.fullscreenElement || (e.target.closest && e.target.closest('#playerBox,.viewport')))
+      && !e.target.matches('select,textarea,input:not(#scrubber)')) {
+      e.preventDefault(); goEdge(e.key === 'End'); return;
     }
     if (e.target.matches('input,select,textarea,button') && e.target.id !== 'scrubber') return;
     if (!$('qrDlg').hidden) return;   /* offenes QR-Fenster: keine Wiedergabe-Tasten */
