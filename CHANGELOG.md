@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- Produktseite: neuer Abschnitt «Häufige Fragen» (aufklappbar, in der Navigation und im gedruckten Infoblatt) zu Installation, Handy, Daten und Genauigkeit, Einbetten, Ausstellung, Gespeichertem und Zitieren, mit Links auf die Methodik.
 - 3D-Flug: Die Knöpfe der Kartenausgaben am Zeitregler sind für Bildschirmleser als Gruppe «Kartenausgaben» benannt.
 - Zeitraffer: Die Abspielleiste sagt Bildschirmlesern den gezeigten Stand an statt einer Zahl zwischen 0 und 1.
 - Barrierefreiheit: Die Zeitregler von 3D-Flug und 2D-Karte (auch im Vergleich) sagen Jahr und Kartenwerk an, im 3D-Flug zusätzlich Blatt und Kartenstand der Siegfriedkarte.

@@ -150,6 +150,11 @@ footer a{color:var(--mute)}
 .skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--blue);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
 .skip:focus{top:12px}
 main:focus{outline:none}
+.faq{max-width:820px;margin-top:22px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;min-height:44px;list-style-position:outside}
+.faq summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.faq details p{margin:0 0 16px;color:var(--mute);font-size:16px;max-width:70ch}
 .printbtn{font:inherit;color:var(--mute);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 @media(max-width:600px){html{scroll-padding-top:110px}nav .wrap{gap:0 20px;padding-right:0;padding-top:6px}nav .links{flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:0 16px 8px 0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}nav .links::-webkit-scrollbar{display:none}nav .links a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:20px;background:var(--card);white-space:nowrap}.stage{aspect-ratio:4/5}body{font-size:16px}.lead{font-size:17px}}
 @media print{
@@ -162,7 +167,7 @@ main:focus{outline:none}
   .lead{font-size:12pt}
   .stage{aspect-ratio:16/9;box-shadow:none;border-radius:0;max-height:9cm;break-inside:avoid}
   .poster::after{display:none}
-  .card,.facts,.feat li,.legend div{break-inside:avoid}
+  .card,.facts,.feat li,.legend div,.faq details{break-inside:avoid}
   .card,.facts{border-radius:0}
   .pilot{background:#fff;color:#000;border:1px solid #999;border-radius:0}
   .pilot h2,.pilot p,.pilot ol{color:#000}
@@ -187,7 +192,7 @@ main:focus{outline:none}
       Zeitreise Schweiz
     </a>
     <div class="links">
-      <a href="#demo">Ausprobieren</a><a href="zeitraffer.html">Zeitraffer</a><a href="#fuer-wen">Für wen</a><a href="#funktionen">Funktionen</a><a href="#einsatz">Einsatz</a><a href="#daten">Daten</a><a href="methodik.html">Methodik</a><a href="unterricht.html">Unterricht</a><a href="#pilot">Pilotprojekt</a>
+      <a href="#demo">Ausprobieren</a><a href="zeitraffer.html">Zeitraffer</a><a href="#fuer-wen">Für wen</a><a href="#funktionen">Funktionen</a><a href="#einsatz">Einsatz</a><a href="#daten">Daten</a><a href="#fragen">Fragen</a><a href="methodik.html">Methodik</a><a href="unterricht.html">Unterricht</a><a href="#pilot">Pilotprojekt</a>
     </div>
   </div>
 </nav>
@@ -344,6 +349,42 @@ main:focus{outline:none}
   </div>
 </section>
 
+<section class="band" id="fragen">
+  <div class="wrap">
+    <h2>Häufige Fragen</h2>
+    <div class="faq">
+      <details>
+        <summary>Muss man etwas installieren?</summary>
+        <p>Nein. Alles läuft im Webbrowser. Der 3D-Flug braucht 3D-Grafik (WebGL), wie sie heutige Computer, Tablets und Handys haben. Wer will, legt die Seite auf Tablet oder Handy über «Zum Home-Bildschirm» wie eine App ab.</p>
+      </details>
+      <details>
+        <summary>Funktioniert es auf dem Handy?</summary>
+        <p>Ja. Der 3D-Flug lässt sich mit Fingergesten bedienen und zeigt auf dem Handy eine kleinere Sichtweite, damit er flüssig bleibt. Leichter für ältere Geräte sind die <a href="karte-2d.html">2D-Karte</a> und der <a href="zeitraffer.html">Zeitraffer</a>, beide ohne 3D-Grafik. Ohne Internetverbindung laden keine neuen Karten; die Seiten weisen darauf hin.</p>
+      </details>
+      <details>
+        <summary>Woher kommen die Daten, und wie genau sind sie?</summary>
+        <p>Aus offenen Behördendaten: Siegfriedkarte, Landeskarte, swissBUILDINGS3D, Geländemodell und Luftbilder von swisstopo, Baujahre aus dem Gebäuderegister des BFS. Belegte Häuser stehen heute noch und zeigen ihren heutigen Zustand; abgerissene Häuser sind aus der Karte nachgebaut, ihre Höhe ist geschätzt. Was das für die Genauigkeit heisst, steht in der <a href="methodik.html#genauigkeit">Methodik</a> unter «Genauigkeit» und «Bekannte Grenzen».</p>
+      </details>
+      <details>
+        <summary>Kann ich es auf unserer Website zeigen?</summary>
+        <p>Ja. 3D-Flug, 2D-Karte und Zeitraffer liefern im Bereich «Einbetten» einen Code für die eigene Website, mit genau der gewählten Ansicht. Ein einfacher Link mit dem Ortsnamen genügt auch: <code>flug-3d.html?suche=Uster</code>. Alle Link-Angaben stehen in der <a href="methodik.html#links">Methodik</a>.</p>
+      </details>
+      <details>
+        <summary>Eignet es sich für eine Ausstellung?</summary>
+        <p>Ja. Alle drei Ansichten haben einen Kiosk-Modus (<code>?kiosk=1</code>): ohne Links nach aussen, mit Rundflug bzw. Schleife im Leerlauf. Für Führungen genügt eine Präsentations-Fernbedienung (Bild auf / Bild ab). Mehr unter <a href="#einsatz">So setzen Sie es ein</a>.</p>
+      </details>
+      <details>
+        <summary>Was wird über Besucherinnen und Besucher gespeichert?</summary>
+        <p>Der Standort wird nur auf Knopfdruck abgefragt und nicht gespeichert. Im Browser bleiben einzig Einstellungen wie die zuletzt gesuchten Orte, der gewählte Reiter und gesehene Hinweise; wie man sie löscht, steht in der <a href="methodik.html#speicher">Methodik</a>. Im Kiosk werden keine Orte gespeichert.</p>
+      </details>
+      <details>
+        <summary>Wie zitiere ich eine Ansicht?</summary>
+        <p>Mit dem Knopf «Zitiervorschlag kopieren» in 3D-Flug, 2D-Karte oder Zeitraffer: Ort, Jahr, Kartenstand, Link auf genau diese Ansicht und Abrufdatum. Daneben gibt es BibTeX und RIS für Zotero, Citavi oder EndNote. Siehe <a href="methodik.html#zitieren">Zitiervorschlag</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="pilot">
   <div class="wrap">
     <div class="pilot">
@@ -383,6 +424,10 @@ main:focus{outline:none}
   const setPu = () => { pu.textContent = 'Online ausprobieren: ' + location.origin + location.pathname.replace(/index\.html$/, '') + ' (gedruckt am ' + new Date().toLocaleDateString('de-CH') + ')'; };
   setPu();
   window.addEventListener('beforeprint', setPu);
+  /* Infoblatt: aufgeklappte Fragen drucken, danach wie vorher */
+  let shut = [];
+  window.addEventListener('beforeprint', () => { shut = [...document.querySelectorAll('.faq details:not([open])')]; shut.forEach(d => { d.open = true; }); });
+  window.addEventListener('afterprint', () => { shut.forEach(d => { d.open = false; }); shut = []; });
   document.getElementById('printBtn').addEventListener('click', () => window.print());
 
   /* Spiel erst auf Klick laden: die Seite bleibt schnell */
