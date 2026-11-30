@@ -520,4 +520,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 89. Vorführen mit der Präsentations-Fernbedienung
 - [x] Museen und Schulen: 2D-Karte – Bild auf / Bild ab (so senden die meisten Präsentations-Fernbedienungen) gehen im Zeitregler ein Jahr zurück bzw. vor.
 - [x] Museen und Schulen: Zeitraffer – Bild auf / Bild ab zeigen den vorherigen bzw. nächsten Stand (im Kiosk, im Vollbild oder mit Fokus auf Bild bzw. Abspielleiste; sonst blättern sie die Seite).
-- [ ] Unterrichtsseite und Methodik: Vorführen mit Fernbedienung bzw. Bild auf / Bild ab erwähnen.
+- [x] Unterrichtsseite und Methodik: Vorführen mit Fernbedienung bzw. Bild auf / Bild ab erwähnen.

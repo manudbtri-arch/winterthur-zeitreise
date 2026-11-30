@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- Unterrichtsseite: Hinweis «Vorführen am Beamer» (Fernbedienung, Massstabsleiste); Methodik nennt Bild auf / Bild ab in 2D-Karte und Zeitraffer.
 - Zeitraffer: Bild auf / Bild ab (Präsentations-Fernbedienung) zeigen den vorherigen bzw. nächsten Stand – im Kiosk, im Vollbild oder wenn Bild oder Abspielleiste den Fokus haben.
 - 2D-Karte: Bild auf / Bild ab (Präsentations-Fernbedienung) gehen im Zeitregler ein Jahr zurück bzw. vor; in der übrigen Seitenleiste blättern sie wie gewohnt.
 - Methodik: Gemeinde im Lage-Fenster der 2D-Karte (heutige Grenzen) und angesagte Suchtreffer beschrieben.
