@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- Unterrichtsseite: «Vorführen am Beamer» nennt Pos1 / Ende in 3D-Flug, 2D-Karte und Zeitraffer.
 - 3D-Flug: Pos1 / Ende springen zur ersten Kartenausgabe (1880) bzw. zu «Heute»; im Zeitregler selbst gehen sie wie gewohnt zum frühesten bzw. spätesten Jahr; Tastenstreifen, Hilfe und Methodik nachgeführt.
 - 2D-Karte: Pos1 / Ende setzen den Zeitregler auf das früheste bzw. späteste Jahr des Kartenwerks (nicht in der übrigen Seitenleiste und nicht beim Tippen); in der Methodik beschrieben.
 - Zeitraffer: Pos1 / Ende zeigen den ersten bzw. letzten Stand (im Kiosk, im Vollbild oder mit Fokus auf Bild bzw. Abspielleiste); in der Methodik beschrieben.
