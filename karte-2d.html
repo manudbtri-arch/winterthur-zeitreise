@@ -285,6 +285,7 @@ function showTime(after){
   const key = $('tSrc').value, y = +$('tYear').value, s = SRC[key];
   $('yBig').textContent = (key==='luft' && y===1928) ? '1927' : y;
   $('yLbl').textContent = s.name;
+  $('tYear').setAttribute('aria-valuetext', `${$('yBig').textContent}, ${s.name}`);
   const l = mk(key,y); l.setOpacity(1 - $('tOp').value/100);
   swap(hist, l, after);
   updateSheetD();
@@ -292,7 +293,7 @@ function showTime(after){
 }
 const showTimeD = debounce(()=>showTime(),180);
 $('tSrc').addEventListener('change', () => { setRange($('tYear'),$('tSrc').value,$('tYear').value); showTime(); });
-$('tYear').addEventListener('input', () => { $('yBig').textContent = $('tYear').value; showTimeD(); updateStoryMarks(); });
+$('tYear').addEventListener('input', () => { $('yBig').textContent = $('tYear').value; $('tYear').setAttribute('aria-valuetext', `${$('tYear').value}, ${SRC[$('tSrc').value].name}`); showTimeD(); updateStoryMarks(); });
 $('tOp').addEventListener('input', () => { $('opV').textContent = $('tOp').value+' %'; hist.cur && hist.cur.setOpacity(1 - $('tOp').value/100); });
 const step = d => { const i = $('tYear'); const v = Math.min(+i.max, Math.max(+i.min, +i.value + d)); if (v === +i.value) return false; i.value = v; return true; };
 $('prev').addEventListener('click', () => { if (step(-1)) showTime(); });
@@ -326,6 +327,7 @@ function label(side){
   const y = s.fixed ? (key==='dufour' ? '1845–65' : 'heute') : $(side+'Year').value;
   $(side+'Yv').textContent = s.fixed ? '–' : y;
   $(side==='l'?'tagL':'tagR').textContent = s.name.replace('Heute: ','') + ' · ' + y;
+  $(side+'Year').setAttribute('aria-valuetext', `${y}, ${s.name}`);   /* Bildschirmleser: Jahr und Kartenwerk */
 }
 function showSide(side){
   label(side);

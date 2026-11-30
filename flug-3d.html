@@ -487,6 +487,7 @@ function showLayer(){
   const key = $('src').value, s = SRC[key], y = +$('yr').value;
   $('yBig').textContent = s.fixed ? (key==='dufour' ? '1850' : 'heute') : (key==='luft' && y===1928 ? 1927 : y);
   $('yLbl').textContent = s.name + (key === 'sieg' && sheet.txt ? ' · ' + sheet.txt : '');
+  $('yr').setAttribute('aria-valuetext', `${$('yBig').textContent}, ${$('yLbl').textContent}`);   /* Bildschirmleser: Jahr, Kartenwerk und Blatt */
   const next = viewer.imageryLayers.addImageryProvider(tile(key, y));
   for (const l of themeLayers) viewer.imageryLayers.raiseToTop(l);
   const old = top; top = next;
@@ -538,12 +539,15 @@ async function updateSheet(){
     txt = (nm ? `Blatt ${nm}` : 'Blatt') + (yr ? `, Stand ${yr}` : '');
   }
   sheet.txt = txt;
-  if ($('src').value === 'sieg' && !present) $('yLbl').textContent = SRC.sieg.name + (txt ? ' · ' + txt : '');
+  if ($('src').value === 'sieg' && !present) {
+    $('yLbl').textContent = SRC.sieg.name + (txt ? ' · ' + txt : '');
+    $('yr').setAttribute('aria-valuetext', `${$('yr').value}, ${$('yLbl').textContent}`);
+  }
 }
 setInterval(updateSheet, 1500);
 let deb;
 $('src').addEventListener('change', () => { setRange(); showLayer(); });
-$('yr').addEventListener('input', () => { $('yBig').textContent = $('yr').value; applyYear(+$('yr').value); clearTimeout(deb); deb = setTimeout(showLayer, 250); });
+$('yr').addEventListener('input', () => { $('yBig').textContent = $('yr').value; $('yr').setAttribute('aria-valuetext', `${$('yr').value}, ${SRC[$('src').value].name}`); applyYear(+$('yr').value); clearTimeout(deb); deb = setTimeout(showLayer, 250); });
 setRange(); showLayer();
 { const tl = document.querySelector('.timeline'), setTl = () => document.documentElement.style.setProperty('--tl', (tl.offsetHeight + 8) + 'px');
   if (window.ResizeObserver) new ResizeObserver(setTl).observe(tl); setTl(); }
