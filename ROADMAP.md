@@ -540,3 +540,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Barrierefreiheit: Zeitraffer – die Abspielleiste sagt den gezeigten Stand an (Jahr und Kartenwerk) statt einer Zahl zwischen 0 und 1.
 - [x] Barrierefreiheit: 3D-Flug – Kartenausgabe-Knöpfe am Zeitregler als Gruppe «Kartenausgaben» benannt (der gewählte Knopf wurde schon nachgeführt).
 - [x] Forschung: Methodik – im Abschnitt «Links und Parameter» prüfen, ob der gültige Bereich von `year=` im 3D-Flug (1870–1949) genannt ist. – geprüft: steht bereits in der Tabelle; nichts geändert.
+
+## 93. Häufige Fragen, Anfang und Ende per Taste
+- [ ] Gemeinden und Museen: Produktseite – Abschnitt «Häufige Fragen» (aufklappbar) zu Installation, Handy, Datenquellen und Grenzen, Einbetten und Kiosk, mit Links auf die Methodik.
+- [ ] Museen und Schulen: Zeitraffer – Pos1 / Ende zeigen den ersten bzw. letzten Stand (wie Bild auf / Bild ab); in der Methodik nennen.
+- [ ] Schulen: 2D-Karte – Pos1 / Ende setzen den Zeitregler auf das früheste bzw. späteste Jahr (wie Bild auf / Bild ab); in der Methodik nennen.
