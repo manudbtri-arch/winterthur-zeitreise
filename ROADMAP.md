@@ -530,3 +530,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Forschung: Methodik – Abschnitt «Grenzen der Daten». – war bereits vorhanden (Abschnitte 4 «Genauigkeit» und 5 «Bekannte Grenzen»: Bauperiode, Kartenstand, Fehlklötze, geschätzte Höhen); nichts ergänzt.
 - [x] Handy: 2D-Karte – Wischen über Jahreszahl oder Kartenname geht ein Jahr vor (nach links) bzw. zurück (nach rechts).
 - [x] Schulen und Methodik: Wischgesten über die Jahreszahl (3D-Flug, 2D-Karte) auf Unterrichtsseite und in der Methodik nennen.
+
+## 91. Vorführen, Tastenstreifen, Zeitregler hörbar
+- [x] Museen: Produktseite «Im Museum» – Führung mit Präsentations-Fernbedienung (Bild auf / Bild ab in 3D-Flug, 2D-Karte und Zeitraffer) erwähnen.
+- [ ] 3D-Flug: Tastenstreifen am Computer um «Bild auf / Bild ab: Kartenausgabe» ergänzen.
+- [ ] Barrierefreiheit: Zeitregler in 3D-Flug und 2D-Karte sagen beim Verschieben Jahr und Kartenwerk an (`aria-valuetext`), nicht nur die Zahl.

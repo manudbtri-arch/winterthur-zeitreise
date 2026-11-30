@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- Produktseite: «Im Museum» nennt die Führung mit Präsentations-Fernbedienung (Bild auf / Bild ab in 3D-Flug, 2D-Karte und Zeitraffer).
 - Unterrichtsseite und Methodik: Wischen über die Jahreszahl (3D-Flug, 2D-Karte) beschrieben.
 - 2D-Karte auf dem Handy: Wischen über Jahreszahl oder Kartenname geht im Zeitregler ein Jahr vor (nach links) bzw. zurück (nach rechts).
 - 3D-Flug auf dem Handy: Wischen über Jahreszahl oder Kartenname wechselt zur nächsten (nach links) bzw. vorherigen Kartenausgabe (nach rechts), nach 1940 zu «Heute».
