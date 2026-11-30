@@ -554,4 +554,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 95. Fragen auffindbar, Datenwege offen
 - [x] Gemeinden: Produktseite – die «Häufigen Fragen» zusätzlich als strukturierte Daten (schema.org FAQPage), damit Suchmaschinen sie zeigen können.
 - [x] Forschung und Schulen: Methodik – Abschnitt «Im Browser gespeichert» nennt, von welchen Diensten Karten, Suche und Bibliotheken geladen werden (geo.admin.ch, jsDelivr, unpkg).
-- [ ] Zeitraffer: Statuszeile nennt neben der Leertaste auch Pfeiltasten und Pos1 / Ende.
+- [x] Zeitraffer: Statuszeile nennt neben der Leertaste auch Pfeiltasten und Pos1 / Ende.

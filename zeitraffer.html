@@ -1120,7 +1120,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
         $('loadFill').style.width = Math.round((done / total) * 100) + '%';
         $('status').textContent = done < total
           ? `Lade Epochen … ${done} / ${total} (${fr.label})`
-          : `${total} ${kindLbl} bereit (${st.frames[0].label} bis ${st.frames[total - 1].label}; ${gapHint}). ${st.mode === 'cmp' ? 'Trennlinie nach links oder rechts ziehen.' : 'Leertaste startet/pausiert, Punkte auf der Achse wählen einzelne Jahre.'}`;
+          : `${total} ${kindLbl} bereit (${st.frames[0].label} bis ${st.frames[total - 1].label}; ${gapHint}). ${st.mode === 'cmp' ? 'Trennlinie nach links oder rechts ziehen.' : 'Leertaste startet/pausiert, Pfeiltasten blättern, Pos1 / Ende zeigen ersten bzw. letzten Stand, Punkte auf der Achse wählen einzelne Jahre.'}`;
         if (idx === 0 || idx === st.frames.length - 1 || posToState(st.pos).i0 === idx || (st.mode === 'cmp' && idx === st.cmpL)) drawStage();
       }
     }
