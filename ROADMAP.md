@@ -506,3 +506,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Schulen und Forschung: 2D-Karte – Massstabsleiste (m/km) unten rechts, auf dem Handy über der Steuerung; beim Drucken oben rechts auf dem Blatt.
 - [x] Handy: 3D-Flug – Ortssuche zeigt im leeren Suchfeld die zuletzt gewählten Orte (bis fünf, nur auf diesem Gerät gespeichert, löschbar).
 - [x] Methodik und README: Massstabsleiste und zuletzt gesuchte Orte beschreiben (was lokal gespeichert wird und wie man es löscht).
+
+## 87. Massstab im Bild, zuletzt gesuchte Orte überall
+- [x] Schulen: 2D-Karte – «Bild speichern (PNG)» zeichnet einen Massstabsbalken (runde Länge in m/km) unten rechts ins Kartenbild.
+- [ ] Handy: 2D-Karte und Zeitraffer – leeres Suchfeld zeigt die zuletzt gewählten Orte, gemeinsam mit dem 3D-Flug (nur im Browser, «Liste löschen», nicht im Kiosk).
+- [ ] Methodik und README: Massstabsbalken im Kartenbild und gemeinsame Ortsliste nachführen.

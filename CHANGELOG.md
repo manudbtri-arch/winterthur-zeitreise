@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- 2D-Karte: «Bild speichern (PNG)» zeichnet einen Massstabsbalken mit runder Länge (m/km) unten rechts ins Kartenbild.
 - Methodik: neuer Abschnitt «Im Browser gespeichert» (zuletzt gesuchte Orte, Reiter, Hinweise, Zwischenspeicher; wie man es löscht) und Hinweis zur Massstabsleiste der 2D-Karte im Druck; README nachgeführt.
 - 3D-Flug: Das leere Suchfeld (im Menü und auf dem Startbildschirm) zeigt die bis zu fünf zuletzt gewählten Orte; gespeichert werden nur Name und Lage in diesem Browser, «Liste löschen» entfernt sie, im Kiosk wird nichts gespeichert.
 - 2D-Karte: Massstabsleiste in Metern und Kilometern unten rechts (auf dem Handy über der offenen Steuerung), beim Drucken oben rechts auf dem Blatt.
