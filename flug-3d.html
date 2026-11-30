@@ -2022,6 +2022,20 @@ function stepEdition(dir){
   toast(`Kartenausgabe ${t}`);
   return true;
 }
+/* Handy: über Jahreszahl oder Kartenname wischen – nach links nächste, nach rechts vorherige Kartenausgabe */
+{
+  const tl = document.querySelector('.timeline'), sw = {id: null, x: 0, y: 0};
+  tl.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' || $('yWrap').contains(e.target) || e.target.closest('button')) return;
+    sw.id = e.pointerId; sw.x = e.clientX; sw.y = e.clientY;
+  });
+  tl.addEventListener('pointerup', e => {
+    if (e.pointerId !== sw.id) return; sw.id = null;
+    const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) stepEdition(dx < 0 ? 1 : -1);
+  });
+  tl.addEventListener('pointercancel', () => { sw.id = null; });
+}
 document.addEventListener('keydown', e => {
   if ((e.key !== 'PageUp' && e.key !== 'PageDown') || e.altKey || e.ctrlKey || e.metaKey) return;
   const a = e.target;
@@ -2117,7 +2131,7 @@ const HELP = COARSE ? [
   ['Joystick links unten', 'gehen'], ['Ein Finger übers Bild wischen', 'umschauen (beim Gehen)'],
   ['Ein Finger ziehen', 'verschieben (beim Fliegen)'], ['Zwei Finger', 'zoomen und drehen'],
   ['Haus oder Marker antippen', 'Infokarte, ✕ schliesst sie · «Koordinaten teilen» gibt die Lage in LV95, «Angaben teilen» Adresse, Baujahr und Quelle bzw. bei einer Geschichte Zeitraum, Quelle und Direktlink'], ['Zeitregler, Jahrzahlen', 'Jahr wählen · «Heute» zeigt die Gegenwart'],
-  ['Kompass', 'Blick nach Norden drehen'], ['Blaue Markierung antippen', 'Punkt aus dem Link: Lage in LV95, Link teilen, Zeitraffer'], ['Mein Standort', 'im Menü (Reiter «Ort») oder auf dem Startbildschirm: dorthin springen, wo Sie stehen'],
+  ['Über die Jahreszahl wischen', 'nach links: nächste Kartenausgabe (nach 1940 «Heute») · nach rechts: vorherige'], ['Kompass', 'Blick nach Norden drehen'], ['Blaue Markierung antippen', 'Punkt aus dem Link: Lage in LV95, Link teilen, Zeitraffer'], ['Mein Standort', 'im Menü (Reiter «Ort») oder auf dem Startbildschirm: dorthin springen, wo Sie stehen'],
   ['☰ Menü', 'Ort suchen, Karte, Rundgang, Export, Einstellungen · «Orte mit Geschichten» wechselt nach Winterthur, Basel oder Grindelwald'],
   ['Reiter «Export»', 'Bild, Vorher-Nachher-Bild und QR-Code öffnen das Teilen (Nachricht, Mail, Fotos) · «Zitiervorschlag teilen»: Ort, Jahr, Kartenstand, Link und Abrufdatum als Text']
 ] : [
