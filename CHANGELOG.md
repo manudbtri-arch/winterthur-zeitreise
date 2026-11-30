@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- 3D-Flug: Bild auf / Bild ab (Präsentations-Fernbedienung) springen zur vorherigen bzw. nächsten Kartenausgabe und nach 1940 zu «Heute»; in Hilfe, Methodik und Unterrichtsseite beschrieben.
 - Rundblick-Videos: Quer, Hochformat und 360°-Video für Winterthur erfolgreich erzeugt; die Quellenzeile im Bild nennt jetzt die öffentliche Adresse statt «localhost».
 - Unterrichtsseite: Hinweis «Vorführen am Beamer» (Fernbedienung, Massstabsleiste); Methodik nennt Bild auf / Bild ab in 2D-Karte und Zeitraffer.
 - Zeitraffer: Bild auf / Bild ab (Präsentations-Fernbedienung) zeigen den vorherigen bzw. nächsten Stand – im Kiosk, im Vollbild oder wenn Bild oder Abspielleiste den Fokus haben.

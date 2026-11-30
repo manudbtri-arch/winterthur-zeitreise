@@ -523,3 +523,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Museen und Schulen: 2D-Karte – Bild auf / Bild ab (so senden die meisten Präsentations-Fernbedienungen) gehen im Zeitregler ein Jahr zurück bzw. vor.
 - [x] Museen und Schulen: Zeitraffer – Bild auf / Bild ab zeigen den vorherigen bzw. nächsten Stand (im Kiosk, im Vollbild oder mit Fokus auf Bild bzw. Abspielleiste; sonst blättern sie die Seite).
 - [x] Unterrichtsseite und Methodik: Vorführen mit Fernbedienung bzw. Bild auf / Bild ab erwähnen.
+
+## 90. Fernbedienung im 3D-Flug, Handy, Forschung
+- [x] Museen und Schulen: 3D-Flug – Bild auf / Bild ab (Präsentations-Fernbedienung) springen zur vorherigen bzw. nächsten Kartenausgabe, nach 1940 zu «Heute»; Hilfe, Methodik und Unterrichtsseite nachgeführt.
+- [ ] Handy: 3D-Flug – Wischen nach links/rechts über die Jahreszahl wechselt zur nächsten bzw. vorherigen Kartenausgabe.
+- [ ] Forschung: Methodik – Abschnitt «Grenzen der Daten» (Baujahr im GWR teils geschätzt oder Periode, Siegfriedkarte generalisiert, Nachbauten vereinfacht) mit Quellen.
