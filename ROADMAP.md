@@ -533,5 +533,5 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 
 ## 91. Vorführen, Tastenstreifen, Zeitregler hörbar
 - [x] Museen: Produktseite «Im Museum» – Führung mit Präsentations-Fernbedienung (Bild auf / Bild ab in 3D-Flug, 2D-Karte und Zeitraffer) erwähnen.
-- [ ] 3D-Flug: Tastenstreifen am Computer um «Bild auf / Bild ab: Kartenausgabe» ergänzen.
+- [x] 3D-Flug: Tastenstreifen am Computer um «Bild auf / Bild ab: Kartenausgabe» ergänzen.
 - [ ] Barrierefreiheit: Zeitregler in 3D-Flug und 2D-Karte sagen beim Verschieben Jahr und Kartenwerk an (`aria-valuetext`), nicht nur die Zahl.
