@@ -1260,8 +1260,40 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     if (e.key === 'ArrowRight') { st.wipeFrac = Math.min(0.95, st.wipeFrac + 0.04); updateWipePos(); drawStage(); e.preventDefault(); }
   });
 
+  /* Handy: zwei Finger auseinander- bzw. zusammenziehen = näher heran bzw. weiter weg (wie + / −).
+     Dieser Teil zählt nur die Finger; das Ziehen mit einem Finger unten bleibt unverändert, wird aber bei zwei Fingern nicht ausgeführt. */
+  const touchPts = new Map();
+  let pinch = null, hadPinch = false;
+  const ptDist = () => { const [a, b] = [...touchPts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+  stageCv.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch') { hadPinch = false; return; }
+    if (!touchPts.size) hadPinch = false;
+    touchPts.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    if (touchPts.size === 2) {
+      pinch = {d0: ptDist(), d: ptDist()}; hadPinch = true;
+      st.dragDx = 0; st.dragDy = 0; drawStage();
+    }
+  });
+  stageCv.addEventListener('pointermove', e => {
+    if (!touchPts.has(e.pointerId)) return;
+    touchPts.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    if (pinch && touchPts.size >= 2) pinch.d = ptDist();
+  });
+  const pinchEnd = e => {
+    if (!touchPts.delete(e.pointerId)) return;
+    if (pinch && touchPts.size < 2) {
+      const r = pinch.d / Math.max(1, pinch.d0);
+      pinch = null;
+      if (r > 1.25) changeZoom(st.z + (r > 2.5 ? 2 : 1));
+      else if (r < 0.8) changeZoom(st.z - (r < 0.4 ? 2 : 1));
+    }
+  };
+  stageCv.addEventListener('pointerup', pinchEnd);
+  stageCv.addEventListener('pointercancel', pinchEnd);
+
   /* Canvas ziehen: im Vergleichsmodus Wischlinie, im Zeitraffer Ausschnitt verschieben */
   stageCv.addEventListener('pointerdown', e => {
+    if (touchPts.size > 1) return;   /* zweiter Finger: kein zweites Ziehen */
     if (st.mode === 'cmp') {
       stageCv.setPointerCapture(e.pointerId);
       setWipeFromClientX(e.clientX);
@@ -1278,6 +1310,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     stageCv.setPointerCapture(e.pointerId);
     stageCv.classList.add('dragging');
     const mv = ev => {
+      if (hadPinch) return;
       const dx = (ev.clientX - x0) * scaleX, dy = (ev.clientY - y0) * scaleY;
       if (Math.hypot(dx, dy) > 4) moved = true;
       st.dragDx = dx; st.dragDy = dy;
@@ -1288,6 +1321,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
       stageCv.classList.remove('dragging');
       const dx = st.dragDx, dy = st.dragDy;
       st.dragDx = 0; st.dragDy = 0;
+      if (hadPinch) { drawStage(); return; }
       if (moved && Math.hypot(dx, dy) > 10) {
         const [cx, cy] = latLonToWorld(st.lat, st.lon, st.z);
         const [nLat, nLon] = worldToLatLon(cx - dx, cy - dy, st.z);

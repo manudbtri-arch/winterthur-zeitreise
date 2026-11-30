@@ -558,5 +558,5 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 
 ## 96. Zeitraffer: Einzelbild und Zoom mit zwei Fingern
 - [x] Schulen und Gemeinden: Zeitraffer – «Dieses Bild speichern (PNG)»: gezeigter Stand bzw. Vorher/Jetzt-Vergleich mit Jahr, Massstab, Nordpfeil, Quelle und Abrufdatum (auf dem Handy teilen).
-- [ ] Handy: Zeitraffer – mit zwei Fingern auseinander- bzw. zusammenziehen vergrössert bzw. verkleinert den Ausschnitt (wie + / −).
+- [x] Handy: Zeitraffer – mit zwei Fingern auseinander- bzw. zusammenziehen vergrössert bzw. verkleinert den Ausschnitt (wie + / −).
 - [ ] Schulen und Forschung: Unterrichtsseite (Auftrag «Der Ort aus der Luft») und Methodik – Einzelbild und Zoom mit zwei Fingern im Zeitraffer nennen.
