@@ -107,6 +107,7 @@ main:focus{outline:none}
       <li><a href="#zitieren">Zitiervorschlag</a></li>
       <li><a href="#barrierefreiheit">Barrierefreiheit</a></li>
       <li><a href="#links">Links und Parameter</a></li>
+      <li><a href="#speicher">Im Browser gespeichert</a></li>
     </ol>
   </div>
 </header>
@@ -252,7 +253,7 @@ Daten: © swisstopo (SWISSIMAGE Zeitreise, ch.swisstopo.swissimage-product; Land
 https://manudbtri-arch.github.io/winterthur-zeitreise/karte-2d.html (abgerufen am [Datum]).
 Daten: © swisstopo (Landeskarte-Zeitreihe, ch.swisstopo.zeitreihen; Siegfriedkarte, ch.swisstopo.hiks-siegfried; SWISSIMAGE Zeitreise, ch.swisstopo.swissimage-product).</div>
 <p>Den genauen Ausschnitt hält «Link zu dieser Ansicht kopieren» fest; der Link gehört mit dem Bild in den Anhang.</p>
-<p>Wird die 2D-Karte gedruckt (Drucken im Browser, Ctrl+P), erscheint nur die Karte im Querformat; darunter steht derselbe Zitiervorschlag mit Druckdatum. Gedruckt wird, was im Ausschnitt geladen ist – für ein genaues Bild ist «Bild speichern (PNG)» verlässlicher.</p>
+<p>Wird die 2D-Karte gedruckt (Drucken im Browser, Ctrl+P), erscheint nur die Karte im Querformat; darunter steht derselbe Zitiervorschlag mit Druckdatum. Gedruckt wird, was im Ausschnitt geladen ist – für ein genaues Bild ist «Bild speichern (PNG)» verlässlicher. Die Massstabsleiste der 2D-Karte (unten rechts, in Metern bzw. Kilometern) gilt für die Kartenmitte; beim Drucken steht sie oben rechts, und weil der Drucker die Karte auf das Blatt einpasst, gilt sie dort nur für dieses Blatt, nicht als fester Massstab wie 1:25&nbsp;000.</p>
 <p>Diese Seite lässt sich als Beilage drucken oder als PDF speichern (Drucken im Browser): Die Druckansicht lässt die Navigation weg, schreibt bei Links die Adresse aus und nennt am Ende Adresse und Druckdatum dieser Seite.</p>
 
 <h2 id="barrierefreiheit">10. Barrierefreiheit</h2>
@@ -294,6 +295,14 @@ Daten: © swisstopo (Landeskarte-Zeitreihe, ch.swisstopo.zeitreihen; Siegfriedka
 </table></div>
 <p>Ungültige oder fehlende Angaben werden übergangen; die Ansicht startet dann wie ohne sie. Ortsnamen aus <code>suche</code> und <code>name</code> erscheinen nur als Text.</p>
 <p>Änderungen am Verfahren stehen im <a href="https://github.com/manudbtri-arch/winterthur-zeitreise/blob/main/CHANGELOG.md">Änderungsprotokoll</a>; der Quelltext ist auf <a href="https://github.com/manudbtri-arch/winterthur-zeitreise">GitHub</a> einsehbar.</p>
+<h2 id="speicher">12. Im Browser gespeichert</h2>
+<p>Zeitreise Schweiz braucht kein Konto. Einige Angaben legt der 3D-Flug nur im eigenen Browser ab, damit der nächste Besuch schneller und bequemer ist; die Seite schickt sie nirgends hin:</p>
+<ul>
+  <li><b>Zuletzt gesuchte Orte:</b> bis fünf in der Ortssuche gewählte Orte (Name und Lage), angezeigt im leeren Suchfeld. «Liste löschen» am Ende der Liste entfernt sie. Im Kiosk wird nichts gespeichert.</li>
+  <li><b>Menü und Hinweise:</b> der zuletzt gewählte Reiter und welche Bedienhinweise schon gezeigt wurden.</li>
+  <li><b>Zwischenspeicher:</b> die aus der Siegfriedkarte ausgewerteten Häuser (IndexedDB), damit ein Ort beim zweiten Besuch sofort steht.</li>
+</ul>
+<p>Der eigene Standort («Mein Standort») wird nur auf Knopfdruck abgefragt und nicht gespeichert. Alles Gespeicherte verschwindet, wenn man im Browser die Websitedaten dieser Seite löscht.</p>
 <p class="printfoot" id="printFoot"></p>
 </main>
 

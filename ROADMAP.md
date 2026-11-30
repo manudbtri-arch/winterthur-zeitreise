@@ -505,4 +505,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 86. Massstab, zuletzt gesuchte Orte
 - [x] Schulen und Forschung: 2D-Karte – Massstabsleiste (m/km) unten rechts, auf dem Handy über der Steuerung; beim Drucken oben rechts auf dem Blatt.
 - [x] Handy: 3D-Flug – Ortssuche zeigt im leeren Suchfeld die zuletzt gewählten Orte (bis fünf, nur auf diesem Gerät gespeichert, löschbar).
-- [ ] Methodik und README: Massstabsleiste und zuletzt gesuchte Orte beschreiben (was lokal gespeichert wird und wie man es löscht).
+- [x] Methodik und README: Massstabsleiste und zuletzt gesuchte Orte beschreiben (was lokal gespeichert wird und wie man es löscht).
