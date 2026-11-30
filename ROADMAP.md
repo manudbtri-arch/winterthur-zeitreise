@@ -535,3 +535,8 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 - [x] Museen: Produktseite «Im Museum» – Führung mit Präsentations-Fernbedienung (Bild auf / Bild ab in 3D-Flug, 2D-Karte und Zeitraffer) erwähnen.
 - [x] 3D-Flug: Tastenstreifen am Computer um «Bild auf / Bild ab: Kartenausgabe» ergänzen.
 - [x] Barrierefreiheit: Zeitregler in 3D-Flug und 2D-Karte sagen beim Verschieben Jahr und Kartenwerk an (`aria-valuetext`), nicht nur die Zahl.
+
+## 92. Zeitraffer hörbar, weitere Feinheiten
+- [x] Barrierefreiheit: Zeitraffer – die Abspielleiste sagt den gezeigten Stand an (Jahr und Kartenwerk) statt einer Zahl zwischen 0 und 1.
+- [ ] Barrierefreiheit: 3D-Flug – Kartenausgabe-Knöpfe am Zeitregler als Gruppe benennen («Kartenausgaben») und den gewählten Knopf beim Umschalten nachführen.
+- [ ] Forschung: Methodik – im Abschnitt «Links und Parameter» die Tasten Bild auf / Bild ab und die Wischgeste nicht nötig; stattdessen Hinweis, dass `year=` im 3D-Flug auf 1870–1949 begrenzt ist, prüfen und ergänzen.

@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- Zeitraffer: Die Abspielleiste sagt Bildschirmlesern den gezeigten Stand an statt einer Zahl zwischen 0 und 1.
 - Barrierefreiheit: Die Zeitregler von 3D-Flug und 2D-Karte (auch im Vergleich) sagen Jahr und Kartenwerk an, im 3D-Flug zusätzlich Blatt und Kartenstand der Siegfriedkarte.
 - 3D-Flug: Der Tastenstreifen am Computer nennt Bild auf / Bild ab für die Kartenausgabe.
 - Produktseite: «Im Museum» nennt die Führung mit Präsentations-Fernbedienung (Bild auf / Bild ab in 3D-Flug, 2D-Karte und Zeitraffer).

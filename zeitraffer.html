@@ -887,6 +887,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     if (t === stageLbl) return;
     stageLbl = t; $('stage').setAttribute('aria-label', t);
   }
+  /* Abspielleiste für Bildschirmleser: gezeigter Stand statt Zahl zwischen 0 und 1 */
+  let scrubTxt = '';
+  function setScrubTxt(t){ if (t !== scrubTxt) { scrubTxt = t; $('scrubber').setAttribute('aria-valuetext', t); } }
   const frameTxt = f => f ? 'Stand ' + f.label + (f.sub ? ' (' + f.sub + ')' : '') : 'Stand unbekannt';
   function drawStage(){
     ctx.fillStyle = '#dcd6c8';
@@ -925,6 +928,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     }
     st.activeIdx = active;
     setStageLabel('Zeitraffer ' + st.title + ': ' + frameTxt(st.frames[active] || f0));
+    setScrubTxt(frameTxt(st.frames[active] || f0));
     drawOverlay(ctx, st.frames[active] || f0, alpha);
     highlightActive(active);
   }
