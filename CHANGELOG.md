@@ -1,6 +1,7 @@
 # Änderungen
 
 ## 2026-11-30
+- Zeitraffer: Doppeltippen bzw. Doppelklick ins Bild rückt diese Stelle in die Mitte und holt sie eine Stufe näher (nicht im Vorher/Jetzt-Vergleich).
 - Zeitraffer am Computer: Tasten + / − sowie Ctrl + Mausrad bzw. die Zwei-Finger-Geste auf dem Trackpad über dem Bild ändern den Ausschnitt um eine Stufe; das normale Mausrad scrollt weiter die Seite.
 - Unterrichtsseite (Auftrag 8) und Methodik (Zeitraffer): Einzelbild «Dieses Bild speichern (PNG)» und Zoom mit zwei Fingern beschrieben.
 - Zeitraffer auf dem Handy: Zwei Finger auseinander- bzw. zusammenziehen holt den Ausschnitt näher heran bzw. zeigt mehr Umgebung (wie + / −); Ziehen mit einem Finger verschiebt ihn wie bisher.

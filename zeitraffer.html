@@ -1342,6 +1342,29 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     stageCv.addEventListener('pointerup', up, {once: true});
   });
 
+  /* Doppeltippen bzw. Doppelklick ins Bild: diese Stelle in die Mitte rücken und eine Stufe näher heran (nicht im Vergleich, dort setzt ein Tippen die Trennlinie) */
+  let tapDown = null, lastTap = null;
+  stageCv.addEventListener('pointerdown', e => { tapDown = touchPts.size > 1 ? null : {x: e.clientX, y: e.clientY, t: performance.now()}; });
+  stageCv.addEventListener('pointerup', e => {
+    const d = tapDown; tapDown = null;
+    if (!d || hadPinch || st.mode === 'cmp' || touchPts.size) { lastTap = null; return; }
+    const now = performance.now();
+    if (now - d.t > 350 || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8) { lastTap = null; return; }
+    if (!lastTap || now - lastTap.t > 400 || Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) > 30) { lastTap = {x: e.clientX, y: e.clientY, t: now}; return; }
+    lastTap = null;
+    const r = stageCv.getBoundingClientRect();
+    const px = (e.clientX - r.left) * W / r.width - W / 2, py = (e.clientY - r.top) * H / r.height - H / 2;
+    const [cx, cy] = latLonToWorld(st.lat, st.lon, st.z);
+    const [nLat, nLon] = worldToLatLon(cx + px, cy + py, st.z);
+    if (!(nLat > 45.7 && nLat < 47.9 && nLon > 5.8 && nLon < 10.6)) return;
+    st.lat = nLat; st.lon = nLon;
+    st.spotId = '';
+    updateSpotButtons();
+    if (!st.title.includes('(angepasst)')) st.desc = `Verschobener Ausschnitt (${st.lat.toFixed(4)}° N, ${st.lon.toFixed(4)}° E).`;
+    if (st.z < 17) changeZoom(st.z + 1); else loadArea(false);
+  });
+  stageCv.addEventListener('dblclick', e => e.preventDefault());
+
   /* Ortswahl-Leiste */
   function updateSpotButtons(){
     $('spots').querySelectorAll('.spot').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === st.spotId));
