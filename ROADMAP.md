@@ -510,4 +510,4 @@ wird er aufgeteilt und nur der erste Teil umgesetzt.
 ## 87. Massstab im Bild, zuletzt gesuchte Orte überall
 - [x] Schulen: 2D-Karte – «Bild speichern (PNG)» zeichnet einen Massstabsbalken (runde Länge in m/km) unten rechts ins Kartenbild.
 - [x] Handy: 2D-Karte und Zeitraffer – leeres Suchfeld zeigt die zuletzt gewählten Orte, gemeinsam mit dem 3D-Flug (nur im Browser, «Liste löschen», nicht im Kiosk).
-- [ ] Methodik und README: Massstabsbalken im Kartenbild und gemeinsame Ortsliste nachführen.
+- [x] Methodik und README: Massstabsbalken im Kartenbild und gemeinsame Ortsliste nachführen.
