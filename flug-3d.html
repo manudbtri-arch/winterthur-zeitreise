@@ -1404,10 +1404,12 @@ function saveRecent(it){
 function attachSearch(inp, list, onPick){
   let timer, items = [], sel = -1, recent = false;
   /* leeres Suchfeld: zuletzt gewählte Orte und «Liste löschen» */
+  const say = t => { const m = $('srMsg'); m.textContent = ''; setTimeout(() => { m.textContent = t; }, 50); };   /* Anzahl Treffer für Bildschirmleser */
   const showRecent = () => {
     const r = loadRecent();
     items = r.length ? [...r, {clear: true, name: 'Liste löschen', kind: '', sub: 'Zuletzt gesuchte Orte von diesem Gerät entfernen'}] : [];
     recent = true; sel = -1; render();
+    if (r.length) say(r.length === 1 ? 'Ein zuletzt gesuchter Ort' : `${r.length} zuletzt gesuchte Orte`);
   };
   const render = () => {
     list.innerHTML = '';
@@ -1440,8 +1442,8 @@ function attachSearch(inp, list, onPick){
         const found = (j.results || []).map(r => ({name: plain(r.attrs.label), kind: KIND[r.attrs.origin] || 'Ort', lon: +r.attrs.lon, lat: +r.attrs.lat}))
           .filter(it => Number.isFinite(it.lon) && Number.isFinite(it.lat));
         if (inp.value.trim().length < 2) return;   /* inzwischen geleert: zuletzt gesuchte Orte bleiben */
-        items = found; recent = false; sel = -1; render();
-      } catch (e) { if (inp.value.trim().length >= 2) { items = []; render(); } }
+        items = found; recent = false; sel = -1; render(); say(items.length ? (items.length === 1 ? 'Ein Treffer' : `${items.length} Treffer`) + ' – mit Pfeiltasten wählen, Enter springt hin' : 'Keine Treffer');
+      } catch (e) { if (inp.value.trim().length >= 2) { items = []; render(); say('Ortssuche nicht erreichbar'); } }
     }, 220);
   });
   inp.addEventListener('keydown', e => {

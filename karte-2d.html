@@ -126,7 +126,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   <h1>Zeitreise Schweiz</h1>
   <p class="sub" id="navLinks"><a href="./" style="color:var(--blue)">← Übersicht</a> · <a href="flug-3d.html" style="color:var(--blue)">3D-Flug</a> · <a href="zeitraffer.html" style="color:var(--blue)">Zeitraffer</a></p>
   <p class="sub">Historische Karten und Luftbilder von swisstopo, 1844 bis heute</p>
-  <div class="search"><input id="q" type="search" placeholder="Ort oder Adresse suchen …" autocomplete="off" aria-label="Ort suchen" role="combobox" aria-controls="qres" aria-expanded="false"><ul id="qres" role="listbox" hidden></ul></div>
+  <div class="search"><input id="q" type="search" placeholder="Ort oder Adresse suchen …" autocomplete="off" aria-label="Ort suchen" role="combobox" aria-controls="qres" aria-expanded="false"><ul id="qres" role="listbox" hidden></ul><span id="qMsg" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap"></span></div>
   <button class="btn" id="geoMe" type="button" hidden style="width:100%;margin:-6px 0 14px" title="Ihren Standort nur für diesen Sprung abfragen; er wird nicht gespeichert">Mein Standort</button>
 
   <div class="tabs" role="group" aria-label="Modus">
@@ -494,10 +494,12 @@ function ptogText(min){ return min ? `Steuerung zeigen ▴ · ${meas.on ? 'Messe
     } catch (e) {}
   };
   let recent = false;
+  const say = t => { const m = $('qMsg'); m.textContent = ''; setTimeout(() => { m.textContent = t; }, 50); };   /* Anzahl Treffer für Bildschirmleser */
   const showRecent = () => {
     const r = loadRecent();
     items = r.length ? [...r, {clear: true, name: 'Liste löschen', kind: '', sub: 'Zuletzt gesuchte Orte von diesem Gerät entfernen'}] : [];
     recent = true; sel = -1; render();
+    if (r.length) say(r.length === 1 ? 'Ein zuletzt gesuchter Ort' : `${r.length} zuletzt gesuchte Orte`);
   };
   const render = () => {
     list.textContent = '';
@@ -532,7 +534,7 @@ function ptogText(min){ return min ? `Steuerung zeigen ▴ · ${meas.on ? 'Messe
         if (inp.value.trim().length < 2) return;   /* inzwischen geleert: zuletzt gesuchte Orte bleiben */
         items = found;
       } catch (e) { if (inp.value.trim().length < 2) return; items = []; }
-      recent = false; sel = -1; render();
+      recent = false; sel = -1; render(); say(items.length ? (items.length === 1 ? 'Ein Treffer' : `${items.length} Treffer`) + ' – mit Pfeiltasten wählen, Enter springt hin' : 'Keine Treffer');
     }, 220);
   });
   inp.addEventListener('keydown', e => {
